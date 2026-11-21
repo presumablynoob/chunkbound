@@ -16,8 +16,8 @@ ServerEvents.recipes(event => {
 
   // The apple, glowberry and sweetberry jams had a cooking-pot route through
   // Brewin' & Chewin's apple_jelly, glow_berry_marmalade and sweet_berry_jam -
-  // same inputs, same glass bottle. Retiring those three items took the route
-  // with them, so these restore it for the Bakery jams. KC's stockpot runs any
+  // same inputs. Retiring those three items took the route with them, so these
+  // restore it for the Bakery jams, in Bakery's jar like its own Jam Pot. KC's stockpot runs any
   // farmersdelight:cooking recipe as a fallback (CookingPotCompat), so each one
   // also appears under the stockpot.
   when(["bakery", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/apple_jam', {
@@ -38,7 +38,7 @@ ServerEvents.recipes(event => {
       }
     ],
     container: {
-      id: "minecraft:glass_bottle"
+      id: "bakery:jar"
     },
     result: {
       id: "bakery:apple_jam"
@@ -130,7 +130,7 @@ ServerEvents.recipes(event => {
       }
     ],
     container: {
-      id: "minecraft:glass_bottle"
+      id: "bakery:jar"
     },
     result: {
       id: "bakery:chocolate_jam"
@@ -202,7 +202,7 @@ ServerEvents.recipes(event => {
       }
     ],
     container: {
-      id: "minecraft:glass_bottle"
+      id: "bakery:jar"
     },
     result: {
       id: "bakery:glowberry_jam"
@@ -232,26 +232,6 @@ ServerEvents.recipes(event => {
     result: {
       id: "farm_and_charm:goulash",
       count: 1
-    }
-  })
-
-  when(["candlelight", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/khinkali', {
-    type: "farmersdelight:cooking",
-    recipe_book_tab: "meals",
-    ingredients: [
-      {
-        item: "farmersdelight:minced_beef"
-      },
-      {
-        tag: "c:foods/dough"
-      }
-    ],
-    container: {
-      id: "minecraft:bowl"
-    },
-    result: {
-      id: "candlelight:khinkali",
-      count: 4
     }
   })
 
@@ -510,7 +490,7 @@ ServerEvents.recipes(event => {
       }
     ],
     container: {
-      id: "minecraft:glass_bottle"
+      id: "bakery:jar"
     },
     result: {
       id: "bakery:strawberry_jam"
@@ -559,7 +539,7 @@ ServerEvents.recipes(event => {
       }
     ],
     container: {
-      id: "minecraft:glass_bottle"
+      id: "bakery:jar"
     },
     result: {
       id: "bakery:sweetberry_jam"

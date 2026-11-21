@@ -15,7 +15,10 @@
             "farm_and_charm:raw_pasta",
             "farm_and_charm:chicken_parts",
             "farm_and_charm:bacon",
-            "farm_and_charm:rope"
+            "farm_and_charm:rope",
+            "farm_and_charm:cooked_bacon",
+            "farm_and_charm:cooked_chicken_parts",
+            "farm_and_charm:cooked_minced_beef"
         ]
     }
 ]

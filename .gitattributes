@@ -17,5 +17,6 @@ config/memorysettings.json        eol=crlf
 # Exceptions to the toml rule above: mods with their own TOML writer that emits
 # LF. Later lines win, so these must stay below the config/**/*.toml rule.
 config/moreculling.toml           eol=lf
+config/subtle_effects/*.toml      eol=lf
 
 mods/Cobblemon-*.jar filter=lfs diff=lfs merge=lfs -text

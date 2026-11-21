@@ -95,7 +95,7 @@ same items, EMI may label an ingredient with either name. `c:crops/cabbage` and
 `c:foods/cabbage` both resolve to the same two items, so a recipe using
 `foods/cabbage` can display as `crops/cabbage`. That is cosmetic, not a bug.
 
-**Knife tags are unified - all three resolve to the same 12 items.** Farmer's
+**Knife tags are unified - all three resolve to the same 15 items.** Farmer's
 Delight loot gates on `farmersdelight:tools/knives`, Kaleidoscope loot gates on
 `kaleidoscope_cookery:kitchen_knife`, and **102 recipe files** across FD, MND,
 Cultural Delights, Miner's Delight, Brewin' & Chewin', Starcatcher and Ender's
@@ -106,6 +106,14 @@ additive CBTweaks files fix it - `data/farmersdelight/tags/item/tools/knives.jso
 adds the two new knives, and `data/c/tags/item/tools/knife.json` adds
 `#farmersdelight:tools/knives` transitively so the sets stay equal as mods come
 and go. Side effect worth knowing: `bakery:bread_knife` now works for FD recipes.
+
+**A mod can break that by adding straight to `c:tools/knife`.** Farm & Charm
+1.1.27 put its three new cleavers (`#farm_and_charm:cleavers`) into
+`c:tools/knife` and nowhere else, so they worked in FD recipes but not on FD
+cutting boards or as KC kitchen knives. The fix is to add the source tag to
+`farmersdelight:tools/knives` too. `c:tools/knife` then reaches it twice, which
+is harmless. After a bump, check whether any jar's `c/tags/item/tools/knife.json`
+names something that `farmersdelight:tools/knives` does not.
 
 **The Kaleidoscope suite is tagged `c:foods` by predicate, not by list.**
 Cookery, Nether and End tag none of their foods `c:foods`, so they were invisible
@@ -195,7 +203,21 @@ block with a `height` property, and deleted the `culturaldelights:cooked_chicken
 tag outright. Five separate pack overrides pointed at the old names, and not one
 of them logged anything - a `remove_recipe` id that matches nothing, an override
 at a path no mod reads, and a `neoforge:none` cancelling a biome modifier that no
-longer exists all fail exactly as quietly as they would succeed.
+longer exists all fail exactly as quietly as they would succeed. (Reliable
+Recipes 3.5.1 now warns about the first of those: `A <action> rule filters on
+recipe id '<id>', but no loaded recipe has that id`. The other two are still
+silent.)
+
+**Cultural Delights is disabled, on purpose, waiting for an update.** 0.19.1
+declares `incompatible` with `cookscollection` in its `neoforge.mods.toml`, so
+the launch fails at mod loading. The jar sits as `.disabled`, and every CD
+override and rule file was **kept** so that a compatible release can simply be
+re-enabled. While CD is off, that costs three error lines per reload: the
+`culturaldelights:blocks/corn` loot table, the `from_crate/corn_cob` recipe, and
+`c:hidden_from_recipe_viewers` missing `culturaldelights:squid` / `glow_squid`.
+There are also 11 `Skipping invalid ... ID` remover warnings. Do not "clean
+these up". When CD comes back, re-resolve its overrides against the new jar,
+since 0.19.1 already adds 177 data files.
 
 **Key `remove_recipe` on `output` rather than `id` wherever the results are
 themselves retired items.** That is what this pack now does for Cultural
@@ -216,6 +238,19 @@ against the new side.
 When an ingredient tag moves from empty to populated it can collide with another
 recipe of the same type, which for a modded type is silent — resolve every
 recipe of that type to concrete item sets and compare before shipping the fix.
+
+**An unscoped `replace_input` also rewrites recipes a mod adds later, and that
+can create a collision.** `global.json` sends `farm_and_charm:minced_beef`,
+`bacon` and `chicken_parts` to the Farmer's Delight items. Farm & Charm 1.1.27
+then added smelting, smoking and campfire recipes for those three raw items. The
+rules rewrote them onto FD's inputs, where they competed with FD's own
+`beef_patty`, `cooked_bacon` and `cooked_chicken_cuts` recipes of the same
+vanilla types, and a furnace or campfire takes the first match. The fix was to
+retire the three new F&C cooked items, which drops their recipes, and to
+`remove_recipe` the two `cooked_beef_from_minced_beef_*` recipes, whose result is
+vanilla and so survives the retirement. After a bump, run every **new** jar recipe
+through the rule targets, and compare the rewritten inputs against the existing
+recipes of the same type.
 
 **Matching a water bottle** needs a component ingredient, since `minecraft:potion`
 alone accepts every potion:
@@ -819,7 +854,7 @@ Beyond `items`, a rule can select with `blocks`, `fluids`, `effects`, `tags`,
 `tag_type`, `dimensions` and `advancements`, and `not` inverts a condition.
 Granular actions exist too — `remove_creative`, `remove_loot`,
 `remove_chest_loot`, `remove_trade`, `remove_enchantment`, `remove_potion` — 18
-in all as of 3.3.0. Global toggles live in `config/reliable_remover.json`; 3.3.0
+in all as of 3.3.0, unchanged in 3.4.0. Global toggles live in `config/reliable_remover.json`; 3.3.0
 renamed `removeItemsFromEmi` to `removeItemsFromRecipeViewers` (default true), so
 the old key in our file is ignored — edit the new name if it ever needs to change.
 Docs:
@@ -842,14 +877,25 @@ Two consequences:
 - A `remove_recipe` rule keyed on `output` for a retired item is redundant with
   the `remove` rule; it does no harm, and documents intent.
 - A recipe that still *consumes* a retired item and was not rewritten does not
-  show up broken — it **vanishes**. Only those four keys are checked, so a
-  retired item named under `ingredient` (singular, as smelting and cutting use)
-  or `container` is not caught and the recipe stays live.
+  show up broken — it **vanishes**. Up to 3.3.1 only those four keys were
+  checked, so a retired item under `ingredient` (singular, as smelting and
+  cutting use) slipped through. 3.5.1 checks `ingredient` as well, and adds a
+  post-parse pass over each recipe's real `Ingredient`s that logs `RecipeModifier
+  removed N recipes with hidden inputs`. `container` is still not checked.
+- **3.5.1 treats an array of alternatives as hidden only when every alternative
+  is.** Before, one retired option in a `[ {…}, {…} ]` slot dropped the whole
+  recipe. Now the recipe stays and goes on to parse. That exposed
+  `kaleidoscope_nether:pot/gilded_barbaric_roast`: its meat slots list
+  `kaleidoscope_cookery:raw_cut_small_meats` (retired) beside
+  `kaleidoscope_cookery:raw_donkey_meat`, which exists in no jar. The recipe used
+  to vanish quietly. It now logs `Parsing error ... raw_donkey_meat`, and it is
+  still absent. That is an upstream KN bug, not a regression.
 
 `RemovalRule` does have a `replace_with` field (JSON is snake_case via
-`@SerializedName`; the Java fields are `replaceWith`/`tagType`) which forwards to
+`@SerializedName`; the Java fields are `replaceWith`/`tagType`, and 3.4.0 adds
+`replaceComponents` to set data components on the substitute) which forwards to
 `ReliableRecipesAPI.registerItemReplacement`, but that mapping is **global per
-item**, so it cannot express two different targets for one source item — and this
+item**, still so in 3.4.0, so it cannot express two different targets for one source item — and this
 pack needs exactly that (`raw_cut_small_meats` → `minecraft:mutton` in
 donkey_burger but a tag in stuffed_tiger_skin_pepper). Use Reliable Recipes'
 per-recipe `replace_input` for those, not `replace_with`.
@@ -886,6 +932,17 @@ Crop age ranges differ between mods: KC's is `age=0..7`, Farmer's Delight's is
 `age=0..3` plus `ropelogged`. So `keep_states` must be **false** on a cross-mod
 crop swap — copying `age=7` onto the FD block is an invalid state. Pin the age
 with `output_state_properties` instead.
+
+**Farm & Charm's retired crops came back through a new feature.** The pack
+cancels F&C's `add_wild_lettuce`, `add_wild_onions` and `add_wild_tomatoes`.
+1.1.27 then added an `abandoned_field` feature in four biome variants. Each one
+plants a field of one crop with matching storage bags beside it, and the forest
+and savanna variants listed `lettuce_crop`, `onion_crop` and `tomato_crop`. The
+CBTweaks overrides of those two `configured_feature` files drop the three
+entries and keep the rest, so the fields still generate. The feature's
+`entries` are picked per field, so removing some does not change how often a
+field appears. When a mod adds worldgen, check what blocks it places against
+the remover list.
 
 ### Reliable Recipes
 
@@ -950,6 +1007,17 @@ a glass bottle instead of the retired `bakery:jar`. The log showed `Loaded 2
 custom recipe(s) from reliable_recipes`, no new parse errors, and KubeJS's
 summary going from `removed 2` to `removed 0` — the override needed no removal,
 and the two ids did not end up live twice.
+
+Those two adds are gone again, because **`bakery:jar` is no longer retired**
+(2026-10-11). Bakery 2.1.8 moved every jam onto its new Jam Pot
+(`bakery:small_cooking_pot`, recipe type `bakery:jam_cooking`), and the pot
+bottles only into the jar. `SmallCookingPotBlockEntity.isJar` compares against
+`ObjectRegistry.JAR` in code, so no data change can point it at a glass bottle.
+The cake `give_item` overrides and the chocolate/pudding adds went with the
+retirement. The pack's own F&C-pot and FD-pot jam routes now take a jar too,
+so jam comes in a jar everywhere. Those five F&C-pot jam recipes are `add`
+rules in `reliable_recipes/bakery.json`. They used to be CBTweaks overrides of
+Bakery files that 2.1.8 deleted, which had quietly turned them into new recipes.
 
 The same mod registers two recipe types worth knowing: `reliable_recipes:brewing`
 (`input`, `reagent`, `output` — data-driven potion brewing, applied through
@@ -1078,6 +1146,13 @@ cooked rice vanished from the game, because the stockpot is deliberately its onl
 source. **Use an `add` rule with the recipe's own id for a result swap** (see
 "Adding and overriding recipes").
 
+The cause was probably the array, not `replace_output` itself. Those rules were
+written with an array `replacement`, as every rule here was at the time (see the
+next section). In 3.3.1 a bare-string `replace_output` takes the `withReplaced`
+path, which swaps `id` inside the result object and keeps `count`. So it may now
+work for single-object results, but **that is untested**. `add` stays the
+confirmed route until someone tries one bare-string rule and checks it in EMI.
+
 **No `replace_*` rule can change a result's count or an ingredient's arity
 either.** Those were the other blockers in the retarget sweep —
 `mincer/minced_beef` goes 1 -> 2, the four jams go from 2 ingredients to 4. An
@@ -1145,10 +1220,18 @@ types using a lenient (NeoForge-patched) `Ingredient` codec — verify in-game t
 same way `replace_output`'s limitation is verified, by checking the recipe
 actually loads, not just that the rule "applied."
 
-**Still unfixed in 3.3.0.** `mutateJsonRecursively` is byte-for-byte the same as
-3.2.0's. 3.3.0 ships a new `RecipeJsonMutator` that looks like groundwork for a
-fix, but nothing calls it yet — re-check this after the next bump rather than
-assuming.
+**Rewritten in 3.3.1, and the rule still stands.** 3.3.1 deletes
+`mutateJsonRecursively` and routes `replace_input`/`replace_output` through
+`RecipeJsonMutator.applyRule`, the class 3.3.0 shipped unused. The new code
+treats an array `replacement` as deliberate *alternatives*:
+`replaceObject` builds `new Expansion(list, true)` for any array, **one element
+included**, and `walkArray` then adds it to an `ingredients`/`inputs` list as a
+single nested array (`[[{"tag": …}]]`). That is the same shape that failed
+before, now by design rather than by accident, so a recipe type whose list
+codec wants objects still fails to parse. The array is flattened only outside
+an ingredient-list key. A bare-string `replacement` still swaps the
+`item`/`tag`/`id` field inside the matched object and keeps its other fields.
+Keep writing bare strings. Read off the 3.3.1 bytecode, not yet confirmed in game.
 
 ### Loot belongs in LootJS
 
@@ -1214,8 +1297,8 @@ the same. **Use the highest one on this list that can express the change:**
    client-side lang/tooltip work.
 3. **A CBTweaks datapack file.** Last resort, for what neither of the above can
    express: the data map, the vanilla loot restorations, the `minecraft:empty`
-   weight rebalance, the `neoforge:none` biome modifiers, and the bakery
-   `give_item` retargets.
+   weight rebalance, the `neoforge:none` biome modifiers, and the two Farm &
+   Charm abandoned-field `configured_feature` overrides.
 
 **Two things not to forget when moving work up to KubeJS.** `ServerEvents.tags`
 runs *after* datapacks, so a script `add()` silently overwrites a datapack
@@ -1894,8 +1977,9 @@ only affects the working directory; `text=auto` still normalizes to LF on commit
 **Not every `.toml` comes from NeoForge's writer.** More Culling writes its own
 `config/moreculling.toml` with LF endings, so the blanket CRLF rule would check
 it out wrong and it would show as modified on every launch. It has an `eol=lf`
-exception *below* the toml rule, since later `.gitattributes` lines win. Run
-`file` on a new mod's TOML before assuming it is CRLF.
+exception *below* the toml rule, since later `.gitattributes` lines win. So do
+Subtle Effects' five files under `config/subtle_effects/`, which go through
+fzzy_config's writer. Run `file` on a new mod's TOML before assuming it is CRLF.
 
 The point is to make checkout write exactly what the mods write. When it doesn't,
 files show as **modified with a completely empty `git diff`**: git records the

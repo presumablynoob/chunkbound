@@ -1,11 +1,5 @@
 [
     {
-        "action": "remove_recipe",
-        "id": [
-            "bakery:jar"
-        ]
-    },
-    {
         "action": "replace_input",
         "target": "#farm_and_charm:raw_bacon",
         "replacement": "#c:foods/raw_bacon"
@@ -18,34 +12,86 @@
     },
     {
         "action": "add",
-        "id": "farm_and_charm:pot_cooking/chocolate",
+        "id": "farm_and_charm:pot_cooking/apple_jam",
         "recipe": {
             "type": "farm_and_charm:pot_cooking",
             "ingredients": [
-                { "item": "minecraft:sugar" },
-                { "item": "minecraft:cocoa_beans" },
-                { "tag": "bakery:milk" }
+                { "item": "minecraft:apple" },
+                { "item": "minecraft:apple" },
+                { "item": "minecraft:apple" },
+                { "item": "minecraft:sugar" }
             ],
-            "container": { "id": "minecraft:glass_bottle" },
-            "result": { "id": "bakery:chocolate_truffle", "count": 4 },
+            "container": { "id": "bakery:jar" },
+            "result": { "id": "bakery:apple_jam" },
             "requiresLearning": false,
-            "requireContainer": false
+            "requireContainer": true
         }
     },
     {
         "action": "add",
-        "id": "farm_and_charm:pot_cooking/pudding",
+        "id": "farm_and_charm:pot_cooking/chocolate_jam",
         "recipe": {
             "type": "farm_and_charm:pot_cooking",
             "ingredients": [
-                { "tag": "bakery:eggs" },
-                { "tag": "bakery:jam" },
-                { "tag": "bakery:milk" }
+                { "tag": "bakery:milk" },
+                { "tag": "bakery:chocolate" },
+                { "item": "minecraft:sugar" }
             ],
-            "container": { "id": "minecraft:glass_bottle" },
-            "result": { "id": "bakery:pudding", "count": 1 },
+            "container": { "id": "bakery:jar" },
+            "result": { "id": "bakery:chocolate_jam" },
             "requiresLearning": false,
-            "requireContainer": false
+            "requireContainer": true
+        }
+    },
+    {
+        "action": "add",
+        "id": "farm_and_charm:pot_cooking/glowberry_jam",
+        "recipe": {
+            "type": "farm_and_charm:pot_cooking",
+            "ingredients": [
+                { "item": "minecraft:glow_berries" },
+                { "item": "minecraft:glow_berries" },
+                { "item": "minecraft:glow_berries" },
+                { "item": "minecraft:sugar" }
+            ],
+            "container": { "id": "bakery:jar" },
+            "result": { "id": "bakery:glowberry_jam" },
+            "requiresLearning": false,
+            "requireContainer": true
+        }
+    },
+    {
+        "action": "add",
+        "id": "farm_and_charm:pot_cooking/strawberry_jam",
+        "recipe": {
+            "type": "farm_and_charm:pot_cooking",
+            "ingredients": [
+                { "item": "farm_and_charm:strawberry" },
+                { "item": "farm_and_charm:strawberry" },
+                { "item": "farm_and_charm:strawberry" },
+                { "item": "minecraft:sugar" }
+            ],
+            "container": { "id": "bakery:jar" },
+            "result": { "id": "bakery:strawberry_jam" },
+            "requiresLearning": false,
+            "requireContainer": true
+        }
+    },
+    {
+        "action": "add",
+        "id": "farm_and_charm:pot_cooking/sweetberry_jam",
+        "recipe": {
+            "type": "farm_and_charm:pot_cooking",
+            "ingredients": [
+                { "item": "minecraft:sweet_berries" },
+                { "item": "minecraft:sweet_berries" },
+                { "item": "minecraft:sweet_berries" },
+                { "item": "minecraft:sugar" }
+            ],
+            "container": { "id": "bakery:jar" },
+            "result": { "id": "bakery:sweetberry_jam" },
+            "requiresLearning": false,
+            "requireContainer": true
         }
     }
 ]
