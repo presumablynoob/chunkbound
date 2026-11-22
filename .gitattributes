@@ -10,9 +10,10 @@ config/**/*.toml                  eol=crlf
 config/xaerohud.txt               eol=crlf
 config/badoptimizations.txt       eol=crlf
 config/defaultoptions/options.txt eol=crlf
-config/emi-accelerator/emi-accelerator.txt eol=crlf
 config/lootintegrations.json      eol=crlf
 config/memorysettings.json        eol=crlf
+config/jei/**/*.ini               eol=crlf
+config/merchant_orders-professions.txt eol=crlf
 
 # Exceptions to the toml rule above: mods with their own TOML writer that emits
 # LF. Later lines win, so these must stay below the config/**/*.toml rule.

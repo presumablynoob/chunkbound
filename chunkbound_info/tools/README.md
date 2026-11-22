@@ -7,6 +7,35 @@ machine.
 | File | What it does |
 |---|---|
 | `build_pot_compat.py` | generates the F&C ↔ FD cooking-pot compat recipes |
+| `load_times.py` | tabulates startup, world-load and EMI reload times from the launch logs |
+
+---
+
+## `load_times.py`
+
+Prints one row per launch from `logs/latest.log` and the rotated `.log.gz` files:
+startup to title screen, first datapack load, world join, spawn preparation and
+the first EMI reload (with whether EMI Accelerator's cache hit). Pass mod ids to
+flag them per launch and get with/without medians:
+
+```bash
+python load_times.py jei
+```
+
+Two things skew a comparison. The first launch after any mod list change is slow
+(64 s and 68 s against a usual 45-47 s here), so judge a change by its second and
+later launches. And an EMI cache hit runs about a second faster than a miss, so
+compare misses with misses. World join and spawn time depend on whether the
+spawn chunks already exist, so load the same world each time.
+
+The history is shorter than it looks. Minecraft keeps at most seven rotated logs
+per day (`YYYY-MM-DD-1` to `-7`), and each new launch past that deletes the oldest
+one and shifts the rest down. A day of heavy testing therefore keeps only its
+last seven launches, and a log's number does not stay attached to one launch. Run
+the script soon after the launches you care about.
+
+The first-launch slowdown is not guaranteed either. Adding JEI gave a normal
+46.5 s startup on its first launch, so read one slow launch as noise, not proof.
 
 ---
 

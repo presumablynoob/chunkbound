@@ -59,7 +59,6 @@ config/resourceful-config-web.json
 config/NoChatReports/
 config/attributefix/
 config/bettercombat/
-config/bountiful/errors.log
 config/euphoria_patcher/
 config/fabric/
 config/xaero/
@@ -68,9 +67,7 @@ config/catchrate-display.json
 config/chat_heads.json5
 config/chunksending.json
 config/continuity.json
-config/cubes_without_borders.json
-config/emi-accelerator/reload-timings.json
-config/emi-accelerator/stack-cache.emic
+config/cwb.json
 config/entity_model_features.json
 config/entity_texture_features.json
 config/etf_warnings.json
@@ -83,6 +80,8 @@ config/immersive_optimization.json
 config/immersiveui.yaml
 config/iris.properties
 config/lithostitched.json
+config/mezz_config/
+config/mortaar-server.toml
 config/modernfix-mixins.properties
 config/simpletms/main.json
 config/sodium-fingerprint.json
@@ -91,12 +90,27 @@ config/spawn_notification.json
 config/structure_layout_optimizer.jsonc
 config/tim_core.json
 config/zfastnoise.mixin.properties
+# JEI keeps per-world lookup history here.
+config/jei/world/
+# Quantified API: cache/ holds LWJGL jars and DLLs it unpacks for its GPU
+# probes, and quantified_config.json defaults parallelMaxThreads to
+# max(4, availableProcessors * 2), so it differs on every machine - the same
+# host-derived carve-out as flywheel-client.toml.
+config/QuantifiedAPI/
+# Crash Assistant generates an example script and an overrides README whenever
+# they are missing. config.toml and any real script stay tracked.
+config/crash_assistant/scripts/**/example.jexl
+config/crash_assistant/crash_assistant_localization_overrides/README.md
 
 # KubeJS's own regenerated runtime settings (not scripts/data)
 kubejs/config/
 
 # ProbeJS-generated autocomplete snippets (huge, regenerated on reload)
 .vscode/probejs.code-snippets
+
+# A disabled jar is not part of the pack - the loader skips it, so a clone does
+# not need it.
+mods/*.disabled
 
 # Per-shaderpack option state saved next to the pack
 shaderpacks/*.txt
@@ -119,5 +133,6 @@ config/spark/activity.json
 # Config-library backups, and the dumps of a mod's own defaults, written next
 # to the file they belong to. Regenerated whenever the live file changes.
 config/*.toml.bak
+config/**/*.bak.[0-9]*
 config/**/*.json.bak
 config/**/*.defaults.json

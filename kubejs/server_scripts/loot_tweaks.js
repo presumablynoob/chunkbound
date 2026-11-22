@@ -32,7 +32,7 @@ LootJS.lootTables(event => {
 // Miner's Delight's breaking_infested_blocks global loot modifier is disabled.
 // It gated on the mod's own minersdelight:block_tag condition, which
 // AdvancedLootInfo cannot attribute to any block, so the silverfish egg drop
-// happened but nothing in EMI advertised it. The drop now lives in the seven
+// happened but nothing in the recipe viewer advertised it. The drop now lives in the seven
 // infested block loot tables instead, where ALI shows it under ali:block_loot -
 // this stops it happening twice.
 //

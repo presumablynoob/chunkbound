@@ -1,0 +1,111 @@
+[Spawning]
+	# Enable spawning of Wandering Trader NPCs that buy items from SingleOfferShops
+	# Default: true
+	enabled = true
+
+	# Cooldown in ticks per player before another trader can visit their shops (24000 = 1 full Minecraft day). Default: 24000
+	# Range: 1200 ~ 240000, Default: 24000
+	spawnCooldownTicks = 24000
+
+	# Chance in percent every minute (1200 ticks) to spawn a trader for an eligible player after cooldown. Default: 25
+	# Range: 1 ~ 100, Default: 25
+	spawnChancePercent = 25
+
+	# If true, traders will only spawn during daytime (like the vanilla Wandering Trader)
+	# Default: true
+	preferDaytime = true
+
+	# Maximum number of Shop Buyer NPCs that can exist simultaneously per dimension. Default: 4
+	# Range: 1 ~ 20, Default: 4
+	maxPerDimension = 4
+
+	# Radius in blocks around a player to search for active shops with offers before spawning. Default: 64
+	# Range: 16 ~ 256, Default: 64
+	shopDetectionRadius = 64
+
+
+[Behavior]
+	# Time in ticks before a trader despawns. Default: 48000 (~40 minutes, same as vanilla Wandering Trader)
+	# Range: 6000 ~ 120000, Default: 48000
+	despawnTicks = 48000
+
+	# Minimum distance in blocks away from any player before a departing trader can despawn with smoke particles. Default: 36
+	# Range: 16 ~ 128, Default: 36
+	despawnPlayerDistance = 36
+
+	# Maximum number of distinct shops a trader will visit before despawning. Default: 5
+	# Range: 1 ~ 20, Default: 5
+	maxShopsPerVisit = 5
+
+	# Fallback minimum budget (currency points) a trader spawns with. Default: 16
+	# Range: 1 ~ 1024, Default: 16
+	minBudget = 16
+
+	# Fallback maximum budget (currency points) a trader spawns with. Default: 128
+	# Range: 16 ~ 4096, Default: 128
+	maxBudget = 128
+
+	# Minimum budget (currency points, where 1 Emerald = 10, 1 Iron = 2, 1 Diamond = 15) for Citizen rank traders. Default: 32
+	# Range: 1 ~ 1024, Default: 32
+	citizenMinBudget = 32
+
+	# Maximum budget (currency points) for Citizen rank traders. Default: 128
+	# Range: 1 ~ 2048, Default: 128
+	citizenMaxBudget = 128
+
+	# Minimum budget (currency points) for Wealthy rank traders. Default: 256
+	# Range: 1 ~ 4096, Default: 256
+	wealthyMinBudget = 256
+
+	# Maximum budget (currency points) for Wealthy rank traders. Default: 1024
+	# Range: 1 ~ 8192, Default: 1024
+	wealthyMaxBudget = 1024
+
+	# Minimum budget (currency points) for Noble rank traders. Default: 1024
+	# Range: 1 ~ 16384, Default: 1024
+	nobleMinBudget = 1024
+
+	# Maximum budget (currency points) for Noble rank traders. Default: 8192
+	# Range: 1 ~ 65536, Default: 8192
+	nobleMaxBudget = 8192
+
+	# Whether traders are allowed to buy from Admin Shops (infinite supply). Default: true
+	# Default: true
+	allowAdminShops = true
+
+	# Give traders randomized medieval trader names with custom nametags. Default: true
+	# Default: true
+	namesEnabled = true
+
+
+[DynamicPricing]
+	# Enable dynamic NPC pricing based on item market saturation (supply/demand). Default: true
+	# Default: true
+	enabled = true
+
+	# Decay rate per hour (reduces saturation over time, 0.05 = 5% decay/hour). Default: 0.05
+	# Range: 0.0 ~ 1.0, Default: 0.05
+	decayRatePerHour = 0.05
+
+	# Minimum price multiplier when market is completely saturated (0.25 = 25% of base price). Default: 0.25
+	# Range: 0.05 ~ 1.0, Default: 0.25
+	minMultiplier = 0.25
+
+	# Maximum price multiplier when item is in high demand (1.5 = 150% of base price). Default: 1.5
+	# Range: 1.0 ~ 5.0, Default: 1.5
+	maxMultiplier = 1.5
+
+	# Saturation increase per unit sold (0.005 = 200 items sold gives 1.0 saturation). Default: 0.005
+	# Range: 1.0E-4 ~ 0.1, Default: 0.005
+	saturationPerUnit = 0.005
+
+	# Price bonus per crafting step for processed goods (0.10 = +10% per step). Default: 0.10
+	# Range: 0.0 ~ 0.5, Default: 0.1
+	craftingBonusPerStep = 0.1
+
+
+[EasterEggs]
+	# If true, wandering traders get angry when provoked by players and fight back! Default: true
+	# Default: true
+	rageModeEnabled = true
+

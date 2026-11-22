@@ -208,19 +208,16 @@ Recipes 3.5.1 now warns about the first of those: `A <action> rule filters on
 recipe id '<id>', but no loaded recipe has that id`. The other two are still
 silent.)
 
-**Cultural Delights is disabled, on purpose, waiting for an update.** 0.19.1
-declares `incompatible` with `cookscollection` in its `neoforge.mods.toml`, so
-the launch fails at mod loading. The jar sits as `.disabled`, and every CD
-override and rule file was **kept** so that a compatible release can simply be
-re-enabled. While CD is off, that costs three error lines per reload: the
-`culturaldelights:blocks/corn` loot table, the `from_crate/corn_cob` recipe, and
-`c:hidden_from_recipe_viewers` missing `culturaldelights:squid` / `glow_squid`.
-There are also 11 `Skipping invalid ... ID` remover warnings. Do not "clean
-these up". When CD comes back, re-resolve its overrides against the new jar,
-since 0.19.1 already adds 177 data files.
+**Cultural Delights is removed** (2026-11-22). 0.19.1 declares `incompatible`
+with `cookscollection` in its `neoforge.mods.toml`, so the launch failed at mod
+loading. It sat disabled for a while with its overrides kept, then went for
+good: its CBTweaks overrides, both rule files, the `squid`/`glow_squid` loot
+restorations, its `c:hidden_from_recipe_viewers` entries and its five F&C pot
+compat recipes are all deleted. Reinstalling it means rebuilding them all
+against the new jar.
 
 **Key `remove_recipe` on `output` rather than `id` wherever the results are
-themselves retired items.** That is what this pack now does for Cultural
+themselves retired items.** That is what this pack did for Cultural
 Delights, and it is what would have made the rename a non-event: an output rule
 does not care what a recipe is called or which folder it moved to, and it picked
 up the new `culturaldelights:corn_kernels` crafting recipe 0.18.1 added without
@@ -298,6 +295,30 @@ recipe for a `mod_loaded` condition. The full Kaleidoscope Nether / End audit -
 duplicate ingredients, empty tags, overlapping mob drops and 11 failing loot
 modifiers - is tracked in
 [issue #15](https://github.com/presumablynoob/chunkbound/issues/15).
+
+**A mod with only JEI categories had invisible recipes under EMI.** EMI only
+reads JEI plugins when JEI is installed, and the pack ran EMI without JEI until
+the move to JEI. Kaleidoscope Chinese Food 1.2.0 ships its pickling jar, freezer
+(freezing and refrigerating) and mooncake mold categories in `compat/jei/` only,
+so Salted Duck Egg, Century Egg, Pickled Vegetables and Raw Mooncake looked
+uncraftable. JEI shows them now.
+Raw Mooncake has no recipe at all: `MooncakeMoldItem` turns KC's
+`stuffed_dough_food` into it when you hold right-click with the dough in the main
+hand and the mold in the off hand. The three jar items get Ponder scenes in
+`kubejs/client_scripts/ponder_kaleidoscope_chinesefood.js`, copied from the mod's
+own `PickleJarScenes`. Those scenes call the block entity's public `inventory`
+field and `setProgress`/`setMaxProgress` through `Java.loadClass`, the same way
+the mod does. When an item "has no recipe", check the mod for a `compat/jei`
+package before assuming the recipe is missing.
+
+The same mod also had three recipes on retired KC items: Pickled Vegetables
+(`kaleidoscope_cookery:lettuce`), Stuffed Eggplant (`raw_cut_small_meats`) and
+Yellow Croaker Tofu Soup (`kaleidoscope_cookery:flour`), counting the `flex_*`
+copies in its built-in `fuzzy_cooking_recipes` datapack. All of them were being
+dropped silently. `reliable_recipes/kaleidoscope_chinesefood.json` retargets them
+to `#c:foods/cabbage`, `#c:foods/raw_meat` and `#c:flour`. Those are the tags KC's
+own retargets and recipes already use. No other pot recipe pairs eggplant with
+meat, so the raw-meat swap creates no collision.
 
 **`recipes/` (plural) is not a recipe folder.** 1.21 reads
 `data/<ns>/recipe/`. Miner's Delight ships its Create integration at
@@ -399,7 +420,9 @@ the drop entirely — squid gave `culturaldelights:squid` *instead of* an ink sa
 not alongside it. To undo that, copy the table back out of the 1.21.1 client jar
 rather than hand-writing it; diff the result against vanilla to prove it matches.
 Global loot modifiers layered on the same entity (Miner's Delight's knife
-scavenging) are unaffected and keep working.
+scavenging) are unaffected and keep working. Delete the restored copies when the
+mod that overwrote the table leaves. No jar here overwrites the squid tables
+any more, so the pack ships none.
 
 **A GLM may be invisible in EMI even when it works.** AdvancedLootInfo attributes
 a modifier to a block by looking for a loot-table-id condition it recognises. If
@@ -649,6 +672,19 @@ facts still have to be right.
 **Tag display names** come from `tag.item.<namespace>.<path>`, dots replacing
 `:` and `/`.
 
+**Ponder text keys are `<namespace>.ponder.<scene>.header` / `.text_N`.**
+`PonderLocalization` builds them as namespace + `.ponder.` + path, and `text_N`
+counts the scene's `showText` calls in order. A scene registered with empty
+default strings (`title("pickle_jar", "")`, `.text("")`) shows nothing but lang.
+Kaleidoscope Chinese Food 1.2.0's `en_us.json` writes its pickling jar keys as
+`ponder.kaleidoscope_chinesefood.pickle_jar.*`. That order is wrong, so Ponder
+never reads them. Its `zh_cn`/`zh_tw` files have the right order. The scene
+itself is fine, so the fix is the corrected keys in
+`CBResources/assets/kaleidoscope_chinesefood/lang/en_us.json`, not a PonderJS
+rewrite. Lang merges per key, so this leaves the mod's other strings alone.
+When a mod's ponder text is broken, compare its en_us keys against its zh_cn
+keys first.
+
 ---
 
 ## Foliage interaction (Sway + Interactive Foliage)
@@ -748,6 +784,10 @@ scripts run on both sides.
 
 ## EMI tab order
 
+**EMI is no longer installed** (2026-11-22, the pack moved to JEI). This
+section and the two EMI sections after the JEI one are kept as reference in case
+it returns. Every file they describe has been deleted from CBResources.
+
 Category order is data-driven. EMI's `emi:category_properties` reload listener
 reads `category/properties` and takes an `order` int per category; lower sorts
 earlier, and `getOrder` returns **0** for any category with no entry.
@@ -786,6 +826,54 @@ longer installed.
 This is a *resource* pack, so it needs a client restart or F3+T.
 
 ---
+
+## JEI layout and Spatial GUI
+
+The pack moved from EMI to JEI on 2026-11-22. JEI's live client settings are in
+`config/jei/client/jei-client.ini`. `config/jei/client/default/` is
+mezz_config's default layer (`LayeredConfigSchemaPathResolver`), and both are
+tracked.
+
+**Spatial GUI moves JEI's lists once.** `JeiCompat.alignLists` sets the
+ingredient list to LEFT/CENTER and the bookmark list to RIGHT/CENTER through
+JEI's config API, then sets `jeiAlignmentChecked: true` in
+`config/spatial-gui.json5` and never touches them again. LEFT is what puts the
+item list flush against the inventory. JEI has no margin setting, so the gap
+comes from `horizontalAlignment = RIGHT` with `maxColumns` one below what the
+space fits. Keep `spatial-gui.json5` tracked, because a clone without the flag
+gets realigned to LEFT on its first launch.
+
+## EMI recipe filters
+
+`assets/emi/recipe/filters/<name>.json` removes recipes from EMI. It is the same
+`emi` namespace rule as above. The format is `{"filters": [{"id": …, "category":
+…}]}`. Each value is an exact id or a `/regex/`. Keys inside one object are ANDed,
+and the regex uses `Matcher.find()`, so anchor it with `^`. EMI also reads
+`recipe/additions` the same way, with two types: `emi:info` (`stacks`, `text`)
+and `emi:world_interaction` (`left`, `right`, `output`).
+
+**EMI Let's Do Compat now duplicates three mods' own plugins.** Farm & Charm
+1.1.29, Vinery 1.5.6 and Bakery 2.1.11 ship native EMI plugins. The addon
+(`emi-letsdo-compat` 2.0.3) still registers its own tabs for F&C and Vinery. Where
+the two use the same tab id (`farm_and_charm:stove`, `roaster`, `drying`,
+`vinery:wine_fermentation`), every recipe shows twice in one tab. The croissant,
+a Bakery recipe of type `farm_and_charm:stove`, is how this was noticed. Where
+the ids differ (`pot_cooking` vs `cooking_pot`, `crafting_bowl` vs `doughing`,
+`mincer` vs `mincing`, `apple_mashing` vs `apple_press_mashing`), the result is a
+second tab instead. The addon names its recipes
+`emi_letsdo_compat:<counter>` through `MockRecipeIdGenerator`, while the native
+plugins use the real recipe id. So
+`CBResources/assets/emi/recipe/filters/chunkbound.json` drops
+`^emi_letsdo_compat:` ids from `^(farm_and_charm|vinery):` tabs and leaves
+everything else alone.
+
+The addon stays installed, because what it adds is still unique. Herbalbrews
+has no EMI plugin of its own. The `emi_letsdo_compat:cake_cut` and
+`grape_mashing` tabs cover things no native plugin shows. Its real cake-cut
+recipe files are named `emi_letsdo_compat:cake_cut/...`, but their tab id does
+not match the category regex, so the filter keeps them. Re-check this filter
+whenever a Let's Do mod or the addon updates. The tab order file now uses the
+native ids.
 
 ## EMI index editing
 
@@ -1481,7 +1569,7 @@ Three traps this sequence hits repeatedly:
   pointing at them would become uncraftable. Check who references a tag before
   emptying it. Where the leaf keeps other members (`c:crops/tomato` → FD tomato)
   the strip alone is enough and recipes need no edit.
-- **Recipes and loot are not the only sources.** Bountiful hands items out as
+- **Recipes and loot are not the only sources.** Bountiful (since removed) handed items out as
   villager bounty rewards from
   `data/bountiful/bounty_pools/<namespace>/<profession>_rews.json` — how
   `farmersdelight:dog_food` stayed obtainable long after its recipe was
@@ -1670,6 +1758,21 @@ covers every farm animal in the pack bar that one.
 bails when `nearby / 9 >= max(pokemonPerChunk, spawner.maxPokemonPerChunk)`. Tune
 it in `config/cobblemon/main.json`, not In Control.
 
+**Cobblemon 1.8.4 deleted six spawn presets that datapacks still name.** Between
+1.8.1 and 1.8.4, `data/cobblemon/spawn_detail_presets/` lost `end_city`,
+`illager_structures`, `nether_structures`, `ocean_monument`, `ocean_ruins` and
+`pillager_outpost`. A spawn that names a missing preset logs
+`Unknown preset name: <name>` once and loads without the preset's conditions
+(`SpawnDetailAdapter` logs the null lookup and drops it; a bare name defaults to
+the `cobblemon:` namespace).
+The ATM x MSD datapack's Hoopa spawn uses `end_city`, so without the preset it
+can spawn anywhere in the End instead of only at End Cities. That datapack ships
+its own `nether_structures` and `ocean_monument`, and nothing here uses the other
+three, so only `end_city` errored. CBTweaks restores it at
+`data/cobblemon/spawn_detail_presets/end_city.json`, copied from the 1.8.1 jar.
+Presets merge by path like any data file. After a Cobblemon bump, diff the
+preset folder and grep the log for `Unknown preset name`.
+
 ### Cobblemon spawn tuning
 
 **The pack ships these at stock, bar two.** A tightening pass was tried for server
@@ -1746,6 +1849,11 @@ Compiled results:
 ---
 
 ## Bountiful
+
+**Bountiful is no longer installed** (2026-11-22). Its config, the Cobblemon
+decree and pools in CBTweaks, and the decree's lang key are deleted. This
+section is kept because the Cobblemon criteria crash below would come straight
+back with it.
 
 Bounties are **generated**, not authored. A *decree* is the category item a board
 draws from; a *bounty* is what the generator produces from that decree's pools.
@@ -1856,8 +1964,8 @@ candy against a mid-level target, not a fresh one.
   point it at the folder; `mods/` still supplies the jars.
 - Per-mod runtime config that's pure per-machine/user noise (`config/attributefix/`,
   `xaero`, `sodium-options.json`, …) is gitignored and untracked on purpose.
-  Config holding actual gameplay/balance data we edit (`config/bountiful/`,
-  `config/biomeswevegone/`, `config/cobblemon/`, `config/artifacts/`,
+  Config holding actual gameplay/balance data we edit
+  (`config/biomeswevegone/`, `config/cobblemon/`, `config/artifacts/`,
   `config/regions_unexplored/`) is tracked — don't add it back to `.gitignore`.
 - **BWG's `config/biomeswevegone/world_generation.json` produces empty diffs.**
   It is tracked because it carries four biome on/off toggles
@@ -1979,7 +2087,14 @@ only affects the working directory; `text=auto` still normalizes to LF on commit
 it out wrong and it would show as modified on every launch. It has an `eol=lf`
 exception *below* the toml rule, since later `.gitattributes` lines win. So do
 Subtle Effects' five files under `config/subtle_effects/`, which go through
-fzzy_config's writer. Run `file` on a new mod's TOML before assuming it is CRLF.
+fzzy_config's writer. Check a new mod's files before assuming they are CRLF.
+
+**Count the bytes with Python, not with the Git Bash tools.** In this shell
+`file` reported the CRLF `jei-client.ini` as plain LF, `grep -c $'\r$'` returned
+counts above the line count on pure-LF files, and `sed -i` silently rewrote a
+CRLF file as LF, which would then have churned as soon as JEI saved it.
+`open(f, "rb").read().count(b"\r\n")` is the reliable test. After editing a
+CRLF file with `sed`, convert it back.
 
 The point is to make checkout write exactly what the mods write. When it doesn't,
 files show as **modified with a completely empty `git diff`**: git records the

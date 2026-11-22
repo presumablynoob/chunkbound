@@ -5,7 +5,7 @@
 //(seasoned_arthropods and weird_caviar are, which is why their Nourishment
 //shows up on its own), but insect_wrap and insect_sandwich are plain
 //net.minecraft.world.item.Item. Nothing renders the food component's effects
-//for a plain Item, so ours worked when eaten but were invisible in EMI.
+//for a plain Item, so ours worked when eaten but were invisible in the recipe viewer.
 //
 //Item class is fixed at registration and cannot be changed by a datapack or by
 //KubeJS, so the lines are drawn here to match how ConsumableItem presents them:

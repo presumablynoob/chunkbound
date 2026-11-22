@@ -1,0 +1,28 @@
+[
+    {
+        "action": "replace_input",
+        "target": "kaleidoscope_cookery:lettuce",
+        "replacement": "#c:foods/cabbage",
+        "id": "kaleidoscope_chinesefood:pickle_jar/chinese_sauerkraut"
+    },
+    {
+        "action": "replace_input",
+        "target": "kaleidoscope_cookery:raw_cut_small_meats",
+        "replacement": "#c:foods/raw_meat",
+        "id": [
+            "kaleidoscope_chinesefood:pot/stuffed_eggplant",
+            "kaleidoscope_chinesefood:flex_pot/stuffed_eggplant"
+        ]
+    },
+    {
+        "action": "replace_input",
+        "target": "kaleidoscope_cookery:flour",
+        "replacement": "#c:flour",
+        "id": [
+            "kaleidoscope_chinesefood:stockpot/yellow_croaker_tofu_soup",
+            "kaleidoscope_chinesefood:stockpot/yellow_croaker_tofu_soup_entity",
+            "kaleidoscope_chinesefood:flex_stockpot/yellow_croaker_tofu_soup",
+            "kaleidoscope_chinesefood:flex_stockpot/yellow_croaker_tofu_soup_entity"
+        ]
+    }
+]

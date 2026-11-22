@@ -1,7 +1,7 @@
 //Puts every consumable from the Kaleidoscope suite into NeoForge's food tags.
 //
 //None of the three mods tags its foods c:foods, so they were invisible to
-//anything keyed on it - Selling Bin prices #c:foods, REMI groups it.
+//anything keyed on it - Selling Bin prices #c:foods.
 //
 //Written as a predicate over the item registry rather than an id list, because
 //food is a data component set in code: a list would silently miss whatever the
