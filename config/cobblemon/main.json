@@ -28,7 +28,7 @@
   "maximumSpawningZoneDistanceFromPlayer": 64.0,
   "maximumSpawnsPerPass": 4,
   "exportSpawnConfig": false,
-  "savePokemonToWorld": true,
+  "savePokemonToWorld": false,
   "exportStarterConfig": false,
   "autoUpdateShowdown": true,
   "defaultFleeDistance": 32.0,
@@ -40,7 +40,7 @@
   "allowSpectating": true,
   "experienceMultiplier": 2.0,
   "predationChance": 0.05,
-  "pokemonPerChunk": 0.88,
+  "pokemonPerChunk": 0.33,
   "pokeSnackPokemonPerChunk": 2.0,
   "passiveStatuses": {
     "cobblemon:poison": "180-300",

@@ -22,4 +22,3 @@ minecraft:none	ALLOWED
 minecraft:shepherd	ALLOWED
 minecraft:toolsmith	ALLOWED
 minecraft:weaponsmith	ALLOWED
-vinery:winemaker	ALLOWED

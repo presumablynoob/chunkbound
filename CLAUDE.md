@@ -18,9 +18,10 @@ is broken, and before assuming something works.
 | `config/paxi/resourcepacks/CBResources/` | The pack's resourcepack. Textures, lang, ponder structures. |
 | `kubejs/startup_scripts/` | Item component edits (food effects, stack sizes) — not datapack-able. |
 | `kubejs/client_scripts/` | Lang renames and Ponder scenes. |
-| `kubejs/server_scripts/` | Runtime tag/recipe edits, and the only way to *add* a recipe. Second choice after a `reliable_*` rule, ahead of a datapack. |
+| `kubejs/server_scripts/` | Runtime tag/recipe edits that need code, such as recipes generated from the registry or tags filled by a predicate. Second choice after a `reliable_*` rule, ahead of a datapack. |
 | `mods/` | Mod jars — the source of truth for what a mod actually does. |
 | `chunkbound_info/` | Pack documentation and its tooling. Not loaded by the game. |
+| `mods/chunkbound_enchanted-*.jar` | The pack's own mod, **Chunkbound Enchanted**. Its source is a separate repo at `C:\Users\Sunny Lin\Documents\chunkbound-enchanted`. Rebuild there and copy the jar here; never edit the jar. By default (`naturalEnchantments = STRIP`) no natural source gives enchantments at all, modded ones included. Its 83 shaped recipes (book in the middle, themed items around it, `mod_loaded`-gated for modded books) are the only way to get level-I books. They are defined only in the mod's `src/main/book_recipes.txt`, one 3x3 grid per book, and generated at build time. Tweak them there, not with pack-side rules. Anvils cannot raise levels; higher levels come only from per-item quests, shown in the tooltip as a short meter with done/goal, and in full (next level and the task) while Alt is held. Maxed enchantment names are drawn in gold. Modded enchantments fall back to "use up durability". Merchant Orders calls trade listings directly, so the book trade is stripped at the listing itself. Since 1.4.0 it has three switchable modules: crafting, quests and anvil. The anvil module also stops items breaking. At 0 durability an item stays, broken, with no attributes, no gameplay enchantments (NeoForge's `GetEnchantmentLevelEvent`) and no use, until it is repaired at an anvil or grindstone. Its tooltip then reads just "Broken". Since 1.5.0 anvil repairs always cost 1 level and never hit Too Expensive. Since 1.6.0 it has its own enchantment descriptions, one per enchantment in the pack, shown on enchanted books (inventory and JEI) and not on items. They are written only in the mod's `src/main/enchant_descriptions.txt`, one `id = text` line each, merged into its lang file at build time, with a fallback to a mod's own `.desc` key. The Enchantment Descriptions mod is removed, and Item Descriptions' own `[enchantment_descriptions]` is off in `config/item_descriptions.toml`, because it switches itself on when Enchantment Descriptions is absent. The build rejects a `potion:` id vanilla does not have (`strong_fire_resistance`, `strong_slow_falling`), since one would make the whole recipe fail to load. Settings are in its NeoForge config screen (the three `config/chunkbound_enchanted-*.toml` files), except quests: each enchantment's quest and the exact goal for every level-up are in the mod's `src/main/enchant_quests.txt`, one `id = task, goal, goal, ...` line each, packed into the jar (no `config/` copy) and sent by the server to every player. `build-and-install.cmd` in the mod folder builds it and swaps the jar in `mods/`; close the game first.toml` files are tracked. The mod's README lists each hook, the quest table and every setting. |
 
 Overriding a mod's file means recreating its exact path under
 `CBTweaks/data/<namespace>/...`. Read the original out of the jar first.
@@ -125,9 +126,9 @@ clay-pot milk tea are drinks with no food component, so a component check alone
 misses them. Plated dishes eaten bite by bite off the placed block (KC's
 `FoodBiteBlock`, which Nether and End reuse via `FoodBiteRegistry`) go in
 `c:foods/edible_when_placed`, the tag NeoForge uses for cake and which `c:foods`
-includes. This is a KubeJS job because no `reliable_recipes` tag action *adds*
-(they are `remove_from_tag`, `clear_tag`, `remove_all_tags`), and a datapack would
-need a hand-kept list of ids that are only knowable from code.
+includes. This stays a KubeJS job even though Reliable Recipes 3.8.0 added an
+`add_to_tag` action: a rule names its items, and these ids are only knowable from
+code. A datapack would need the same hand-kept list.
 
 Retired items are added too and then stripped again, because Reliable Recipes'
 hidden-item pass runs at the RETURN of `ReloadableServerResources.updateRegistryTags`,
@@ -232,6 +233,17 @@ versions. The sweep that catches this is: list `data/<ns>/` in the old and new
 jars, diff the two listings, and check every path this pack shadows or names
 against the new side.
 
+**An override whose path no jar ships is not dead, it is a new recipe.** Farm &
+Charm renamed `recipe/lettuce.json` and `tomato.json` to `lettuce_from_bag` and
+`tomato_from_bag`, and 1.1.30 moved `mincer/bacon` to `cutting_board/bacon`. The
+three CBTweaks overrides kept loading as extra recipes under the old ids, while
+the renamed jar recipes made retired F&C items and were dropped. No log line
+for either. They are now `add` rules under the new ids in
+`reliable_recipes/farm_and_charm.json`. The sweep that found them indexes every
+`data/` path across the jars (nested jars, the vanilla jar, the NeoForge sources
+jar and the Paxi zips too) and lists CBTweaks files outside `chunkbound/` and
+`tags/` that match none.
+
 When an ingredient tag moves from empty to populated it can collide with another
 recipe of the same type, which for a modded type is silent — resolve every
 recipe of that type to concrete item sets and compare before shipping the fix.
@@ -319,6 +331,64 @@ dropped silently. `reliable_recipes/kaleidoscope_chinesefood.json` retargets the
 to `#c:foods/cabbage`, `#c:foods/raw_meat` and `#c:flour`. Those are the tags KC's
 own retargets and recipes already use. No other pot recipe pairs eggplant with
 meat, so the raw-meat swap creates no collision.
+
+**The pack's building shortcuts are `add` rules in
+`reliable_recipes/minecraft.json`**, ids `chunkbound:building/*`: gravel from a
+cobblestone/sand checker, red sand from dye, clay blocks back to clay balls,
+log versions of chests and sticks, and copper rails (6 copper and a stick
+give 16). The iron rail rule uses the id `minecraft:rail`, so it *replaces*
+vanilla's recipe. The shape is unchanged and it gives 24 instead of 16. Powered,
+detector and activator rails are overridden the same way at double output (12),
+copied from NeoForge's tag-based versions of those recipes rather than the
+vanilla jar's. Create's `controller_rail` gets the same treatment in
+`reliable_recipes/create.json`. Railings and grab rails are decoration and stay
+stock. The stick recipe is two stacked logs. While Vinery was installed
+that was also its `grapevine_stem` shape. With Vinery gone, no other recipe
+uses it. In the crafting
+grid, sand comes only from sandstone or cobblestone plus a Just Hammers hammer,
+and quartz from a quartz block plus a hammer, all in
+`kubejs/server_scripts/building_hammer.js`. That has to be KubeJS, because
+`damageIngredient` is the only way to keep the hammer and cost it 1 durability.
+A damaged stone-tier hammer plus cobblestone also matches Just Hammers' own
+`justhammers:repair`, which takes the tier's repair material. Before adding
+another, run its inputs against every jar's crafting recipes with tags resolved.
+
+**Let's Do Vinery is removed** (2026-11-28). While it was here, its eight grapes
+(red and white, in plain, savanna, taiga and jungle) each made their own juice.
+Each wine needed one exact juice type: `JuiceUtil.juiceItem` maps `red_general`
+to plain red juice only. So the variants were about which wines you could make,
+not cosmetic. A bridge to Kaleidoscope Tavern's grapes went with it. Two findings
+from that work still apply:
+
+- **Tavern's pressing tub is purely recipe-driven.**
+  `PressingTubBlockEntity.press` does `quickCheck.getRecipeFor` on a single input,
+  and the serializer uses `Ingredient.CODEC`. Tags or array ingredients are enough
+  to open it to another mod's fruit. It is a modded type, so keep inputs from
+  overlapping. Its grape juice recipe reads `c:fruits/grapes`, which only Tavern
+  defines.
+- **`add_to_tag` takes `items` (or `id`) and `tag` (or `tags`).** It is parsed in
+  `RecipeRuleParser.parseTagRule` with the same string matcher as
+  `remove_from_tag`. It has never been used live here.
+
+Nothing else broke when Vinery left. Let's Do Furniture's eight `dark_cherry_*`
+recipes are gated on it. Candlelight's `glass_drinks` and `wine_glass_drinks`
+tags list its wines as optional entries. Architectury and Foundation stay for the
+other Let's Do mods. `config/moreculling.toml` and `config/furniture-startup.toml`
+still name `vinery`, but both are toggles their own mods rewrite, so they were
+left alone.
+
+**KubeJS errors on Create's old `fluid_stack` fluids, but the game does not.**
+Create 6 still reads the pre-6.0 `{"type": "fluid_stack", "fluid": …, "amount": …}`
+shape through `FluidIngredientOld`, so such a recipe loads. KubeJS's Create schema
+only knows `neoforge:single`. On a top-level recipe it logs a WARN and falls back
+to vanilla. Inside a `create:sequenced_assembly` step there is no fallback, so it
+logs an ERROR per fluid step. Create Cobblemon Balls Overhaul 0.0.4 ships 14 recipes
+in the old shape. Only `sequenced_assembly/ball_lids/ancient_origin_ball_lid` gave
+errors (four), and an `add` rule with the same id and `neoforge:single` fluids, in
+`reliable_recipes/createmonballsoverhaul.json`, silences them. That recipe's first
+deploying step names `unfinished_master_ball` instead of the lid's own
+transitional item, which looks like an upstream copy-paste bug. It is left as
+shipped.
 
 **`recipes/` (plural) is not a recipe folder.** 1.21 reads
 `data/<ns>/recipe/`. Miner's Delight ships its Create integration at
@@ -843,6 +913,63 @@ comes from `horizontalAlignment = RIGHT` with `maxColumns` one below what the
 space fits. Keep `spatial-gui.json5` tracked, because a clone without the flag
 gets realigned to LEFT on its first launch.
 
+## JEI item grouping (JEI++)
+
+JEI has no grouping. The collapsed entries in its item list come from **JEI++**
+(`jei_plus_plus`, `StackGroupManager`), switched in
+`config/jei_plus_plus-client.toml`. It has 45 built-in suffix groups
+(`StackGroupCatalog`: `_wool` … `_slab`, `_log`, `_ingot`, `_sword`, `_boat`,
+`_sapling`, `_seeds`, `_flower`, `_leaves`, `_sign` and more). They match the
+end of the item path, and `mixNamespaceGroups` merges every mod's items into one
+group. There is also an NBT-variant group.
+
+**Custom groups are JSON in `config/jei_plus_plus/stack_groups/`**, re-scanned
+every 0.5 s by file stamp, so edits show without a restart. A file is one group,
+an array, or `{"groups": [...]}`. Each group needs an `id`, and the `type` is
+`tag`, `group` or `regex`:
+- `tag` takes `tag`, plus optional `contents` as more tags.
+- `group` takes `contents` as item ids or `#tags`. `item:` prefixes are accepted.
+- `regex` takes `regex` or `regexes`, tested with `Matcher.matches()` against the
+  full `namespace:path`.
+
+All three take `exclusions`, `name` (literal text, or a lang key if it looks like
+one), `enabled` and `priority` (default 0). The list is sorted by priority, high
+first, and the first match wins. The id `jei_plus_plus:default/<name>` overrides
+a built-in group.
+
+The pack's groups are in `stack_groups/chunkbound.json`, 72 in all:
+- 26 at priority 0. These cover knives, raw fish, dyes, discs, sherds, trim
+  templates and spawn eggs, plus the Cobblemon and Mega Showdown item tags.
+- 46 regex groups at priority 10, for colour and wood families:
+  - Create: Vibrant Vaults, with Create's own undyed vault, packager, frogport,
+    requester and stock link folded in.
+  - Let's Do Furniture: its wood pieces, plus its fabric curtains, lamps, pouffes
+    and sofas, which are named `<piece>_<colour>`, the reverse order.
+  - Another Furniture.
+  - Decorative Storage barrels, crates, baskets, trays and hanging pieces.
+
+They sit at 10 because built-ins are priority 0 and Deco Storage's
+`tray_with_*_planks` would otherwise fall into the built-in `_planks` group.
+JSON groups come before built-ins at equal priority anyway: they are added to the
+list first, and `List.sort` is stable. Grandfather Clocks is at 20, because
+`furniture:[a-z_]+_clock` also matches it.
+
+The regexes were tested against every item model id in the jars. Each item
+matches exactly one group, apart from that clock pair. Before adding a group,
+run the same check, and check it against the built-in suffixes too.
+
+## Tooltips: Foundation vs Tooltip Overhaul
+
+**Let's Do Foundation's improved tooltips are off.** It adds its own rarity
+title (`RarityTitleTooltip`, item icon plus name) and a `RaritySpacerTooltip`
+to any item registered through `FoundationRarities.register`. Bakery,
+Candlelight, Farm & Charm and Vinery register theirs. Tooltip Overhaul draws its
+own icon, title and divider on top, so on those items the divider landed across
+the id line. Corn Expansion registers no rarities, which made it look like a
+per-item bug. `enableImprovedTooltips = false` in `config/foundation-common.toml`
+makes `RarityTooltipFrame.sprite()` return null, so `decorate` leaves the
+tooltip alone. Rarity name colours are a separate toggle and stay on.
+
 ## EMI recipe filters
 
 `assets/emi/recipe/filters/<name>.json` removes recipes from EMI. It is the same
@@ -941,19 +1068,26 @@ Beyond `items`, a rule can select with `blocks`, `fluids`, `effects`, `tags`,
 `mod` (a whole namespace), `patterns` (regex, `/.*_sword/`), `nbt`, `registry`,
 `tag_type`, `dimensions` and `advancements`, and `not` inverts a condition.
 Granular actions exist too — `remove_creative`, `remove_loot`,
-`remove_chest_loot`, `remove_trade`, `remove_enchantment`, `remove_potion` — 18
-in all as of 3.3.0, unchanged in 3.4.0. Global toggles live in `config/reliable_remover.json`; 3.3.0
+`remove_chest_loot`, `remove_trade`, `remove_enchantment`, `remove_potion` — 19
+in all as of 3.9.3. 3.8.0 added `remove_painting`, which keeps a painting variant
+from being picked and hides it everywhere. 3.7.2 made removal rules cover item
+frames too. Global toggles live in `config/reliable_remover.json`; 3.3.0
 renamed `removeItemsFromEmi` to `removeItemsFromRecipeViewers` (default true), so
 the old key in our file is ignored — edit the new name if it ever needs to change.
 Docs:
 <https://moddedmc.wiki/en/project/reliable-remover/latest/docs/reliable-remover/usage>
 
-**Reliable Remover's own `remove_recipe` action does nothing in this pack.** 3.3.0
-added `Action.REMOVE_RECIPE` and a `removeRecipes` toggle, but the only reader is
-`RuleManager.isRecipeBlocked`, reached only through the public
-`ReliableRemoverAPI` — and no installed mod calls it (it is for evandev's own
-recipe viewer, RRV, which is not installed). Do not use it. Recipe work belongs to
-the sibling, **Reliable Recipes** (below).
+**Reliable Remover's own `remove_recipe` action works since 3.9.0.** 3.3.0
+added `Action.REMOVE_RECIPE` and a `removeRecipes` toggle, and up to 3.8.x its
+only reader was `RuleManager.isRecipeBlocked`, which no installed mod called. 3.9.0
+(which needs Reliable Recipes 3.9.0) wires it up. Reliable Recipes asks
+`ReliableRecipesAPI.isRecipeOutputHidden` about each recipe's result, passing the
+context `recipe_output`, and the remover's `RuleManager.isHiddenFromRecipes`
+answers true for removed items and for items under a `remove_recipe` rule. So a
+Remover `remove_recipe` drops every recipe that *makes* the item and leaves the
+item itself in the game. Read from the 3.9.3 bytecode, not yet confirmed in game.
+It selects by item, not by recipe id, so id-keyed removals still belong in
+Reliable Recipes' own `remove_recipe` (below).
 
 **A removed item's recipes are dropped anyway — by Reliable Recipes.** After its
 rules run, `RecipeModifier.processCustomRecipeJson` asks the remover (through the
@@ -987,6 +1121,16 @@ item**, still so in 3.4.0, so it cannot express two different targets for one so
 pack needs exactly that (`raw_cut_small_meats` → `minecraft:mutton` in
 donkey_burger but a tag in stuffed_tiger_skin_pepper). Use Reliable Recipes'
 per-recipe `replace_input` for those, not `replace_with`.
+
+**A `replace_with` on a tag also rewrites recipes that name the tag's items
+directly** (Remover and Recipes 3.6.0). The expansion lives in
+`RecipeModifier.getExpandedReplacements`, which reads only
+`ReliableRecipesAPI.getReplacements()`, the `replace_with` map. Reliable Recipes'
+`replace_input` rules go through `applyRuleReplacement` and still match the
+ingredient exactly as written. The changelog line reads as if it covered both,
+which is easy to misread. The pack has no `replace_with` rules, so it is not
+affected. If one is ever added to a tag such as `#farm_and_charm:raw_pork`, which
+holds KN ham and piglin meat, it would rewrite ham's own recipes as well.
 
 What Reliable Remover replaces cleanly: `c:hidden_from_recipe_viewers` entries,
 creative tab presence, loot, world drops, storage, trades and mob equipment —
@@ -1041,7 +1185,9 @@ Recipe actions (`RecipeRule$Action`): `remove`, `replace_input`,
 `replace_output`, `prevent_repair`, `set_repair_material` — the JSON action names
 are `remove_recipe`, `replace_input`, `replace_output`, `prevent_repair`,
 `set_repair_material`. Tag actions (`TagRule$Action`): `remove_from_tag`,
-`clear_tag`, `remove_all_tags`.
+`clear_tag`, `remove_all_tags`, and since 3.8.0 `add_to_tag`, which adds items or
+blocks to an existing tag. Whether `add_to_tag` takes a `#tag` value as well as
+item ids is untested; the knife tags need that to move out of CBTweaks.
 
 ```json
 [
@@ -1056,7 +1202,11 @@ Recipes are selected by `output`, `id`, `mod`, `type` or `input`; a `/…/` stri
 is a regex, `+#` (or `{"expand": true}`) expands a tag to its members, and `not`
 / `or` / `and` combine conditions. Since 3.3.0 `type` also matches on the path
 alone (`"pot_cooking"`). `remove_recipe` is what replaces a `neoforge:false`
-stanza, and `replace_input` replaces a hand-written retarget.
+stanza, and `replace_input` replaces a hand-written retarget. Since 3.8.2
+`remove_recipe` takes `items` as an alias for `output`, and a `remove_recipe` with
+no filter at all is skipped with a log warning instead of removing every recipe.
+3.8.0 also lets `remove_recipe` catch recipes that other mods add while recipes
+load, and 3.7.0 hides removed recipes, and recipes that use hidden items, in JEI.
 
 ### Adding and overriding recipes
 
@@ -1102,10 +1252,49 @@ Those two adds are gone again, because **`bakery:jar` is no longer retired**
 bottles only into the jar. `SmallCookingPotBlockEntity.isJar` compares against
 `ObjectRegistry.JAR` in code, so no data change can point it at a glass bottle.
 The cake `give_item` overrides and the chocolate/pudding adds went with the
-retirement. The pack's own F&C-pot and FD-pot jam routes now take a jar too,
-so jam comes in a jar everywhere. Those five F&C-pot jam recipes are `add`
-rules in `reliable_recipes/bakery.json`. They used to be CBTweaks overrides of
-Bakery files that 2.1.8 deleted, which had quietly turned them into new recipes.
+retirement.
+
+**Jams are Jam Pot only** (2026-11-23). The pack used to keep its own jam
+routes on the F&C pot (five `add` rules in `reliable_recipes/bakery.json`) and
+the FD pot (five recipes in `compat_cooking_pot.js`, which KC's stockpot also
+picked up). Each cost 3 fruit + sugar + a jar for one jam. The Jam Pot gives 3
+jams from 2 fruit + sugar, plus a jar per jam, so all ten were deleted. Don't
+add them back: Bakery itself dropped its F&C-pot jams when it added the Jam Pot.
+The one thing lost is jam with no player present, since the Jam Pot needs
+stirring and can burn.
+
+**The KC millstone is for cooking ingredients only** (2026-11-24). It ships
+96 recipes, most of them ore doubling, wool to string, flowers to dye and stone
+polishing. All but 13 are removed: `remove_recipe` id lists in
+`reliable_recipes/kaleidoscope_cookery.json` (82) and `kaleidoscope_nether.json`
+(3), plus four pack-made ones dropped from `compat_millstone.js`. What stays makes
+salt, oil, rice, flour, cornmeal, corn flour, sugar, blaze powder, magma cream,
+star dust, wither rib and strider shell. Outputs used by just one or two dishes
+were removed on purpose, since all of them can be made another way. Crystal Lamb
+Chop's amethyst and Wither Bone Soup's coal are two examples. The lists are by
+id, so a millstone recipe a mod adds later is kept until someone checks it.
+
+**The KC millstone also runs every `create:milling` recipe.** KC's
+`compat/create/MillstoneCompat` hooks `MillstoneMatchRecipeEvent$Post`, the same
+way the stockpot falls back to FD cooking. When no millstone recipe matches, it
+tries Create's milling recipes, and it lists all of them under the millstone in
+the recipe viewer. That brought about 60 Create recipes back (dyes, wool to
+string, bone meal, gravel to flint) after the KC removals, with no config switch
+to stop it. **This is left alone for now** (2026-11-28), by choice, including
+`create:milling/sandstone`. Either millstone still turns sandstone into sand
+without a hammer.
+
+The attempt to turn it off had two halves. One was a startup-script
+`NativeEvents.onEvent('lowest', MillstoneMatchRecipeEvent$Post, …)` that put the
+raw output back whenever its id was `MillstoneRecipeSerializer.EMPTY_ID`. The
+other was a client-script `RecipeViewerEvents.removeRecipes` →
+`removeFromCategory('kaleidoscope_cookery:millstone', <every create:milling id>)`,
+with the ids read from the synced recipe manager, since JEI removal takes exact
+ids. It died at startup with `TypeError: redeclaration of var MillstoneMatchPost`,
+because the `const`s sat inside a top-level `if` block. **Rhino 2101 rejects a
+`const` declared in a top-level block.** Use an early `return` inside an event
+callback, or wrap the block in a function. Neither half ever ran, so the approach
+itself is still untested.
 
 The same mod registers two recipe types worth knowing: `reliable_recipes:brewing`
 (`input`, `reagent`, `output` — data-driven potion brewing, applied through
@@ -1136,6 +1325,11 @@ and `tide:bait_plants`. Take "it went up" as the pass condition rather than
 predicting an exact delta.
 
 ### An item id and a tag id can be the same string
+
+**Fixed upstream in Reliable Recipes 3.4.1** ("hiding an item removing recipes
+that use a tag with the same name"). The account below is how it behaved up to
+3.3.1. The `replace_input` rules it led to are kept, because they also move those
+recipes onto the shared `c:` tag.
 
 **Removing an item kills any item tag that shares its id, and every recipe using
 that tag is silently dropped from the recipe manager.** Farm & Charm registers
@@ -1375,14 +1569,17 @@ the same. **Use the highest one on this list that can express the change:**
    `replace_input` for a hand-written ingredient retarget, `add` for a new
    recipe or a whole-recipe override (result swaps, count or arity changes,
    custom fields), `remove` for an item retirement, `remove_from_tag` for a tag
-   `remove` list, Reliable Replacer for a worldgen block override.
+   `remove` list, `add_to_tag` for a listed tag addition, Reliable Replacer for a
+   worldgen block override.
 2. **A KubeJS script (or LootJS / MoreJS).** Recipes generated by code rather
    than listed, and — until tested — recipes gated on which mods are loaded.
-   An added recipe reaches the same parser as a datapack one, so a
-   `neoforge:conditions` block inside it *should* be honoured, but that is
-   unconfirmed; `Platform.isLoaded('modid')` is the known-good gate. Also the
-   only home for item-component edits (food, stack size), tag *additions*, and
-   client-side lang/tooltip work.
+   Reliable Recipes 3.5.0's changelog says `add` recipes respect
+   `neoforge:conditions`, which would let the gated compat recipes in
+   `compat_millstone.js`, `compat_cooking_pot.js` and `compat_pot_cooking.js`
+   move to rule files. That is unconfirmed in game, and
+   `Platform.isLoaded('modid')` is still the known-good gate. Also the only home
+   for item-component edits (food, stack size), tag additions chosen by a
+   predicate, and client-side lang/tooltip work.
 3. **A CBTweaks datapack file.** Last resort, for what neither of the above can
    express: the data map, the vanilla loot restorations, the `minecraft:empty`
    weight rebalance, the `neoforge:none` biome modifiers, and the two Farm &
@@ -1590,9 +1787,10 @@ Chewin's `apple_jelly`, `glow_berry_marmalade` and `sweet_berry_jam` were the FD
 cooking-pot recipes for exactly Bakery's apple, glowberry and sweetberry jam inputs
 (three fruit + sugar, glass bottle). Retiring them left those three jams on the
 F&C pot alone, while strawberry and chocolate, which had our own compat recipes,
-kept every station — a visible gap in EMI. `compat_cooking_pot.js` now covers all
-five. When retiring a duplicate, list the stations its recipes ran on and check
-the survivor still has each.
+kept every station — a visible gap in EMI. `compat_cooking_pot.js` covered all
+five until Bakery's Jam Pot made those routes redundant (see "Jams are Jam Pot
+only"). When retiring a duplicate, list the stations its recipes ran on and
+check the survivor still has each.
 
 **KC's stockpot runs every `farmersdelight:cooking` recipe.**
 `compat/farmersdelight/CookingPotCompat` hooks `StockpotMatchRecipeEvent$Post`:
@@ -1752,11 +1950,21 @@ covers every farm animal in the pack bar that one.
   still reports `NATURAL`. This is the same trap as `EntityEvents.spawned` in
   KubeJS, documented above.
 
-**Cobblemon's own limiter is the Pokemon cap, and it is already tighter than 25.**
+**Cobblemon's own limiter is the Pokemon cap, and it is a density, not a total.**
 `Spawner.calculateSpawnActionsForArea` counts `PokemonEntity`s with
-`getCountsTowardsSpawnCap()` in a 96 x 1000 x 96 box around the spawning zone and
-bails when `nearby / 9 >= max(pokemonPerChunk, spawner.maxPokemonPerChunk)`. Tune
-it in `config/cobblemon/main.json`, not In Control.
+`getCountsTowardsSpawnCap()` in `AABB.ofSize(zoneCenter, 48, 1000, 48)` - `ofSize`
+takes the full width, so that is **48 x 48, a 3 x 3 chunk column** (hence the `/ 9`
+and `ENTITY_LIMIT_CHUNK_RANGE = 3`) - and bails when
+`nearby / 9 >= max(pokemonPerChunk, spawner.maxPokemonPerChunk)`. The box is
+centred on each pass's *zone*, which `PlayerSpawner` picks at a random spot 16-64
+blocks from the player (`minimum`/`maximumSpawningZoneDistanceFromPlayer`), so
+each 48 x 48 patch of that ring fills to the cap on its own. Expect several boxes'
+worth in view, not one. The check also runs once before a pass, so a box one under
+the cap can still take `maximumSpawnsPerPass` (4) more. Herds do not get past that:
+`PokemonHerdSpawnDetail.onSelection` narrows the rest of the pass to the same herd,
+and each member is its own spawn action. This section said 96 x 96 and "per player"
+until 2026-11-29, which was wrong. Tune the cap in `config/cobblemon/main.json`, not
+In Control.
 
 **Cobblemon 1.8.4 deleted six spawn presets that datapacks still name.** Between
 1.8.1 and 1.8.4, `data/cobblemon/spawn_detail_presets/` lost `end_city`,
@@ -1783,11 +1991,29 @@ cuts:
 - `ticksBetweenSpawnAttempts` 30.0 -> 33.3, a 10% cut in spawn throughput. It goes
   on the interval rather than `maximumSpawnsPerPass` because that is an int and
   4 -> 3 would be a 25% cut.
-- `pokemonPerChunk` 1.0 -> 0.88, one Pokemon fewer per player area. The bail test
-  is float `nearby / 9f >= value`, so the cap only moves in steps of 1/9 and a
-  value **between** steps does nothing: 0.9 bails at the same `nearby` (9) as 1.0.
-  The step down to bailing at 8 needs `value <= 8/9 = 0.8889`, and 0.889 is just
-  *above* that, so it is a no-op too. 0.88 sits safely under the boundary.
+- `pokemonPerChunk` 1.0 -> 0.88 -> 0.77 -> 0.65 -> 0.33, six Pokemon fewer per
+  3 x 3 chunk patch (not per player - see the limiter note above). The bail test is float `nearby / 9f >= value`, so the cap only moves in
+  steps of 1/9 and a value **between** steps does nothing: 0.9 bails at the same
+  `nearby` (9) as 1.0. The step down to bailing at 8 needs `value <= 8/9 = 0.8889`,
+  and 0.889 is just *above* that, so it is a no-op too. 0.88 sat safely under that
+  boundary; 0.77 sits under the next one, `7/9 = 0.7778`. The 2026-11-29 request
+  was "15% fewer": 0.77 x 0.85 = 0.65 bails at 6 (`6/9 = 0.6667`, and it stays
+  above `5/9 = 0.5556`), so the ceiling went 6 -> 5, the nearest step to 15%. That still looked crowded,
+  because the cap is per patch, so it went to 0.33 the same day: it bails at 3
+  (`3/9 = 0.3333`, and it stays above `2/9 = 0.2222`), which allows 2 per patch.
+
+**Cobblemon 1.8.4 spawns more without any config change, which is why the cap
+went down a second step.** `Spawner.constrainArea` used to start from the
+zone's bottom corner, nudge it up or down by `maxVerticalCorrectionBlocks`, and
+discard the zone when that failed. 1.8.4 searches up and down from the zone's
+centre, centres the zone vertically on the ground it finds, and checks the
+whole box is loaded (`isBoxLoaded`) instead of two corners. Far fewer zones are
+thrown away on uneven ground, so areas reach the cap faster and stay near it.
+The cap test in `calculateSpawnActionsForArea` and the `countsTowardsSpawnCap`
+count are byte-identical between 1.8.1 and 1.8.4. Only the fill rate moved, not
+the ceiling. After a Cobblemon bump, diff `api/spawning/spawner/Spawner` as well
+as `main.json`. The old jar is still in `.git/lfs/objects` under the oid of its
+LFS pointer.
 
 The reference below is kept because
 every value was read out of the jar and the arithmetic is not what the names
@@ -1795,11 +2021,11 @@ suggest; get these wrong and a change does nothing, or does the opposite.
 
 | Key | Stock | What it actually does |
 |---|---|---|
-| `pokemonPerChunk` | 1.0 (pack: 0.88) | `Spawner.calculateSpawnActionsForArea` counts `PokemonEntity`s with `getCountsTowardsSpawnCap()` in a 96 x 1000 x 96 box around the spawning zone and bails when `nearby / 9 >= max(pokemonPerChunk, spawner.maxPokemonPerChunk)`. 1.0 therefore allows 8 wild Pokemon in that column. |
+| `pokemonPerChunk` | 1.0 (pack: 0.33) | `Spawner.calculateSpawnActionsForArea` counts `PokemonEntity`s with `getCountsTowardsSpawnCap()` in a 48 x 1000 x 48 box (3 x 3 chunks) around the spawning zone and bails when `nearby / 9 >= max(pokemonPerChunk, spawner.maxPokemonPerChunk)`. 1.0 therefore allows 8 wild Pokemon in that column, 0.77 allows 6, 0.65 allows 5 and 0.33 allows 2 - per 48 x 48 patch, not per player, and a pass can overshoot by up to 3. |
 | `pokeSnackPokemonPerChunk` | 2.0 | Same formula for `PokeSnackBlockEntity`'s `FixedAreaSpawner`. **A derived value, not an independent one:** because of the `max(...)`, anything at or below `pokemonPerChunk` does nothing at all. Move it whenever `pokemonPerChunk` moves. |
-| `ticksBetweenSpawnAttempts` | 30.0 (pack: 33.3) | `PlayerSpawner` runs one pass **per player** this often. Each pass does the 96 x 1000 x 96 `getEntitiesOfClass` plus zone generation, so this is the most expensive knob of the set. |
+| `ticksBetweenSpawnAttempts` | 30.0 (pack: 33.3) | `PlayerSpawner` runs one pass **per player** this often. Each pass does the 48 x 1000 x 48 `getEntitiesOfClass` plus zone generation, so this is the most expensive knob of the set. |
 | `maximumSpawnsPerPass` | 4 | Passed as the `max` argument to `SpawningSelector.select`. Spawn throughput is `maximumSpawnsPerPass / ticksBetweenSpawnAttempts`, and **this is the cheap half of that ratio** - the expensive scan has already happened by the time it applies, so changing it adds or removes spawns at near-zero CPU. Tune this before touching the interval. |
-| `minimumDistanceBetweenEntities` | 14.0 | Inflates the zone AABB in `CobblemonSpawningZoneGenerator`; `AreaSpawnablePositionResolver` then rejects positions within it of an existing entity. It interacts with `pokemonPerChunk`: at 20-block spacing a 96 x 96 area only fits about 23 positions, so a raised spacing can make a raised density ceiling unreachable. Tune the two together. |
+| `minimumDistanceBetweenEntities` | 14.0 | Inflates the zone AABB in `CobblemonSpawningZoneGenerator`; `AreaSpawnablePositionResolver` then rejects positions within it of an existing entity. It interacts with `pokemonPerChunk`: at 20-block spacing a 48 x 48 area only fits about 5 positions, so a raised spacing can make a raised density ceiling unreachable. Tune the two together. |
 | `despawnerNearDistance` / `despawnerMinAgeTicks` | 32.0 / 600 | **Leave these alone.** Together they are the only thing stopping a Pokemon vanishing while a player walks toward it. |
 | `despawnerFarDistance` / `despawnerMaxAgeTicks` | 96.0 / 3600 | The outer bounds of the despawn ramp below. |
 
@@ -1816,7 +2042,31 @@ otherwise despawn once
   age > (1 - (dist - near) / (far - near)) * (maxAge - minAge)
 ```
 
-so the further out a Pokemon is, the sooner it goes. Note `despawnerFarDistance`
+so the further out a Pokemon is, the sooner it goes. With the pack's numbers a
+Pokemon older than 30s goes as soon as the nearest player is about 83 blocks
+away (`(1 - (83 - 32) / 64) * 3000 = 600`). Three things stretch that in
+practice (read from the 1.8.4 jar, 2026-11-29):
+
+- **The age is `PokemonEntity.ticksLived`**, which only `tick()` advances and
+  nothing saves to NBT. A Pokemon reloaded from disk starts again at 0 and gets a
+  new 30s grace period.
+- **Does Potato Tick freezes that age, but not the check.** It cancels NeoForge's
+  `EntityTickEvent.Pre` for entities more than `MaxTickableChunkDistanceInHorizontalWidth`
+  (4) chunks from a player. That event fires inside `tickNonPassenger`, after
+  `ServerLevel` has already called `checkDespawn`, so despawn checks keep running
+  but `ticksLived` stops. A Pokemon under 30s old when you walk past about 64
+  blocks never reaches the minimum age and cannot despawn while you stay within
+  simulation distance (8 chunks here).
+- **`savePokemonToWorld: true` (stock) keeps wild Pokemon through a chunk unload,
+  so the pack sets it to `false` (2026-11-29).**
+  `PokemonEntity.shouldBeSaved` returns true for an unowned, non-NPC Pokemon when
+  that flag is on, or when `isPersistenceRequired` (name tag, a held item it can
+  drop). With the flag off, only those and pasture-tethered Pokemon are saved.
+  Owned ones are recalled anyway. So anything not despawned before its chunk
+  stops ticking (fast travel, the frozen young ones above) is written to disk and
+  comes back when you return.
+
+Note `despawnerFarDistance`
 should stay clear of `maximumSpawningZoneDistanceFromPlayer` (64): set equal, a
 freshly spawned Pokemon becomes despawn-eligible 30s later without the player
 moving, which is spawn/despawn churn that costs more than it saves.
@@ -1965,8 +2215,13 @@ candy against a mid-level target, not a fresh one.
 - Per-mod runtime config that's pure per-machine/user noise (`config/attributefix/`,
   `xaero`, `sodium-options.json`, …) is gitignored and untracked on purpose.
   Config holding actual gameplay/balance data we edit
-  (`config/biomeswevegone/`, `config/cobblemon/`, `config/artifacts/`,
+  (`config/biomeswevegone/`, `config/cobblemon/`,
   `config/regions_unexplored/`) is tracked — don't add it back to `.gitignore`.
+- **A removed mod's items in `c:hidden_from_recipe_viewers` break the whole tag.**
+  CBTweaks' copy lists plain item ids, which are required entries. One id with
+  no registered item fails the tag, and every item it hides shows up again in
+  JEI. Artifacts' `aqua_dashers` and `strider_shoes` had to come out with the jar
+  (2026-11-28). When a mod goes, grep this tag for its namespace.
 - **BWG's `config/biomeswevegone/world_generation.json` produces empty diffs.**
   It is tracked because it carries four biome on/off toggles
   (`allium_shrubland`, `eroded_borealis`, `pumpkin_valley`, `shattered_glacier`)
@@ -2087,7 +2342,8 @@ only affects the working directory; `text=auto` still normalizes to LF on commit
 it out wrong and it would show as modified on every launch. It has an `eol=lf`
 exception *below* the toml rule, since later `.gitattributes` lines win. So do
 Subtle Effects' five files under `config/subtle_effects/`, which go through
-fzzy_config's writer. Check a new mod's files before assuming they are CRLF.
+fzzy_config's writer. Chloride, Water Config (`waterconfig.toml`) and Mods Optimizer's
+`config.toml` are LF as well, and have the same kind of exception. Check a new mod's files before assuming they are CRLF.
 
 **Count the bytes with Python, not with the Git Bash tools.** In this shell
 `file` reported the CRLF `jei-client.ini` as plain LF, `grep -c $'\r$'` returned
@@ -2152,6 +2408,17 @@ tick reads a config then throws `Cannot get config value before config is
 loaded` — and *that* is what the crash report shows. Seen with Hourglass blamed
 for a Tim Core failure. Grep the log for `Failed to create mod instance` before
 reading the crash report's stack.
+
+**Entity Model Features 3.3.13 breaks startup here; stay on 3.3.12.** Its
+`rendering.MixinPlayerEntityRenderer` injects into `PlayerRenderer.renderHand`
+with a sugar `@Local ModelPart`. In this pack that method has two `ModelPart`
+locals, so the injection fails with `InvalidImplicitDiscriminatorException: Found
+2 candidate variables but exactly 1 is required`. The resulting
+`MixinTransformerError` takes Puzzles Lib down while it loads, and with it Pick Up
+Notifier, Fast Item Frames, Pixelshot and Overflowing Bars. The crash report then
+blames Hourglass, as described above. EMF 3.3.12 with ETF 7.2.7 is the last
+working pair (2026-11-29). Check the log for this mixin before taking another EMF
+update.
 
 **Tim Core can fail to construct at random.** Its `AbstractMod` constructor
 subscribes to `CobblemonEvents.HABITAT_SPAWN_ACTIVATED`, and three mods here run

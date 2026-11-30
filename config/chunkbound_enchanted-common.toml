@@ -1,0 +1,52 @@
+#What the enchanting table, loot, traders and mobs may give, and which of them the rule covers.
+[levelCap]
+	#In CAP mode, the highest level a natural source can give. Also the highest book level
+	#shown in the creative menu and JEI.
+	# Default: 1
+	# Range: 1 ~ 255
+	maxObtainableLevel = 1
+	#Enchantment ids the rule leaves alone, e.g. minecraft:sharpness. Ids of enchantments that are not installed are ignored.
+	exemptEnchantments = []
+	#Apply the rule to the enchanting table. In STRIP mode the table offers nothing.
+	capEnchantingTable = true
+	#Apply the rule to loot: chests, fishing, bartering, mob drops and vaults. Stripped books become plain books.
+	capLoot = true
+	#Apply the rule to villager and wandering trader offers. In STRIP mode enchanted book trades are removed.
+	capVillagerTrades = true
+	#Apply the rule to the gear mobs spawn with.
+	capMobGear = true
+	#Apply the rule to any other random enchanting, such as mods that enchant items through vanilla's code.
+	capOtherRolls = true
+	#Hide books above maxObtainableLevel in the creative menu and JEI.
+	hideInCreative = true
+	#STRIP: natural sources give no enchantments, so crafting books is the only way to get them.
+	#CAP: natural sources give enchantments up to maxObtainableLevel.
+	#ALLOW: vanilla behaviour.
+	#Allowed Values: STRIP, CAP, ALLOW
+	naturalEnchantments = "STRIP"
+
+#Anvil rules.
+[anvil]
+	#Stop anvils from raising an enchantment's level by combining two items or books.
+	blockAnvilLevelUps = true
+	#Items stop at 0 durability instead of breaking. A broken item does no damage, gives no
+	#armor, can't mine faster or be used, and its enchantments do nothing until it is repaired
+	#at an anvil or grindstone. Its tooltip just says Broken.
+	preventBreaking = true
+	#Repairing at an anvil always costs 1 level, whatever the item, its enchantments or how
+	#often it has been worked, and never shows Too Expensive. A repair is the item's repair
+	#material, or a second copy of the item that adds no new enchantment. Repairs also stop
+	#raising the item's prior-work penalty.
+	repairsCostOneLevel = true
+
+#Turn each part of the mod on or off.
+[modules]
+	#Crafting module: enchantments come only from crafting books. Covers the natural-source
+	#rule below, the book recipes and hiding higher books in the creative menu. Turning it off
+	#gives vanilla enchanting back. Book recipes change on world reload.
+	craftingModule = true
+	#Quest module: using an item works toward its enchantments' next level, shown in the tooltip.
+	questModule = true
+	#Anvil module: anvils can't raise enchantment levels, and items stop at 0 durability
+	#instead of breaking, until repaired. See the anvil section.
+	anvilModule = true

@@ -101,6 +101,11 @@ config/QuantifiedAPI/
 # they are missing. config.toml and any real script stay tracked.
 config/crash_assistant/scripts/**/example.jexl
 config/crash_assistant/crash_assistant_localization_overrides/README.md
+# Mods Optimizer downloads its client/server mod list and a checksum for it.
+# config.toml (written only when missing) and the hand-kept
+# mods-database-override.json stay tracked.
+config/mods_optimizer/mods-database.json
+config/mods_optimizer/mods-database.json.sha256
 
 # KubeJS's own regenerated runtime settings (not scripts/data)
 kubejs/config/
@@ -136,3 +141,5 @@ config/*.toml.bak
 config/**/*.bak.[0-9]*
 config/**/*.json.bak
 config/**/*.defaults.json
+# Chloride keeps numbered copies of its client config when it migrates one.
+config/chloride-client.toml_backup*

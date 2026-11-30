@@ -113,5 +113,52 @@
         "action": "replace_input",
         "target": "#farm_and_charm:bread",
         "replacement": "#c:bread"
+    },
+    {
+        "action": "add",
+        "id": "farm_and_charm:lettuce_from_bag",
+        "recipe": {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": [
+                {
+                    "item": "farm_and_charm:lettuce_bag"
+                }
+            ],
+            "result": {
+                "id": "farmersdelight:cabbage",
+                "count": 9
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "farm_and_charm:tomato_from_bag",
+        "recipe": {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": [
+                {
+                    "item": "farm_and_charm:tomato_bag"
+                }
+            ],
+            "result": {
+                "id": "farmersdelight:tomato",
+                "count": 9
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "farm_and_charm:cutting_board/bacon",
+        "recipe": {
+            "type": "farm_and_charm:cutting_board",
+            "ingredient": {
+                "item": "minecraft:porkchop"
+            },
+            "result": {
+                "id": "farmersdelight:bacon",
+                "count": 2
+            },
+            "experience": 0.1
+        }
     }
 ]

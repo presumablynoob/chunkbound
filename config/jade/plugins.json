@@ -101,8 +101,15 @@
     "block_properties": false,
     "mod_name": true
   },
+  "create_mob_spawners": {
+    "spawner_progress": true
+  },
   "balm": {
     "jade": true
+  },
+  "functionalstorage": {
+    "armory": true,
+    "drawer": true
   },
   "jadeaddons": {
     "equipment_requirement": ""
@@ -135,6 +142,10 @@
   },
   "exposure_space": {
     "analyzer": true
+  },
+  "item_descriptions": {
+    "block_descriptions": true,
+    "entity_descriptions": true
   },
   "mega_showdown": {
     "jade": true

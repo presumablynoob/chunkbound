@@ -1,0 +1,51 @@
+#Quest lines in item tooltips, and the key that shows them.
+[tooltip]
+	#Show each enchantment's quest and progress meter in item tooltips.
+	showQuestTooltips = true
+	#Key to hold while hovering to see the full quests: meter, next level and what to do.
+	#Without it, items show the short meter (see compactQuests). ANY means Shift, Ctrl or Alt.
+	#ALWAYS shows the full quests without a key.
+	#Allowed Values: ANY, CONTROL, SHIFT, ALT, ALWAYS
+	questKey = "ALT"
+	#Add a line telling you which key shows quests and descriptions, when it is not held.
+	showKeyHint = false
+	#Mark maxed enchantments with "Max level" while quests are shown.
+	showMaxLevel = true
+	#Show progress numbers next to the meter.
+	showNumbers = true
+	#Length of the meter shown while the key is held, in spaces.
+	# Default: 20
+	# Range: 5 ~ 40
+	barLength = 20
+	#Colour of the quest lines: the filled part of the meter, the done count, the next level
+	#and the quest text.
+	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
+	barColor = "GREEN"
+	#Colour of an enchantment's name, e.g. "Sharpness V", once it is at its max level.
+	#Curses keep their red.
+	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
+	maxLevelColor = "GOLD"
+	#When the key isn't held, show a short meter and done/goal under each enchantment.
+	#Off: the tooltip shows only the enchantments until the key is held.
+	compactQuests = true
+	#Length of the short meter, in spaces.
+	# Default: 12
+	# Range: 4 ~ 40
+	compactBarLength = 12
+
+#A short description under each enchantment's name.
+[descriptions]
+	#When descriptions show on enchanted items, such as a sword. Off by default, so item
+	#tooltips show only the enchantments and quests. WITH_KEY: while the quest key is held.
+	#Allowed Values: ALWAYS, WITH_KEY, NEVER
+	itemDescriptions = "NEVER"
+	#When descriptions show on enchanted books, in the inventory and in JEI.
+	#Allowed Values: ALWAYS, WITH_KEY, NEVER
+	bookDescriptions = "ALWAYS"
+	#Colour of the description text.
+	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
+	descriptionColor = "DARK_GRAY"
+	#Width in pixels a description line can reach before it wraps.
+	# Default: 200
+	# Range: 80 ~ 400
+	descriptionWidth = 200

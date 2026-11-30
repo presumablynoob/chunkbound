@@ -1,0 +1,30 @@
+[
+    {
+        "action": "add",
+        "id": "create:crafting/kinetics/controller_rail",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "key": {
+                "A": {
+                    "tag": "c:ingots/gold"
+                },
+                "E": {
+                    "item": "create:electron_tube"
+                },
+                "S": {
+                    "tag": "c:rods/wooden"
+                }
+            },
+            "pattern": [
+                "A A",
+                "ASA",
+                "AEA"
+            ],
+            "result": {
+                "count": 12,
+                "id": "create:controller_rail"
+            }
+        }
+    }
+]

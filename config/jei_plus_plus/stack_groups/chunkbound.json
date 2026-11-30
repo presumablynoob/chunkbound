@@ -1,0 +1,482 @@
+{
+  "groups": [
+    {
+      "id": "chunkbound:knives",
+      "type": "tag",
+      "name": "Knives",
+      "tag": "c:tools/knife"
+    },
+    {
+      "id": "chunkbound:raw_fish",
+      "type": "tag",
+      "name": "Raw Fish",
+      "tag": "c:foods/raw_fish"
+    },
+    {
+      "id": "chunkbound:dyes",
+      "type": "tag",
+      "name": "Dyes",
+      "tag": "c:dyes"
+    },
+    {
+      "id": "chunkbound:music_discs",
+      "type": "tag",
+      "name": "Music Discs",
+      "tag": "c:music_discs"
+    },
+    {
+      "id": "chunkbound:pottery_sherds",
+      "type": "tag",
+      "name": "Pottery Sherds",
+      "tag": "minecraft:decorated_pot_sherds"
+    },
+    {
+      "id": "chunkbound:smithing_templates",
+      "type": "tag",
+      "name": "Armor Trim Templates",
+      "tag": "minecraft:trim_templates"
+    },
+    {
+      "id": "chunkbound:spawn_eggs",
+      "type": "regex",
+      "name": "Spawn Eggs",
+      "regex": ".*_spawn_egg"
+    },
+    {
+      "id": "chunkbound:poke_balls",
+      "type": "tag",
+      "name": "Poké Balls",
+      "tag": "cobblemon:poke_balls"
+    },
+    {
+      "id": "chunkbound:apricorns",
+      "type": "tag",
+      "name": "Apricorns",
+      "tag": "cobblemon:apricorns"
+    },
+    {
+      "id": "chunkbound:berries",
+      "type": "tag",
+      "name": "Berries",
+      "tag": "cobblemon:berries"
+    },
+    {
+      "id": "chunkbound:mints",
+      "type": "tag",
+      "name": "Mints",
+      "tag": "cobblemon:mints"
+    },
+    {
+      "id": "chunkbound:evolution_stones",
+      "type": "tag",
+      "name": "Evolution Stones",
+      "tag": "cobblemon:evolution_stones"
+    },
+    {
+      "id": "chunkbound:type_gems",
+      "type": "tag",
+      "name": "Type Gems",
+      "tag": "cobblemon:type_gems"
+    },
+    {
+      "id": "chunkbound:fossils",
+      "type": "tag",
+      "name": "Fossils",
+      "tag": "cobblemon:fossils"
+    },
+    {
+      "id": "chunkbound:candies",
+      "type": "tag",
+      "name": "Candies",
+      "tag": "cobblemon:candies"
+    },
+    {
+      "id": "chunkbound:vitamins",
+      "type": "tag",
+      "name": "Vitamins",
+      "tag": "cobblemon:vitamins"
+    },
+    {
+      "id": "chunkbound:restores",
+      "type": "tag",
+      "name": "Potions and Restores",
+      "tag": "cobblemon:restores"
+    },
+    {
+      "id": "chunkbound:aprijuices",
+      "type": "tag",
+      "name": "Aprijuices",
+      "tag": "cobblemon:aprijuices"
+    },
+    {
+      "id": "chunkbound:sweets",
+      "type": "tag",
+      "name": "Sweets",
+      "tag": "cobblemon:sweets"
+    },
+    {
+      "id": "chunkbound:mochis",
+      "type": "tag",
+      "name": "Mochi",
+      "tag": "cobblemon:mochis"
+    },
+    {
+      "id": "chunkbound:mega_stones",
+      "type": "tag",
+      "name": "Mega Stones",
+      "tag": "mega_showdown:mega_stone"
+    },
+    {
+      "id": "chunkbound:z_crystals",
+      "type": "tag",
+      "name": "Z-Crystals",
+      "tag": "mega_showdown:z_crystal"
+    },
+    {
+      "id": "chunkbound:tera_shards",
+      "type": "tag",
+      "name": "Tera Shards",
+      "tag": "mega_showdown:tera_shard"
+    },
+    {
+      "id": "chunkbound:arceus_plates",
+      "type": "tag",
+      "name": "Arceus Plates",
+      "tag": "mega_showdown:arceus_plate"
+    },
+    {
+      "id": "chunkbound:silvally_memories",
+      "type": "tag",
+      "name": "Silvally Memories",
+      "tag": "mega_showdown:silvally_memory"
+    },
+    {
+      "id": "chunkbound:genesect_drives",
+      "type": "tag",
+      "name": "Genesect Drives",
+      "tag": "mega_showdown:genesect_drive"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/item_vault",
+      "type": "regex",
+      "name": "Item Vaults",
+      "priority": 10,
+      "regex": "create:item_vault|create_vibrant_vaults:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_item_vault"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/vertical_item_vault",
+      "type": "regex",
+      "name": "Vertical Item Vaults",
+      "priority": 10,
+      "regex": "create_vibrant_vaults:((white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_)?vertical_item_vault"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/packager",
+      "type": "regex",
+      "name": "Packagers",
+      "priority": 10,
+      "regex": "create:packager|create_vibrant_vaults:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_packager"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/package_frogport",
+      "type": "regex",
+      "name": "Package Frogports",
+      "priority": 10,
+      "regex": "create:package_frogport|create_vibrant_vaults:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_package_frogport"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/redstone_requester",
+      "type": "regex",
+      "name": "Redstone Requesters",
+      "priority": 10,
+      "regex": "create:redstone_requester|create_vibrant_vaults:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_redstone_requester"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/stock_link",
+      "type": "regex",
+      "name": "Stock Links",
+      "priority": 10,
+      "regex": "create:stock_link|create_vibrant_vaults:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_stock_link"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/basic_shipping_container",
+      "type": "regex",
+      "name": "Basic Shipping Containers",
+      "priority": 10,
+      "regex": "create_vibrant_vaults:((white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_)?basic_shipping_container"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/vertical_basic_shipping_container",
+      "type": "regex",
+      "name": "Vertical Basic Shipping Containers",
+      "priority": 10,
+      "regex": "create_vibrant_vaults:((white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_)?vertical_basic_shipping_container"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/shipping_container",
+      "type": "regex",
+      "name": "Shipping Containers",
+      "priority": 10,
+      "regex": "create_vibrant_vaults:((white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_)?shipping_container"
+    },
+    {
+      "id": "chunkbound:vibrant_vaults/vertical_shipping_container",
+      "type": "regex",
+      "name": "Vertical Shipping Containers",
+      "priority": 10,
+      "regex": "create_vibrant_vaults:((white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_)?vertical_shipping_container"
+    },
+    {
+      "id": "chunkbound:furniture/bench",
+      "type": "regex",
+      "name": "Benches",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_bench"
+    },
+    {
+      "id": "chunkbound:furniture/cabinet",
+      "type": "regex",
+      "name": "Cabinets",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_cabinet"
+    },
+    {
+      "id": "chunkbound:furniture/desk",
+      "type": "regex",
+      "name": "Desks",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_desk"
+    },
+    {
+      "id": "chunkbound:furniture/desk_chair",
+      "type": "regex",
+      "name": "Desk Chairs",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_desk_chair"
+    },
+    {
+      "id": "chunkbound:furniture/dresser",
+      "type": "regex",
+      "name": "Dressers",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_dresser"
+    },
+    {
+      "id": "chunkbound:furniture/mirror",
+      "type": "regex",
+      "name": "Mirrors",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_mirror"
+    },
+    {
+      "id": "chunkbound:furniture/shutter",
+      "type": "regex",
+      "name": "Shutters",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_shutter"
+    },
+    {
+      "id": "chunkbound:furniture/wardrobe",
+      "type": "regex",
+      "name": "Wardrobes",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_wardrobe"
+    },
+    {
+      "id": "chunkbound:furniture/clock",
+      "type": "regex",
+      "name": "Clocks",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_clock"
+    },
+    {
+      "id": "chunkbound:furniture/grandfather_clock",
+      "type": "regex",
+      "name": "Grandfather Clocks",
+      "priority": 20,
+      "regex": "furniture:[a-z_]+_grandfather_clock"
+    },
+    {
+      "id": "chunkbound:furniture/curtain",
+      "type": "regex",
+      "name": "Curtains",
+      "priority": 10,
+      "regex": "furniture:curtain_[a-z_]+"
+    },
+    {
+      "id": "chunkbound:furniture/lamp",
+      "type": "regex",
+      "name": "Lamps",
+      "priority": 10,
+      "regex": "furniture:lamp_[a-z_]+"
+    },
+    {
+      "id": "chunkbound:furniture/pouffe",
+      "type": "regex",
+      "name": "Pouffes",
+      "priority": 10,
+      "regex": "furniture:pouffe_[a-z_]+"
+    },
+    {
+      "id": "chunkbound:furniture/sofa",
+      "type": "regex",
+      "name": "Sofas",
+      "priority": 10,
+      "regex": "furniture:sofa_[a-z_]+"
+    },
+    {
+      "id": "chunkbound:another_furniture/awning",
+      "type": "regex",
+      "name": "Awnings",
+      "priority": 10,
+      "regex": "another_furniture:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_awning"
+    },
+    {
+      "id": "chunkbound:another_furniture/curtain",
+      "type": "regex",
+      "name": "Curtains",
+      "priority": 10,
+      "regex": "another_furniture:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_curtain"
+    },
+    {
+      "id": "chunkbound:another_furniture/lamp",
+      "type": "regex",
+      "name": "Lamps",
+      "priority": 10,
+      "regex": "another_furniture:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_lamp"
+    },
+    {
+      "id": "chunkbound:another_furniture/sofa",
+      "type": "regex",
+      "name": "Sofas",
+      "priority": 10,
+      "regex": "another_furniture:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_sofa"
+    },
+    {
+      "id": "chunkbound:another_furniture/stool",
+      "type": "regex",
+      "name": "Stools",
+      "priority": 10,
+      "regex": "another_furniture:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_stool"
+    },
+    {
+      "id": "chunkbound:another_furniture/tall_stool",
+      "type": "regex",
+      "name": "Tall Stools",
+      "priority": 10,
+      "regex": "another_furniture:(white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_tall_stool"
+    },
+    {
+      "id": "chunkbound:another_furniture/bench",
+      "type": "regex",
+      "name": "Benches",
+      "priority": 10,
+      "regex": "another_furniture:[a-z_]+_bench"
+    },
+    {
+      "id": "chunkbound:another_furniture/chair",
+      "type": "regex",
+      "name": "Chairs",
+      "priority": 10,
+      "regex": "another_furniture:[a-z_]+_chair"
+    },
+    {
+      "id": "chunkbound:another_furniture/drawer",
+      "type": "regex",
+      "name": "Drawers",
+      "priority": 10,
+      "regex": "another_furniture:[a-z_]+_drawer"
+    },
+    {
+      "id": "chunkbound:another_furniture/flower_box",
+      "type": "regex",
+      "name": "Flower Boxes",
+      "priority": 10,
+      "regex": "another_furniture:[a-z_]+_flower_box"
+    },
+    {
+      "id": "chunkbound:another_furniture/shelf",
+      "type": "regex",
+      "name": "Shelves",
+      "priority": 10,
+      "regex": "another_furniture:[a-z_]+_shelf"
+    },
+    {
+      "id": "chunkbound:another_furniture/shutter",
+      "type": "regex",
+      "name": "Shutters",
+      "priority": 10,
+      "regex": "another_furniture:[a-z_]+_shutter"
+    },
+    {
+      "id": "chunkbound:another_furniture/table",
+      "type": "regex",
+      "name": "Tables",
+      "priority": 10,
+      "regex": "another_furniture:[a-z_]+_table"
+    },
+    {
+      "id": "chunkbound:deco_storage/barrel",
+      "type": "regex",
+      "name": "Barrels",
+      "priority": 10,
+      "regex": "deco_storage:(barrel_with_[a-z_]+|empty_barrel)"
+    },
+    {
+      "id": "chunkbound:deco_storage/crate",
+      "type": "regex",
+      "name": "Crates",
+      "priority": 10,
+      "regex": "deco_storage:(crate_with_[a-z_]+|empty_crate)"
+    },
+    {
+      "id": "chunkbound:deco_storage/basket",
+      "type": "regex",
+      "name": "Baskets",
+      "priority": 10,
+      "regex": "deco_storage:(basket_with_[a-z_]+|empty_basket)"
+    },
+    {
+      "id": "chunkbound:deco_storage/tray",
+      "type": "regex",
+      "name": "Trays",
+      "priority": 10,
+      "regex": "deco_storage:(tray_with_[a-z_]+|empty_tray)"
+    },
+    {
+      "id": "chunkbound:deco_storage/hanging",
+      "type": "regex",
+      "name": "Hanging Storage",
+      "priority": 10,
+      "regex": "deco_storage:(hanging_[a-z_]+|hanger)"
+    },
+    {
+      "id": "chunkbound:furniture/chimney",
+      "type": "regex",
+      "name": "Chimneys",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_chimney"
+    },
+    {
+      "id": "chunkbound:furniture/fish_tank",
+      "type": "regex",
+      "name": "Fish Tanks",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_fish_tank"
+    },
+    {
+      "id": "chunkbound:furniture/planter",
+      "type": "regex",
+      "name": "Planters",
+      "priority": 10,
+      "regex": "furniture:[a-z_]+_planter"
+    },
+    {
+      "id": "chunkbound:furniture/street_lantern",
+      "type": "regex",
+      "name": "Street Lanterns",
+      "priority": 10,
+      "regex": "furniture:([a-z_]+_)?street_lantern_item"
+    }
+  ]
+}

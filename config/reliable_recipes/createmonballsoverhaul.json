@@ -1,0 +1,126 @@
+[
+  {
+    "action": "add",
+    "id": "createmonballsoverhaul:sequenced_assembly/ball_lids/ancient_origin_ball_lid",
+    "recipe": {
+      "type": "create:sequenced_assembly",
+      "ingredient": {
+        "item": "createmonballsoverhaul:red_ball_lid"
+      },
+      "loops": 2,
+      "results": [
+        {
+          "id": "createmonballsoverhaul:ancient_origin_ball_lid"
+        }
+      ],
+      "sequence": [
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "createmonballsoverhaul:unfinished_master_ball"
+            },
+            [
+              {
+                "item": "minecraft:netherite_scrap"
+              }
+            ]
+          ],
+          "results": [
+            {
+              "id": "createmonballsoverhaul:unfinished_master_ball"
+            }
+          ]
+        },
+        {
+          "type": "create:filling",
+          "ingredients": [
+            {
+              "item": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            },
+            {
+              "type": "neoforge:single",
+              "amount": 250,
+              "fluid": "minecraft:lava"
+            }
+          ],
+          "results": [
+            {
+              "id": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            }
+          ]
+        },
+        {
+          "type": "create:pressing",
+          "ingredients": [
+            {
+              "item": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            }
+          ],
+          "results": [
+            {
+              "id": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            }
+          ]
+        },
+        {
+          "type": "create:filling",
+          "ingredients": [
+            {
+              "item": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            },
+            {
+              "type": "neoforge:single",
+              "amount": 100,
+              "fluid": "createmonballsoverhaul:source_standard_tumblestone_coating"
+            }
+          ],
+          "results": [
+            {
+              "id": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            }
+          ]
+        },
+        {
+          "type": "create:filling",
+          "ingredients": [
+            {
+              "item": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            },
+            {
+              "type": "neoforge:single",
+              "amount": 100,
+              "fluid": "createmonballsoverhaul:source_light_tumblestone_coating"
+            }
+          ],
+          "results": [
+            {
+              "id": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            }
+          ]
+        },
+        {
+          "type": "create:filling",
+          "ingredients": [
+            {
+              "item": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            },
+            {
+              "type": "neoforge:single",
+              "amount": 100,
+              "fluid": "createmonballsoverhaul:source_dense_tumblestone_coating"
+            }
+          ],
+          "results": [
+            {
+              "id": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+            }
+          ]
+        }
+      ],
+      "transitional_item": {
+        "id": "createmonballsoverhaul:unfinished_ancient_origin_ball_lid"
+      }
+    }
+  }
+]

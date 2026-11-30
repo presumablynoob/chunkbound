@@ -14,37 +14,6 @@ ServerEvents.recipes(event => {
     if (mods.every(m => Platform.isLoaded(m))) event.custom(recipe).id(id)
   }
 
-  // The apple, glowberry and sweetberry jams had a cooking-pot route through
-  // Brewin' & Chewin's apple_jelly, glow_berry_marmalade and sweet_berry_jam -
-  // same inputs. Retiring those three items took the route with them, so these
-  // restore it for the Bakery jams, in Bakery's jar like its own Jam Pot. KC's stockpot runs any
-  // farmersdelight:cooking recipe as a fallback (CookingPotCompat), so each one
-  // also appears under the stockpot.
-  when(["bakery", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/apple_jam', {
-    type: "farmersdelight:cooking",
-    recipe_book_tab: "meals",
-    ingredients: [
-      {
-        item: "minecraft:apple"
-      },
-      {
-        item: "minecraft:apple"
-      },
-      {
-        item: "minecraft:apple"
-      },
-      {
-        item: "minecraft:sugar"
-      }
-    ],
-    container: {
-      id: "bakery:jar"
-    },
-    result: {
-      id: "bakery:apple_jam"
-    }
-  })
-
   when(["farm_and_charm", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/barley_soup', {
     type: "farmersdelight:cooking",
     recipe_book_tab: "meals",
@@ -115,28 +84,6 @@ ServerEvents.recipes(event => {
     }
   })
 
-  when(["bakery", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/chocolate_jam', {
-    type: "farmersdelight:cooking",
-    recipe_book_tab: "meals",
-    ingredients: [
-      {
-        tag: "bakery:milk"
-      },
-      {
-        tag: "bakery:chocolate"
-      },
-      {
-        item: "minecraft:sugar"
-      }
-    ],
-    container: {
-      id: "bakery:jar"
-    },
-    result: {
-      id: "bakery:chocolate_jam"
-    }
-  })
-
   when(["candlelight", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/chocolate_mousse', {
     type: "farmersdelight:cooking",
     recipe_book_tab: "meals",
@@ -181,31 +128,6 @@ ServerEvents.recipes(event => {
     result: {
       id: "farm_and_charm:corn_grits",
       count: 1
-    }
-  })
-
-  when(["bakery", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/glowberry_jam', {
-    type: "farmersdelight:cooking",
-    recipe_book_tab: "meals",
-    ingredients: [
-      {
-        item: "minecraft:glow_berries"
-      },
-      {
-        item: "minecraft:glow_berries"
-      },
-      {
-        item: "minecraft:glow_berries"
-      },
-      {
-        item: "minecraft:sugar"
-      }
-    ],
-    container: {
-      id: "bakery:jar"
-    },
-    result: {
-      id: "bakery:glowberry_jam"
     }
   })
 
@@ -472,31 +394,6 @@ ServerEvents.recipes(event => {
     }
   })
 
-  when(["bakery", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/strawberry_jam', {
-    type: "farmersdelight:cooking",
-    recipe_book_tab: "meals",
-    ingredients: [
-      {
-        item: "farm_and_charm:strawberry"
-      },
-      {
-        item: "farm_and_charm:strawberry"
-      },
-      {
-        item: "farm_and_charm:strawberry"
-      },
-      {
-        item: "minecraft:sugar"
-      }
-    ],
-    container: {
-      id: "bakery:jar"
-    },
-    result: {
-      id: "bakery:strawberry_jam"
-    }
-  })
-
   when(["farm_and_charm", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/strawberry_tea', {
     type: "farmersdelight:cooking",
     recipe_book_tab: "meals",
@@ -518,31 +415,6 @@ ServerEvents.recipes(event => {
     result: {
       id: "farm_and_charm:strawberry_tea",
       count: 1
-    }
-  })
-
-  when(["bakery", "farmersdelight"], 'chunkbound:compat/cooking_pot/farm_and_charm/pot_cooking/sweetberry_jam', {
-    type: "farmersdelight:cooking",
-    recipe_book_tab: "meals",
-    ingredients: [
-      {
-        item: "minecraft:sweet_berries"
-      },
-      {
-        item: "minecraft:sweet_berries"
-      },
-      {
-        item: "minecraft:sweet_berries"
-      },
-      {
-        item: "minecraft:sugar"
-      }
-    ],
-    container: {
-      id: "bakery:jar"
-    },
-    result: {
-      id: "bakery:sweetberry_jam"
     }
   })
 

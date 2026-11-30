@@ -1,4 +1,6 @@
 // Kaleidoscope Cookery millstone equivalents of other mods' milling.
+// Only food ingredients are milled here - the pack keeps the millstone for
+// cooking (see reliable_recipes/kaleidoscope_cookery.json).
 //
 // These recipes have no counterpart in any mod jar - the pack invents them. A
 // Reliable Recipes `add` rule could carry the JSON, but each recipe is gated on
@@ -36,17 +38,6 @@ ServerEvents.recipes(event => {
     }
   })
 
-  when(["farm_and_charm", "kaleidoscope_cookery"], 'chunkbound:compat/millstone/farm_and_charm/mincer/fertilizer', {
-    type: "kaleidoscope_cookery:millstone",
-    ingredient: {
-      item: "minecraft:rotten_flesh"
-    },
-    result: {
-      id: "farm_and_charm:fertilizer",
-      count: 1
-    }
-  })
-
   when(["farm_and_charm", "kaleidoscope_cookery"], 'chunkbound:compat/millstone/farm_and_charm/mincer/flour', {
     type: "kaleidoscope_cookery:millstone",
     ingredient: {
@@ -55,39 +46,6 @@ ServerEvents.recipes(event => {
     result: {
       id: "farm_and_charm:flour",
       count: 4
-    }
-  })
-
-  when(["farm_and_charm", "kaleidoscope_cookery"], 'chunkbound:compat/millstone/farm_and_charm/mincer/lettuce_seeds', {
-    type: "kaleidoscope_cookery:millstone",
-    ingredient: {
-      tag: "c:foods/cabbage"
-    },
-    result: {
-      id: "farmersdelight:cabbage_seeds",
-      count: 3
-    }
-  })
-
-  when(["farm_and_charm", "kaleidoscope_cookery"], 'chunkbound:compat/millstone/farm_and_charm/mincer/strawberry_seeds', {
-    type: "kaleidoscope_cookery:millstone",
-    ingredient: {
-      item: "farm_and_charm:strawberry"
-    },
-    result: {
-      id: "farm_and_charm:strawberry_seeds",
-      count: 4
-    }
-  })
-
-  when(["farm_and_charm", "kaleidoscope_cookery"], 'chunkbound:compat/millstone/farm_and_charm/mincer/tomato_seeds', {
-    type: "kaleidoscope_cookery:millstone",
-    ingredient: {
-      tag: "c:foods/tomato"
-    },
-    result: {
-      id: "farmersdelight:tomato_seeds",
-      count: 3
     }
   })
 })

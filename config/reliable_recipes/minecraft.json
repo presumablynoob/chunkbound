@@ -1,0 +1,245 @@
+[
+    {
+        "action": "add",
+        "id": "chunkbound:building/gravel_from_cobblestone_and_sand",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "building",
+            "pattern": [
+                "CS",
+                "SC"
+            ],
+            "key": {
+                "C": {
+                    "tag": "c:cobblestones/normal"
+                },
+                "S": {
+                    "item": "minecraft:sand"
+                }
+            },
+            "result": {
+                "id": "minecraft:gravel",
+                "count": 4
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "chunkbound:building/red_sand_from_dye",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "building",
+            "pattern": [
+                "###",
+                "#D#",
+                "###"
+            ],
+            "key": {
+                "#": {
+                    "item": "minecraft:sand"
+                },
+                "D": {
+                    "tag": "c:dyes/red"
+                }
+            },
+            "result": {
+                "id": "minecraft:red_sand",
+                "count": 8
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "chunkbound:building/clay_ball_from_clay",
+        "recipe": {
+            "type": "minecraft:crafting_shapeless",
+            "category": "misc",
+            "ingredients": [
+                {
+                    "item": "minecraft:clay"
+                }
+            ],
+            "result": {
+                "id": "minecraft:clay_ball",
+                "count": 4
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "minecraft:rail",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": [
+                "X X",
+                "X#X",
+                "X X"
+            ],
+            "key": {
+                "#": {
+                    "tag": "c:rods/wooden"
+                },
+                "X": {
+                    "tag": "c:ingots/iron"
+                }
+            },
+            "result": {
+                "id": "minecraft:rail",
+                "count": 24
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "chunkbound:building/rail_from_copper",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": [
+                "X X",
+                "X#X",
+                "X X"
+            ],
+            "key": {
+                "#": {
+                    "tag": "c:rods/wooden"
+                },
+                "X": {
+                    "tag": "c:ingots/copper"
+                }
+            },
+            "result": {
+                "id": "minecraft:rail",
+                "count": 16
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "minecraft:powered_rail",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "key": {
+                "#": {
+                    "tag": "c:rods/wooden"
+                },
+                "R": {
+                    "item": "minecraft:redstone"
+                },
+                "X": {
+                    "tag": "c:ingots/gold"
+                }
+            },
+            "pattern": [
+                "X X",
+                "X#X",
+                "XRX"
+            ],
+            "result": {
+                "count": 12,
+                "id": "minecraft:powered_rail"
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "minecraft:detector_rail",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "key": {
+                "#": {
+                    "item": "minecraft:stone_pressure_plate"
+                },
+                "R": {
+                    "item": "minecraft:redstone"
+                },
+                "X": {
+                    "tag": "c:ingots/iron"
+                }
+            },
+            "pattern": [
+                "X X",
+                "X#X",
+                "XRX"
+            ],
+            "result": {
+                "count": 12,
+                "id": "minecraft:detector_rail"
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "minecraft:activator_rail",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "key": {
+                "#": {
+                    "item": "minecraft:redstone_torch"
+                },
+                "S": {
+                    "tag": "c:rods/wooden"
+                },
+                "X": {
+                    "tag": "c:ingots/iron"
+                }
+            },
+            "pattern": [
+                "XSX",
+                "X#X",
+                "XSX"
+            ],
+            "result": {
+                "count": 12,
+                "id": "minecraft:activator_rail"
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "chunkbound:building/chest_from_logs",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": [
+                "###",
+                "# #",
+                "###"
+            ],
+            "key": {
+                "#": {
+                    "tag": "minecraft:logs"
+                }
+            },
+            "result": {
+                "id": "minecraft:chest",
+                "count": 4
+            }
+        }
+    },
+    {
+        "action": "add",
+        "id": "chunkbound:building/sticks_from_logs",
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": [
+                "#",
+                "#"
+            ],
+            "key": {
+                "#": {
+                    "tag": "minecraft:logs"
+                }
+            },
+            "result": {
+                "id": "minecraft:stick",
+                "count": 16
+            }
+        }
+    }
+]

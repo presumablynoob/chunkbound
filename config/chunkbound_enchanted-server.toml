@@ -1,0 +1,12 @@
+#How enchantment quests work. The quest module itself is switched in the common config.
+#Each enchantment's quest and the goal for every level are set in the mod itself (enchant_quests.txt).
+[quests]
+	#Highest level a quest can raise an enchantment to. 0 uses each enchantment's own max level.
+	#A quest also stops where its listed goals run out.
+	# Default: 0
+	# Range: 0 ~ 255
+	maxQuestLevel = 0
+	#Play a sound when an enchantment levels up.
+	levelUpSound = true
+	#Show a message above the hotbar when an enchantment levels up.
+	levelUpMessage = true
