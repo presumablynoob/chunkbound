@@ -58,7 +58,8 @@ config/resourceful-config-web.json
 # options resaved) — pure noise, not intentional pack tuning.
 config/NoChatReports/
 config/attributefix/
-config/bettercombat/
+config/bettercombat/*
+!config/bettercombat/fallback_compatibility.json
 config/euphoria_patcher/
 config/fabric/
 config/xaero/

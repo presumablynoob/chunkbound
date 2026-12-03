@@ -14,3 +14,16 @@
 	#tooltips, as they do to a normal tooltip (NeoForge's GatherComponents event). Without it,
 	#those tooltips lose such additions, e.g. Chunkbound Enchanted's charge meter.
 	gatherComparisonTooltips = true
+
+#JEI.
+[jei]
+	#Item tags that each get their own section at the front of JEI's ingredient list, in this
+	#order, ahead of JEI's own sort. An item in several goes in the first. Empty turns this off.
+	sortSections = ["chunkbound:jei_sort/swords", "chunkbound:jei_sort/pickaxes", "chunkbound:jei_sort/axes", "chunkbound:jei_sort/shovels", "chunkbound:jei_sort/hoes", "chunkbound:jei_sort/tools", "chunkbound:jei_sort/helmets", "chunkbound:jei_sort/chestplates", "chunkbound:jei_sort/leggings", "chunkbound:jei_sort/boots", "chunkbound:jei_sort/armor", "chunkbound:jei_sort/shields", "chunkbound:jei_sort/foods", "chunkbound:jei_sort/nether_foods", "chunkbound:jei_sort/end_foods"]
+
+#JEI++.
+[jeiPlusPlus]
+	#Keep items in one of jei.sortSections out of JEI++'s built-in groups, which group by the
+	#end of an item's id (_wall, _flower...). A group sits where its first item sorts, so one
+	#section item, such as a dish named "..._wall", pulled the whole group into its section.
+	keepSectionsOutOfSuffixGroups = true

@@ -1,12 +1,6 @@
 {
   "groups": [
     {
-      "id": "chunkbound:knives",
-      "type": "tag",
-      "name": "Knives",
-      "tag": "c:tools/knife"
-    },
-    {
       "id": "chunkbound:raw_fish",
       "type": "tag",
       "name": "Raw Fish",
@@ -47,6 +41,12 @@
       "type": "tag",
       "name": "Poké Balls",
       "tag": "cobblemon:poke_balls"
+    },
+    {
+      "id": "chunkbound:poke_rods",
+      "type": "tag",
+      "name": "Poké Rods",
+      "tag": "cobblemon:poke_rods"
     },
     {
       "id": "chunkbound:apricorns",
@@ -477,6 +477,56 @@
       "name": "Street Lanterns",
       "priority": 10,
       "regex": "furniture:([a-z_]+_)?street_lantern_item"
+    },
+    {
+      "id": "chunkbound:netherite_sword",
+      "type": "regex",
+      "name": "Netherite Sword",
+      "priority": 10,
+      "regexes": [
+        "minecraft:netherite_sword",
+        "fantasy_weapons:weapon_[a-z_]+"
+      ]
+    },
+    {
+      "id": "chunkbound:netherite_helmet",
+      "type": "regex",
+      "name": "Netherite Helmet",
+      "priority": 10,
+      "regexes": [
+        "minecraft:netherite_helmet",
+        "fantasy_armor:[a-z_]+_helmet"
+      ]
+    },
+    {
+      "id": "chunkbound:netherite_chestplate",
+      "type": "regex",
+      "name": "Netherite Chestplate",
+      "priority": 10,
+      "regexes": [
+        "minecraft:netherite_chestplate",
+        "fantasy_armor:[a-z_]+_chestplate"
+      ]
+    },
+    {
+      "id": "chunkbound:netherite_leggings",
+      "type": "regex",
+      "name": "Netherite Leggings",
+      "priority": 10,
+      "regexes": [
+        "minecraft:netherite_leggings",
+        "fantasy_armor:[a-z_]+_leggings"
+      ]
+    },
+    {
+      "id": "chunkbound:netherite_boots",
+      "type": "regex",
+      "name": "Netherite Boots",
+      "priority": 10,
+      "regexes": [
+        "minecraft:netherite_boots",
+        "fantasy_armor:[a-z_]+_boots"
+      ]
     }
   ]
 }
