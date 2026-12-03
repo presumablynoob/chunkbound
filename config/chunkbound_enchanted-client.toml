@@ -1,19 +1,20 @@
-#Quest lines in item tooltips, and the key that shows them.
+#The two tooltip views: default, and advanced while a key is held.
+[view]
+	#Key to hold while hovering for the advanced view: the charge percentage and state, each
+	#enchantment's description, its quest and the full meter. ANY means Shift, Ctrl or Alt
+	#(Option on a Mac). ALWAYS shows the advanced view without a key.
+	#Allowed Values: ANY, CONTROL, SHIFT, ALT, ALWAYS
+	advancedKey = "ANY"
+
+#Quest lines in item tooltips.
 [tooltip]
 	#Show each enchantment's quest and progress meter in item tooltips.
 	showQuestTooltips = true
-	#Key to hold while hovering to see the full quests: meter, next level and what to do.
-	#Without it, items show the short meter (see compactQuests). ANY means Shift, Ctrl or Alt.
-	#ALWAYS shows the full quests without a key.
-	#Allowed Values: ANY, CONTROL, SHIFT, ALT, ALWAYS
-	questKey = "ALT"
-	#Add a line telling you which key shows quests and descriptions, when it is not held.
-	showKeyHint = false
-	#Mark maxed enchantments with "Max level" while quests are shown.
+	#Mark maxed enchantments with "Max level" in the advanced view.
 	showMaxLevel = true
 	#Show progress numbers next to the meter.
 	showNumbers = true
-	#Length of the meter shown while the key is held, in spaces.
+	#Length of the full meter in the advanced view, in spaces.
 	# Default: 20
 	# Range: 5 ~ 40
 	barLength = 20
@@ -25,22 +26,15 @@
 	#Curses keep their red.
 	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
 	maxLevelColor = "GOLD"
-	#When the key isn't held, show a short meter and done/goal under each enchantment.
-	#Off: the tooltip shows only the enchantments until the key is held.
-	compactQuests = true
-	#Length of the short meter, in spaces.
+	#Length of the short meter in the default view, in spaces.
 	# Default: 12
 	# Range: 4 ~ 40
 	compactBarLength = 12
 
-#A short description under each enchantment's name.
+#A short description under each enchantment's name, on enchanted books only.
 [descriptions]
-	#When descriptions show on enchanted items, such as a sword. Off by default, so item
-	#tooltips show only the enchantments and quests. WITH_KEY: while the quest key is held.
-	#Allowed Values: ALWAYS, WITH_KEY, NEVER
-	itemDescriptions = "NEVER"
 	#When descriptions show on enchanted books, in the inventory and in JEI.
-	#Allowed Values: ALWAYS, WITH_KEY, NEVER
+	#Allowed Values: ALWAYS, ADVANCED, NEVER
 	bookDescriptions = "ALWAYS"
 	#Colour of the description text.
 	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
@@ -49,3 +43,15 @@
 	# Default: 200
 	# Range: 80 ~ 400
 	descriptionWidth = 200
+
+#The charge meter under an enchanted item's name, and the +1/-1 on its enchantments.
+[charge]
+	#Colour of the charge meter, and of the line under it while normally charged.
+	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
+	chargeColor = "BLUE"
+	#Colour of the overcharged part of the meter, and of each enchantment and its +1, while
+	#overcharged. A colour name such as aqua, or a #RRGGBB hex code.
+	overchargeColor = "#8CC8FF"
+	#Colour of the charge line in the advanced view while uncharged.
+	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
+	unchargedColor = "RED"

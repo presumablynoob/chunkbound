@@ -1,0 +1,24 @@
+#Minecraft.
+[minecraft]
+	#Mobs a player really fought drop more experience and loot, so fighting pays better than
+	#a mob farm. A kill counts when players (and their pets) dealt at least
+	#fightMinPlayerShare of the damage the mob took. Farms that hurt mobs with falls, lava,
+	#crushing or machines and let a player finish them off don't get the bonus.
+	fightBonus = true
+	#Experience from a fought mob is multiplied by this.
+	# Default: 2.0
+	# Range: 1.0 ~ 10.0
+	fightXpMultiplier = 2.0
+	#Stackable loot from a fought mob is multiplied by this. Leftover fractions are a chance of
+	#one more. Gear the mob was holding or wearing isn't stackable, so it never multiplies.
+	# Default: 1.5
+	# Range: 1.0 ~ 10.0
+	fightLootMultiplier = 1.5
+	#How much of the damage a mob took must come from players or their pets, from 0 to 1.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	fightMinPlayerShare = 0.5
+	#Only hostile mobs give the bonus. Off, animals and other mobs give it too.
+	fightHostileOnly = true
+	#Mobs from monster spawner blocks never give the bonus. Trial spawners still do.
+	fightSkipSpawners = true

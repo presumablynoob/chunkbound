@@ -1,0 +1,16 @@
+#Better Combat.
+[betterCombat]
+	#Move the "Attack Range" line from the top of a weapon's tooltip into its
+	#"When in Main Hand" block, after Attack Damage and Attack Speed.
+	moveAttackRange = true
+
+#Tooltip Overhaul.
+[tooltipOverhaul]
+	#Tooltip Overhaul effect for an item overcharged with Chunkbound Enchanted's magic charge.
+	#Charged and uncharged items keep their usual effect. Any of Tooltip Overhaul's effect names,
+	#or several separated by commas, e.g. 'white_dust, nebula'. Empty turns this off.
+	overchargeEffect = "nebula"
+	#Let other mods add to the tooltips of Tooltip Overhaul's equipment comparison and pinned
+	#tooltips, as they do to a normal tooltip (NeoForge's GatherComponents event). Without it,
+	#those tooltips lose such additions, e.g. Chunkbound Enchanted's charge meter.
+	gatherComparisonTooltips = true

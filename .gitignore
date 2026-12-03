@@ -75,7 +75,6 @@ config/flerovium.json
 config/flywheel-client.toml
 config/fml.toml
 config/ftbchunks-client.snbt
-config/immediatelyfast.json
 config/immersive_optimization.json
 config/immersiveui.yaml
 config/iris.properties
@@ -90,6 +89,8 @@ config/spawn_notification.json
 config/structure_layout_optimizer.jsonc
 config/tim_core.json
 config/zfastnoise.mixin.properties
+# Backups mods write when they migrate an old config (Loot Journal 7).
+config/**/*.bak
 # JEI keeps per-world lookup history here.
 config/jei/world/
 # Quantified API: cache/ holds LWJGL jars and DLLs it unpacks for its GPU

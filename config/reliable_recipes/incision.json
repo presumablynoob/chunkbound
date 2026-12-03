@@ -1,0 +1,8 @@
+[
+    {
+        "action": "replace_input",
+        "target": "#minecraft:candlestick",
+        "replacement": "incision:candlestick",
+        "id": "incision:whitecandlestickcraft"
+    }
+]

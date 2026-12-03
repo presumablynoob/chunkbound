@@ -1,0 +1,499 @@
+[
+    {
+        "action": "add",
+        "id": "unusualend:blob_stew_farmer_delight",
+        "recipe": {
+            "type": "farmersdelight:cooking",
+            "recipe_book_tab": "meals",
+            "ingredients": [
+                {
+                    "item": "unusualend:end_blob"
+                },
+                {
+                    "item": "unusualend:end_blob"
+                }
+            ],
+            "result": {
+                "count": 1,
+                "id": "unusualend:blob_stew"
+            },
+            "container": {
+                "count": 1,
+                "id": "minecraft:bowl"
+            },
+            "experience": 1.0,
+            "cookingtime": 200,
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:ender_stew_farming_delight",
+        "recipe": {
+            "type": "farmersdelight:cooking",
+            "recipe_book_tab": "meals",
+            "ingredients": [
+                {
+                    "item": "unusualend:end_blob"
+                },
+                {
+                    "item": "unusualend:chorus_roots"
+                },
+                {
+                    "item": "unusualend:chorus_fungus"
+                },
+                {
+                    "item": "minecraft:chorus_fruit"
+                }
+            ],
+            "result": {
+                "count": 1,
+                "id": "unusualend:ender_stew"
+            },
+            "container": {
+                "count": 1,
+                "id": "minecraft:bowl"
+            },
+            "experience": 1.0,
+            "cookingtime": 200,
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:warped_stew_farming_delight",
+        "recipe": {
+            "type": "farmersdelight:cooking",
+            "recipe_book_tab": "meals",
+            "ingredients": [
+                {
+                    "tag": "unusualend:cooked_warped_meat"
+                },
+                {
+                    "item": "unusualend:warped_berries"
+                },
+                {
+                    "tag": "unusualend:warped_item"
+                }
+            ],
+            "result": {
+                "count": 1,
+                "id": "unusualend:warped_stew"
+            },
+            "container": {
+                "count": 1,
+                "id": "minecraft:bowl"
+            },
+            "experience": 1.0,
+            "cookingtime": 200,
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:chorus_juice_farming_delight",
+        "recipe": {
+            "type": "farmersdelight:cooking",
+            "recipe_book_tab": "drinks",
+            "ingredients": [
+                {
+                    "item": "minecraft:chorus_fruit"
+                },
+                {
+                    "item": "minecraft:chorus_fruit"
+                },
+                {
+                    "item": "minecraft:chorus_fruit"
+                }
+            ],
+            "result": {
+                "count": 1,
+                "id": "unusualend:chorus_juice"
+            },
+            "container": {
+                "count": 1,
+                "id": "minecraft:glass_bottle"
+            },
+            "experience": 1.0,
+            "cookingtime": 200,
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:chorus_tea_farming_delight",
+        "recipe": {
+            "type": "farmersdelight:cooking",
+            "recipe_book_tab": "drinks",
+            "ingredients": [
+                {
+                    "item": "minecraft:chorus_fruit"
+                },
+                {
+                    "item": "minecraft:chorus_fruit"
+                },
+                {
+                    "item": "minecraft:chorus_fruit"
+                },
+                {
+                    "item": "unusualend:chorus_petal"
+                }
+            ],
+            "result": {
+                "count": 1,
+                "id": "unusualend:chorus_tea"
+            },
+            "container": {
+                "count": 1,
+                "id": "minecraft:glass_bottle"
+            },
+            "experience": 1.0,
+            "cookingtime": 200,
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:warped_squash_farmer_delight",
+        "recipe": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [
+                {
+                    "item": "unusualend:warped_squash"
+                }
+            ],
+            "result": [
+                {
+                    "item": {
+                        "count": 4,
+                        "id": "unusualend:warped_squash_wedge"
+                    }
+                }
+            ],
+            "tool": [
+                {
+                    "type": "farmersdelight:item_ability",
+                    "action": "knife_dig"
+                },
+                {
+                    "tag": "c:tools/knife"
+                }
+            ],
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:carved_squash_farmer_delight",
+        "recipe": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [
+                {
+                    "item": "unusualend:carved_warped_squash"
+                }
+            ],
+            "result": [
+                {
+                    "item": {
+                        "count": 4,
+                        "id": "unusualend:warped_squash_wedge"
+                    }
+                }
+            ],
+            "tool": [
+                {
+                    "type": "farmersdelight:item_ability",
+                    "action": "knife_dig"
+                },
+                {
+                    "tag": "c:tools/knife"
+                }
+            ],
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:small_squash_farmer_delight",
+        "recipe": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [
+                {
+                    "item": "unusualend:small_warped_squash"
+                }
+            ],
+            "result": [
+                {
+                    "item": {
+                        "count": 2,
+                        "id": "unusualend:warped_squash_wedge"
+                    }
+                }
+            ],
+            "tool": [
+                {
+                    "type": "farmersdelight:item_ability",
+                    "action": "knife_dig"
+                },
+                {
+                    "tag": "c:tools/knife"
+                }
+            ],
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:chorus_petals_via_cutting",
+        "recipe": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [
+                {
+                    "item": "minecraft:chorus_flower"
+                }
+            ],
+            "result": [
+                {
+                    "item": {
+                        "count": 2,
+                        "id": "unusualend:chorus_petal"
+                    }
+                }
+            ],
+            "tool": [
+                {
+                    "type": "farmersdelight:item_ability",
+                    "action": "knife_dig"
+                },
+                {
+                    "tag": "c:tools/knife"
+                }
+            ],
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:chorus_planks_via_cutting",
+        "recipe": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [
+                {
+                    "item": "unusualend:chorus_nest_planks"
+                }
+            ],
+            "result": [
+                {
+                    "item": {
+                        "count": 1,
+                        "id": "unusualend:stripped_chorus_nest_planks"
+                    }
+                },
+                {
+                    "chance": 0.2,
+                    "item": {
+                        "count": 1,
+                        "id": "farmersdelight:straw"
+                    }
+                }
+            ],
+            "tool": [
+                {
+                    "type": "farmersdelight:item_ability",
+                    "action": "axe_strip"
+                },
+                {
+                    "tag": "minecraft:axes"
+                }
+            ],
+            "sound": {
+                "sound_id": "minecraft:item.axe.strip"
+            },
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:chorus_slab_via_cutting",
+        "recipe": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [
+                {
+                    "item": "unusualend:chorus_nest_slab"
+                }
+            ],
+            "result": [
+                {
+                    "item": {
+                        "count": 1,
+                        "id": "unusualend:stripped_chorus_nest_slab"
+                    }
+                },
+                {
+                    "chance": 0.2,
+                    "item": {
+                        "count": 1,
+                        "id": "farmersdelight:straw"
+                    }
+                }
+            ],
+            "tool": [
+                {
+                    "type": "farmersdelight:item_ability",
+                    "action": "axe_strip"
+                },
+                {
+                    "tag": "minecraft:axes"
+                }
+            ],
+            "sound": {
+                "sound_id": "minecraft:item.axe.strip"
+            },
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:chorus_stairs_via_cutting",
+        "recipe": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [
+                {
+                    "item": "unusualend:chorus_nest_stairs"
+                }
+            ],
+            "result": [
+                {
+                    "item": {
+                        "count": 1,
+                        "id": "unusualend:stripped_chorus_nest_stairs"
+                    }
+                },
+                {
+                    "chance": 0.2,
+                    "item": {
+                        "count": 1,
+                        "id": "farmersdelight:straw"
+                    }
+                }
+            ],
+            "tool": [
+                {
+                    "type": "farmersdelight:item_ability",
+                    "action": "axe_strip"
+                },
+                {
+                    "tag": "minecraft:axes"
+                }
+            ],
+            "sound": {
+                "sound_id": "minecraft:item.axe.strip"
+            },
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    },
+    {
+        "action": "add",
+        "id": "unusualend:stripped_chorus_cane_block_compa",
+        "recipe": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [
+                {
+                    "item": "unusualend:chorus_cane_block"
+                }
+            ],
+            "result": [
+                {
+                    "item": {
+                        "count": 1,
+                        "id": "unusualend:stripped_chorus_cane_block"
+                    }
+                },
+                {
+                    "item": {
+                        "count": 1,
+                        "id": "farmersdelight:straw"
+                    }
+                }
+            ],
+            "tool": [
+                {
+                    "type": "farmersdelight:item_ability",
+                    "action": "axe_strip"
+                },
+                {
+                    "tag": "minecraft:axes"
+                }
+            ],
+            "sound": {
+                "sound_id": "minecraft:item.axe.strip"
+            },
+            "neoforge:conditions": [
+                {
+                    "type": "neoforge:mod_loaded",
+                    "modid": "farmersdelight"
+                }
+            ]
+        }
+    }
+]

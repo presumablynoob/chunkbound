@@ -38,6 +38,24 @@
 	#material, or a second copy of the item that adds no new enchantment. Repairs also stop
 	#raising the item's prior-work penalty.
 	repairsCostOneLevel = true
+	#Anvils never show Too Expensive. Anything that would cost 40 levels or more costs 39,
+	#the most vanilla allows, so combining and renaming always stay possible.
+	noTooExpensive = true
+	#Renaming an item on its own always costs 1 level, however often it has been worked.
+	renamingCostsOneLevel = true
+	#Replace vanilla's prior-work penalty, which roughly doubles every time an item is worked,
+	#with a flat costPerEnchantment levels for each enchantment already on the left item.
+	flatWorkCost = true
+	#Levels added to an anvil job for each enchantment already on the left item, with
+	#flatWorkCost on.
+	# Default: 2
+	# Range: 0 ~ 39
+	costPerEnchantment = 2
+	#Heirloom transfer: an unenchanted item on the left of an anvil takes every enchantment,
+	#with its level, quest progress and charge, from an enchanted item of the same kind on
+	#the right (an iron pickaxe onto a diamond one). The right item is used up. Costs one
+	#level per enchantment level.
+	heirloomTransfer = true
 
 #Turn each part of the mod on or off.
 [modules]
@@ -50,3 +68,15 @@
 	#Anvil module: anvils can't raise enchantment levels, and items stop at 0 durability
 	#instead of breaking, until repaired. See the anvil section.
 	anvilModule = true
+	#Charge module: enchanted items hold a magic charge, filled at the enchanting table with lapis
+	#and levels and drained by use. Empty, every enchantment is one level lower; above the
+	#overcharge threshold, one level higher. Numbers are in the server config.
+	chargeModule = true
+
+#Enchantments taken out of the game: they do nothing, are stripped from items in a
+#player's inventory, and are hidden from the creative menu and JEI.
+[disabled]
+	#Disable every enchantment in #minecraft:curse, modded curses included.
+	removeCurses = true
+	#Further enchantment ids to disable. Ids of enchantments that are not installed are ignored.
+	disabledEnchantments = ["allurement:reforming", "nova_structures:photosynthesis"]

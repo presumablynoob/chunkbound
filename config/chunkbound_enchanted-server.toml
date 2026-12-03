@@ -10,3 +10,38 @@
 	levelUpSound = true
 	#Show a message above the hotbar when an enchantment levels up.
 	levelUpMessage = true
+
+#Magic charge. The charge module itself is switched in the common config.
+#Every action with an enchanted item uses 1 charge: a hit, a block mined, a shot fired, a fish
+#caught, or, for armor, a hit taken.
+[charge]
+	#How many actions a full charge lasts, as a share of the item's durability. 0.5 means a
+	#diamond sword (1561 durability) holds 780 actions.
+	# Default: 0.5
+	# Range: 0.01 ~ 10.0
+	capacity = 0.5
+	#Actions a full charge lasts on an enchanted item that has no durability.
+	# Default: 250
+	# Range: 1 ~ 1000000
+	fixedCapacity = 250
+	#Charge an enchanted item has before it is first charged or used, as a share of full.
+	#0.5 keeps new and existing gear at its normal levels.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	startingCharge = 0.5
+	#Above this share of full, the item is overcharged and every enchantment is one level
+	#higher, even past its normal max.
+	# Default: 0.8
+	# Range: 0.0 ~ 1.0
+	overchargeThreshold = 0.8
+	#Share of a full charge each lapis (and level) adds at the enchanting table, before the
+	#bonus for the option's level requirement.
+	# Default: 0.05
+	# Range: 0.0 ~ 1.0
+	chargePerLapis = 0.05
+	#Extra share each lapis adds for every level the option requires. More bookshelves mean
+	#higher requirements, so each lapis charges more. At the defaults, the 30-level option
+	#adds 3 x (0.05 + 30 x 0.005) = 60% for 3 lapis and 3 levels.
+	# Default: 0.005
+	# Range: 0.0 ~ 1.0
+	chargePerLapisPerLevel = 0.005
