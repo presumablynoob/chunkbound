@@ -22,3 +22,33 @@
 	fightHostileOnly = true
 	#Mobs from monster spawner blocks never give the bonus. Trial spawners still do.
 	fightSkipSpawners = true
+
+#Cobblemon.
+[cobblemon]
+	#Rare and legendary Pokemon spawn more often in the dimensions listed in rarityDimensions.
+	#Cobblemon rolls a rarity bucket for every spawn from one table shared by every dimension;
+	#this raises the rare and ultra-rare buckets there, and the weight of legendary-type species.
+	dimensionRarity = true
+	#Dimensions that get the better odds.
+	rarityDimensions = ["minecraft:the_nether", "minecraft:the_end"]
+	#The rare bucket's weight is multiplied by this there. Stock odds are 0.5% a roll.
+	# Default: 1.5
+	# Range: 1.0 ~ 20.0
+	rareBucketMultiplier = 1.5
+	#The ultra-rare bucket's weight is multiplied by this there. Stock odds are 0.2% a roll.
+	# Default: 2.0
+	# Range: 1.0 ~ 20.0
+	ultraRareBucketMultiplier = 2.0
+	#Species with one of the legendaryLabels get their spawn weight multiplied by this there,
+	#so they come up more often against the other Pokemon of their bucket.
+	# Default: 2.0
+	# Range: 1.0 ~ 20.0
+	legendaryWeightMultiplier = 2.0
+	#Cobblemon species labels that count as legendary-type for legendaryWeightMultiplier.
+	legendaryLabels = ["legendary", "mythical", "ultra_beast", "paradox"]
+
+#Cobblemon Raid Dens.
+[cobblemonRaidDens]
+	#Opening a Raid Pouch that came with a caught raid Pokemon shows "<Pokemon> added to PC!".
+	#Raid Dens puts a caught raid Pokemon in the PC, not the party.
+	pouchPcMessage = true

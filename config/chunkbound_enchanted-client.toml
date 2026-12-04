@@ -14,22 +14,30 @@
 	showMaxLevel = true
 	#Show progress numbers next to the meter.
 	showNumbers = true
-	#Length of the full meter in the advanced view, in spaces.
-	# Default: 20
-	# Range: 5 ~ 40
-	barLength = 20
+	#Length of the full meter in the advanced view, as a percentage of the tooltip's width.
+	#It is shortened when the numbers and next level would not fit after it.
+	# Default: 60
+	# Range: 10 ~ 90
+	barWidth = 60
 	#Colour of the quest lines: the filled part of the meter, the done count, the next level
 	#and the quest text.
 	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
 	barColor = "GREEN"
+	#Least width in pixels of an enchanted item's tooltip lines: the advanced view's quest
+	#lines wrap to this or to the widest default-view line, whichever is more, and the charge
+	#meter stretches to it.
+	# Default: 220
+	# Range: 0 ~ 400
+	minWidth = 220
 	#Colour of an enchantment's name, e.g. "Sharpness V", once it is at its max level.
 	#Curses keep their red.
 	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
 	maxLevelColor = "GOLD"
-	#Length of the short meter in the default view, in spaces.
-	# Default: 12
-	# Range: 4 ~ 40
-	compactBarLength = 12
+	#Length of the short meter in the default view, as a percentage of the tooltip's width.
+	#It is shortened when the progress numbers would not fit after it.
+	# Default: 60
+	# Range: 10 ~ 90
+	compactBarWidth = 60
 
 #A short description under each enchantment's name, on enchanted books only.
 [descriptions]

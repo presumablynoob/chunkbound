@@ -21,8 +21,8 @@ is broken, and before assuming something works.
 | `kubejs/server_scripts/` | Runtime tag/recipe edits that need code, such as recipes generated from the registry or tags filled by a predicate. Second choice after a `reliable_*` rule, ahead of a datapack. |
 | `mods/` | Mod jars — the source of truth for what a mod actually does. |
 | `chunkbound_info/` | Pack documentation and its tooling. Not loaded by the game. |
-| `mods/chunkbound_enchanted-*.jar` | The pack's own mod, **Chunkbound: Enchanted**. Its source is a separate repo at `C:\Users\Sunny Lin\Documents\chunkbound-enchanted`, pushed to the private GitHub repo `presumablynoob/chunkbound-enchanted` (branch `master`). Rebuild there with its `build-and-install.cmd`, which swaps the jar here; never edit the jar. By default (`naturalEnchantments = STRIP`) no natural source gives enchantments at all, modded ones included. Its 82 shaped recipes (book in the middle, themed items around it, `mod_loaded`-gated for modded books) are the only way to get level-I books. They are defined only in the mod's `src/main/book_recipes.txt`, one 3x3 grid per book, and generated at build time. Tweak them there, not with pack-side rules. Anvils cannot raise levels; higher levels come only from per-item quests, shown in the tooltip as a short meter with done/goal, and in full (next level and the task) in the advanced view. Maxed enchantment names are drawn in gold. Modded enchantments fall back to "use up durability". Merchant Orders calls trade listings directly, so the book trade is stripped at the listing itself. Since 1.4.0 it has three switchable modules: crafting, quests and anvil. The anvil module also stops items breaking. At 0 durability an item stays, broken, with no attributes, no gameplay enchantments (NeoForge's `GetEnchantmentLevelEvent`) and no use, until it is repaired at an anvil or grindstone. Its tooltip then reads just "Broken". Since 1.5.0 anvil repairs always cost 1 level and never hit Too Expensive. Since 2.4.0 no anvil use shows Too Expensive: any cost of 40 or more is capped at 39 (`noTooExpensive`). Since 2.5.0 renaming alone costs 1 level, and vanilla's doubling prior-work penalty (`repair_cost`) is swapped for a flat `costPerEnchantment` (2) levels per enchantment already on the left item (`flatWorkCost`). Since 2.6.0 the mod rebalances the losers of vanilla's exclusive sets (`rebalance` package, README "Rebalanced enchantments"), keeping each id. Since 2.14.0 they are named Thermal Protection and Impact Protection (classes `ThermalProtection`, `ImpactProtection`), not Resistance. First is Fire Protection, renamed Thermal Protection: its data file in the jar adds `#minecraft:is_freezing` to the damage it protects against, any worn piece stops powder snow slowing the wearer (block drag in `PowderSnowBlockMixin`, frost slowdown in `LivingEntityMixin`; it still sinks and freezes), and fire or cold damage it blocks can charge each piece (20% per piece level, 2-6% of a full charge). Since 2.10.0 Blast Protection is Impact Protection: its data file adds `generic.knockback_resistance` (0.05 per level per piece), an explosion that reaches a wearer keeps only its nearest blocks (80% spared + 5% per summed level, on `ExplosionEvent.Detonate`), and an explosion or knockback hit it takes can charge each piece the same way. Since 2.11.0 neither enchantment rolls anything on hits: the **Trigger Armor Ability** key (named Discharge Armor before 2.14.1) (default Left Alt, fires on release, `client.DischargeKey` -> `rebalance.Discharge`) makes every worn piece with 10% charge pay 10%, then Impact throws back and stuns (the mod's own Stunned effect: no movement, flying speed or jump, no damage or projectiles, 3 seconds) and Thermal burns by day and freezes by night every hostile mob, or mob targeting the player, within 4 + 0.5 per paid level blocks. Immunity is deliberately not checked. Since 2.12.0 tooltips end with key hints: "Press [Alt] to trigger ability" on Thermal, Impact or Projectile Protection armor (the bound key's name) and "Hold [Shift] to view tasks" on enchanted items with a quest, in the default view; "Max level" is drawn in the maxed colour. Since 2.13.0 Projectile Protection (name kept) covers every ranged attack: its data file protects against `#chunkbound_enchanted:ranged` (`#minecraft:is_projectile` plus `sonic_boom` and `indirect_magic`: Warden, guardian beams, evoker fangs, Harming potions). Each ranged hit on a player has 3% per summed level (max 60%) to be negated; a projectile is turned back at its shooter on `ProjectileImpactEvent` (wearer becomes owner, shulker bullets retargeted via `ShulkerBulletAccessor`), anything else is dealt back to the attacker, and each piece gains 2-6% charge. Negated hits count toward no damage-reduced quest, only `ranged_deflected`. Its discharge is an aimed sonic boom (48 blocks since 2.17.0, within 1 block of the line, or the first solid block, 4 + 1 per paid level as `sonic_boom`, Warden knockback), which unlike the other two also hits passive mobs and villagers. MoreJS cancels `slotsChanged` on an emptied table slot, so `EnchantmentMenuMixin` clears the three options itself there; otherwise the next item to charge showed none. Since 2.15.0 Mending is Tempering (id kept, `repair_with_xp` dropped from its data file): each anvil repair raises the item's `minecraft:max_damage` by 2% of the base per material unit or 8% per sacrificed copy, up to +50% (`rebalance.Tempering`). It shares the exclusive set `#chunkbound_enchanted:exclusive_set/upkeep` with the new `chunkbound_enchanted:overflow`, which lowers that item's overcharge threshold to 60% (`Charge.overchargeThreshold(stack)`); Since 2.16.0 a Tempering item's charge is still measured against its prototype's durability (`Charge.baseDurability`), so Tempering never grows the charge, and its book takes a nether star. The anvil module also does heirloom transfers (`anvil.Heirloom`, `heirloomTransfer`): an unenchanted item plus an enchanted one of the same kind moves the enchantments, quest progress and charge share onto the new item. Since 2.16.0 Infinity combines with everything (no `exclusive_set` in the jar's `infinity.json`, removed from vanilla's `exclusive_set/bow` and Incantationem's `exclusive_set/fuse_shot`) and a bow with it needs no arrows (`rebalance.Infinity` on `LivingGetProjectileEvent`). `Disabled` takes curses (`removeCurses`) and the `disabledEnchantments` ids (default Allurement's Reforming and Dungeons and Taverns' Photosynthesis, the free self-repairs) out of the game: level 0 through `GetEnchantmentLevelEvent`, stripped from player inventories once a second, and hidden from the creative menu, JEI and the details tab. Reliable Remover's `remove_enchantment` was not used, because when an item would be left with no enchantments it rolls a random allowed one onto it. Uncharged items no longer lose a level; charge is only a bonus. Since 2.7.0 JEI has an "Enchantment Details" tab (R/U on any book): a scrolling in-depth explanation from the mod's `src/main/enchant_details.txt` (block format, no digits; all 93 enchantments written, checked against each mod's data or code) plus the enchantments it can't be combined with. Tooltip descriptions are capped at three sentences by the build. Since 2.0.0 a fourth module, charge, gives every enchanted item a magic charge (`chunkbound_enchanted:charge`, actions left; a full charge lasts half the item's durability, and an item never charged counts as 50%). Every action (a melee swing, a block mined, a bow/crossbow/trident release, a fish, a hit taken for armor) uses 1. Above 80% every enchantment works one level higher, even past max. That goes through `GetEnchantmentLevelEvent`, so stored levels, quests and anvils are unaffected. The enchanting table charges enchanted items instead of enchanting them, with vanilla's bookshelf cost formula and more charge per lapis at higher requirements. The tooltip shows a segmented charge meter under the name, and +1 on the enchantment names while overcharged. Since 1.6.0 it has its own enchantment descriptions, one per enchantment in the pack, shown on enchanted books (inventory and JEI) and not on items. They are written only in the mod's `src/main/enchant_descriptions.txt`, one `id = text` line each, merged into its lang file at build time, with a fallback to a mod's own `.desc` key. The Enchantment Descriptions mod is removed, and Item Descriptions' own `[enchantment_descriptions]` is off in `config/item_descriptions.toml`, because it switches itself on when Enchantment Descriptions is absent. The build rejects a `potion:` id vanilla does not have (`strong_fire_resistance`, `strong_slow_falling`), since one would make the whole recipe fail to load. Since 2.1.0 a tooltip has exactly two views: default (charge meter, short quest meters, book descriptions) and advanced while Shift, Ctrl or Alt is held (`advancedKey`): the charge percentage and state, each enchantment's quest and full meter. Since 2.17.0 both views keep the default view's width: quest tasks wrap to it and the charge meter is at least that wide. Since 2.14.0 items never show descriptions (the `itemDescriptions` setting is gone); they are for enchanted books only. The old `questKey`, `chargeKey`, `compactQuests` and `showKeyHint` settings are gone. Since 2.2.0 no quest rewards getting hurt: armor quests count hearts of damage that worn armor and armor enchantments took off the hit (`DamageContainer.Reduction.ARMOR` + `ENCHANTMENTS` from `LivingDamageEvent.Post`, credited in full to every worn piece's quest of the matching kind), and Thorns counts damage it deals. Settings are in its NeoForge config screen (the three `config/chunkbound_enchanted-*.toml` files), except quests: each enchantment's quest and the exact goal for every level-up are in the mod's `src/main/enchant_quests.txt`, one `id = task, goal, goal, ...` line per quest (since 2.14.0 several lines give an enchantment a choice: each item picks one at random per level, stored in `chunkbound_enchanted:quest_choice` by `quest/QuestChoices` on level-up and on a once-a-second inventory scan; Thermal, Impact and Projectile Protection also offer `discharge_hits` ("Hit N mobs with <enchantment> ability"; player-facing text says "ability", never "discharge"), and Projectile Protection `ranged_deflected`), packed into the jar (no `config/` copy) and sent by the server to every player. `build-and-install.cmd` in the mod folder builds it and swaps the jar in `mods/`; close the game first. The mod's README lists each hook, the quest table and every setting. |
-| `mods/chunkbound_enhanced-*.jar` | The pack's second mod, **Chunkbound: Enhanced**: every edit to *other* mods that no config, datapack, `reliable_*` rule or KubeJS script can express, to tie them into the pack. Source at `C:\Users\Sunny Lin\Documents\chunkbound-enhanced`, built and installed with its own `build-and-install.cmd`. One package and one config section per edited mod (`com.chunkbound.enhanced.bettercombat`, `[betterCombat]`), each edit with its own switch, and no hard dependency on the mods it edits. 1.0.0 moves Better Combat's "Attack Range" line into the "When in Main Hand" block: Better Combat looks for that header before the attribute block exists in this pack, so its line fell back to the top of the tooltip. 1.1.0 adds mixins, each in `mixin.<modid>` and applied only when that mod is installed (`EnhancedMixinPlugin`), compiled against the jars in `mods/` (`pack_mods` in its `gradle.properties`). The first hooks Tooltip Overhaul's `RenderUtils.getEffect`, so an item overcharged by Chunkbound: Enchanted gets the `nebula` effect (`overchargeEffect`), and other items keep their usual one. 1.3.0 fixes Tooltip Overhaul's equipment comparison (Left Shift) and pinned tooltips dropping everything added through NeoForge's `RenderTooltipEvent.GatherComponents`, such as the charge meter: TO rebuilds those tooltips in `TextUtils.getTooltipComponentsFrom` and never fires the event, so `TextUtilsMixin` fires it for them (`gatherComparisonTooltips`). 1.2.0 adds its first vanilla edit and a common config: `minecraft/FightBonus` gives hostile mobs a player really fought 2x experience and 1.5x stackable loot (`[minecraft]` in `config/chunkbound_enhanced-common.toml`), to make fighting pay better than a mob farm. Each mob's persistent data totals the damage it took and the part from real players or their pets, each hit capped at the health it had left; the bonus needs at least half from players, so fall, lava and crusher farms that let a player finish mobs off get vanilla drops. Fake players and monster-spawner mobs never qualify. 1.4.0 sorts JEI's ingredient list into sections: the items of each tag in `jei.sortSections` (the pack's `chunkbound:jei_sort/*` tags) come first, in that order, ahead of JEI's own sort stages (`mixin.jei.IngredientSorterComparatorsMixin`), and keeps those items out of JEI++'s built-in suffix groups (`mixin.jei_plus_plus.StackGroupManagerMixin`). Enchanting work stays in Chunkbound: Enchanted. |
+| `mods/chunkbound_enchanted-*.jar` | The pack's own mod, **Chunkbound: Enchanted**. Its source is a separate repo at `C:\Users\Sunny Lin\Documents\chunkbound-enchanted`, pushed to the private GitHub repo `presumablynoob/chunkbound-enchanted` (branch `master`). Rebuild there with its `build-and-install.cmd`, which swaps the jar here; never edit the jar. By default (`naturalEnchantments = STRIP`) no natural source gives enchantments at all, modded ones included. Its 82 shaped recipes (book in the middle, themed items around it, `mod_loaded`-gated for modded books) are the only way to get level-I books. They are defined only in the mod's `src/main/book_recipes.txt`, one 3x3 grid per book, and generated at build time. Tweak them there, not with pack-side rules. Anvils cannot raise levels; higher levels come only from per-item quests, shown in the tooltip as a short meter with done/goal, and in full (next level and the task) in the advanced view. Maxed enchantment names are drawn in gold. Modded enchantments fall back to "use up durability". Merchant Orders calls trade listings directly, so the book trade is stripped at the listing itself. Since 1.4.0 it has three switchable modules: crafting, quests and anvil. The anvil module also stops items breaking. At 0 durability an item stays, broken, with no attributes, no gameplay enchantments (NeoForge's `GetEnchantmentLevelEvent`) and no use, until it is repaired at an anvil or grindstone. Its tooltip then reads just "Broken". Since 1.5.0 anvil repairs always cost 1 level and never hit Too Expensive. Since 2.4.0 no anvil use shows Too Expensive: any cost of 40 or more is capped at 39 (`noTooExpensive`). Since 2.5.0 renaming alone costs 1 level, and vanilla's doubling prior-work penalty (`repair_cost`) is swapped for a flat `costPerEnchantment` (2) levels per enchantment already on the left item (`flatWorkCost`). Since 2.6.0 the mod rebalances the losers of vanilla's exclusive sets (`rebalance` package, README "Rebalanced enchantments"), keeping each id. Since 2.14.0 they are named Thermal Protection and Impact Protection (classes `ThermalProtection`, `ImpactProtection`), not Resistance. First is Fire Protection, renamed Thermal Protection: its data file in the jar adds `#minecraft:is_freezing` to the damage it protects against, any worn piece stops powder snow slowing the wearer (block drag in `PowderSnowBlockMixin`, frost slowdown in `LivingEntityMixin`; it still sinks and freezes), and fire or cold damage it blocks can charge each piece (20% per piece level, 2-6% of a full charge). Since 2.10.0 Blast Protection is Impact Protection: its data file adds `generic.knockback_resistance` (0.05 per level per piece), an explosion that reaches a wearer keeps only its nearest blocks (80% spared + 5% per summed level, on `ExplosionEvent.Detonate`), and an explosion or knockback hit it takes can charge each piece the same way. Since 2.11.0 neither enchantment rolls anything on hits: the **Trigger Armor Ability** key (named Discharge Armor before 2.14.1) (default Left Alt, fires on release, `client.DischargeKey` -> `rebalance.Discharge`) makes every worn piece with 10% charge pay 10%, then Impact throws back and stuns (the mod's own Stunned effect: no movement, flying speed or jump, no damage or projectiles, 3 seconds) and Thermal burns by day and freezes by night every hostile mob, or mob targeting the player, within 4 + 0.5 per paid level blocks. Immunity is deliberately not checked. Since 2.12.0 tooltips end with key hints: "Press [Alt] to trigger ability" on Thermal, Impact or Projectile Protection armor (the bound key's name) and "Hold [Shift] to view tasks" on enchanted items with a quest, in the default view; "Max level" is drawn in the maxed colour. Since 2.13.0 Projectile Protection (name kept) covers every ranged attack: its data file protects against `#chunkbound_enchanted:ranged` (`#minecraft:is_projectile` plus `sonic_boom` and `indirect_magic`: Warden, guardian beams, evoker fangs, Harming potions). Each ranged hit on a player has 3% per summed level (max 60%) to be negated; a projectile is turned back at its shooter on `ProjectileImpactEvent` (wearer becomes owner, shulker bullets retargeted via `ShulkerBulletAccessor`), anything else is dealt back to the attacker, and each piece gains 2-6% charge. Negated hits count toward no damage-reduced quest, only `ranged_deflected`. Its discharge is an aimed sonic boom (48 blocks since 2.17.0, within 1 block of the line, or the first solid block, 4 + 1 per paid level as `sonic_boom`, Warden knockback), which unlike the other two also hits passive mobs and villagers. MoreJS cancels `slotsChanged` on an emptied table slot, so `EnchantmentMenuMixin` clears the three options itself there; otherwise the next item to charge showed none. Since 2.15.0 Mending is Tempering (id kept, `repair_with_xp` dropped from its data file): each anvil repair raises the item's `minecraft:max_damage` by 2% of the base per material unit or 8% per sacrificed copy, up to +50% (`rebalance.Tempering`). It shares the exclusive set `#chunkbound_enchanted:exclusive_set/upkeep` with the new `chunkbound_enchanted:overflow`, which lowers that item's overcharge threshold to 60% (`Charge.overchargeThreshold(stack)`); Since 2.16.0 a Tempering item's charge is still measured against its prototype's durability (`Charge.baseDurability`), so Tempering never grows the charge, and its book takes a nether star. The anvil module also does heirloom transfers (`anvil.Heirloom`, `heirloomTransfer`): an unenchanted item plus an enchanted one of the same kind moves the enchantments, quest progress and charge share onto the new item. Since 2.16.0 Infinity combines with everything (no `exclusive_set` in the jar's `infinity.json`, removed from vanilla's `exclusive_set/bow` and Incantationem's `exclusive_set/fuse_shot`) and a bow with it needs no arrows (`rebalance.Infinity` on `LivingGetProjectileEvent`). Since 2.19.0 Riptide (`rebalance.Riptide`, hooked by `mixin.TridentItemMixin`) launches out of water and rain too, for 5% of a full charge (free in water or rain; vanilla-only with the charge module off), every launch throws hostile mobs within 4 blocks straight up (about 3/5/7 blocks at I-III, bosses skipped), the launch cancels fall damage until landing, and landing on the ground slams nearby hostiles (2 damage per level, knockback). Its quest is `riptide_seconds` or the new `riptide_tossed`. Riptide stays exclusive with Loyalty and Channeling. Since 2.18.0 Bane of Arthropods is Bane (`rebalance.Bane`): every direct hit on any mob adds a stack of the mod's Bane effect (I to V, capped at the weapon's Bane level, 5 seconds from the latest Bane hit), each stack makes the mob take 10% more damage from every source and slows it 10%, vanilla's arthropod damage and Slowness are dropped from the data file, and a mob with it cannot teleport (`EntityTeleportEvent.EnderEntity`, which Endermen and Shulkers fire). Smite (`rebalance.Smite`) multiplies a hit against a full-health mob by 1.35x (Smite I) to 1.75x (V) for undead and 1.05x to 1.25x for other mobs, and a hit on a non-boss undead (`#c:bosses` excluded) has 2% per level to call a visual-only lightning bolt that kills it. Both use custom `post_attack` effect types (`rebalance.EnchantEffects`) in the jar's copies of their data files. Their quests are a random pick per level like the armor ones: Bane `bane_applied` or `bane_damage` (kill_arthropod dropped), Smite `kill_undead`, `opening_strike` or `smiting`. `Disabled` takes curses (`removeCurses`) and the `disabledEnchantments` ids (default Allurement's Reforming and Dungeons and Taverns' Photosynthesis, the free self-repairs) out of the game: level 0 through `GetEnchantmentLevelEvent`, stripped from player inventories once a second, and hidden from the creative menu, JEI and the details tab. Reliable Remover's `remove_enchantment` was not used, because when an item would be left with no enchantments it rolls a random allowed one onto it. Uncharged items no longer lose a level; charge is only a bonus. Since 2.7.0 JEI has an "Enchantment Details" tab (R/U on any book): a scrolling in-depth explanation from the mod's `src/main/enchant_details.txt` (block format, no digits; all 93 enchantments written, checked against each mod's data or code) plus the enchantments it can't be combined with. Tooltip descriptions are capped at three sentences by the build. Since 2.0.0 a fourth module, charge, gives every enchanted item a magic charge (`chunkbound_enchanted:charge`, actions left; a full charge lasts half the item's durability, and an item never charged counts as 50%). Every action (a melee swing, a block mined, a bow/crossbow/trident release, a fish, a hit taken for armor) uses 1. Above 80% every enchantment works one level higher, even past max. That goes through `GetEnchantmentLevelEvent`, so stored levels, quests and anvils are unaffected. The enchanting table charges enchanted items instead of enchanting them, with vanilla's bookshelf cost formula and more charge per lapis at higher requirements. The tooltip shows a segmented charge meter under the name, and +1 on the enchantment names while overcharged. Since 1.6.0 it has its own enchantment descriptions, one per enchantment in the pack, shown on enchanted books (inventory and JEI) and not on items. They are written only in the mod's `src/main/enchant_descriptions.txt`, one `id = text` line each, merged into its lang file at build time, with a fallback to a mod's own `.desc` key. The Enchantment Descriptions mod is removed, and Item Descriptions' own `[enchantment_descriptions]` is off in `config/item_descriptions.toml`, because it switches itself on when Enchantment Descriptions is absent. The build rejects a `potion:` id vanilla does not have (`strong_fire_resistance`, `strong_slow_falling`), since one would make the whole recipe fail to load. Since 2.1.0 a tooltip has exactly two views: default (charge meter, short quest meters, book descriptions) and advanced while Shift, Ctrl or Alt is held (`advancedKey`): the charge percentage and state, each enchantment's quest and full meter. Since 2.17.0 both views keep the default view's width: quest tasks wrap to it and the charge meter is at least that wide. Since 2.18.0 that width is at least `minWidth` (220 px, client config, capped at half the screen less 40 on a narrow screen), and both quest meters are a share of it (`compactBarWidth` and `barWidth`, 60%; the old `compactBarLength`/`barLength` space counts are gone). Since 2.14.0 items never show descriptions (the `itemDescriptions` setting is gone); they are for enchanted books only. The old `questKey`, `chargeKey`, `compactQuests` and `showKeyHint` settings are gone. Since 2.2.0 no quest rewards getting hurt: armor quests count hearts of damage that worn armor and armor enchantments took off the hit (`DamageContainer.Reduction.ARMOR` + `ENCHANTMENTS` from `LivingDamageEvent.Post`, credited in full to every worn piece's quest of the matching kind), and Thorns counts damage it deals. Settings are in its NeoForge config screen (the three `config/chunkbound_enchanted-*.toml` files), except quests: each enchantment's quest and the exact goal for every level-up are in the mod's `src/main/enchant_quests.txt`, one `id = task, goal, goal, ...` line per quest (since 2.14.0 several lines give an enchantment a choice: each item picks one at random per level, stored in `chunkbound_enchanted:quest_choice` by `quest/QuestChoices` on level-up and on a once-a-second inventory scan; Thermal, Impact and Projectile Protection also offer `discharge_hits` ("Hit N mobs with <enchantment> ability"; player-facing text says "ability", never "discharge"), and Projectile Protection `ranged_deflected`), packed into the jar (no `config/` copy) and sent by the server to every player. `build-and-install.cmd` in the mod folder builds it and swaps the jar in `mods/`; close the game first. The mod's README lists each hook, the quest table and every setting. |
+| `mods/chunkbound_enhanced-*.jar` | The pack's second mod, **Chunkbound: Enhanced**: every edit to *other* mods that no config, datapack, `reliable_*` rule or KubeJS script can express, to tie them into the pack. Source at `C:\Users\Sunny Lin\Documents\chunkbound-enhanced`, built and installed with its own `build-and-install.cmd`. One package and one config section per edited mod (`com.chunkbound.enhanced.bettercombat`, `[betterCombat]`), each edit with its own switch, and no hard dependency on the mods it edits. 1.0.0 moves Better Combat's "Attack Range" line into the "When in Main Hand" block: Better Combat looks for that header before the attribute block exists in this pack, so its line fell back to the top of the tooltip. 1.1.0 adds mixins, each in `mixin.<modid>` and applied only when that mod is installed (`EnhancedMixinPlugin`), compiled against the jars in `mods/` (`pack_mods` in its `gradle.properties`). The first hooks Tooltip Overhaul's `RenderUtils.getEffect`, so an item overcharged by Chunkbound: Enchanted gets the `nebula` effect (`overchargeEffect`), and other items keep their usual one. 1.3.0 fixes Tooltip Overhaul's equipment comparison (Left Shift) and pinned tooltips dropping everything added through NeoForge's `RenderTooltipEvent.GatherComponents`, such as the charge meter: TO rebuilds those tooltips in `TextUtils.getTooltipComponentsFrom` and never fires the event, so `TextUtilsMixin` fires it for them (`gatherComparisonTooltips`). 1.2.0 adds its first vanilla edit and a common config: `minecraft/FightBonus` gives hostile mobs a player really fought 2x experience and 1.5x stackable loot (`[minecraft]` in `config/chunkbound_enhanced-common.toml`), to make fighting pay better than a mob farm. Each mob's persistent data totals the damage it took and the part from real players or their pets, each hit capped at the health it had left; the bonus needs at least half from players, so fall, lava and crusher farms that let a player finish mobs off get vanilla drops. Fake players and monster-spawner mobs never qualify. 1.4.0 sorts JEI's ingredient list into sections: the items of each tag in `jei.sortSections` (the pack's `chunkbound:jei_sort/*` tags) come first, in that order, ahead of JEI's own sort stages (`mixin.jei.IngredientSorterComparatorsMixin`), and keeps those items out of JEI++'s built-in suffix groups (`mixin.jei_plus_plus.StackGroupManagerMixin`). 1.5.0 keeps Tooltip Overhaul tooltips on screen (`keepTooltipsOnScreen`): with its item preview panel shown, TO's second placement pass (`TooltipPositionCalculator.adjustPosition`) checked the bottom edge with the preview panel's height, so near the bottom of the screen the taller tooltip ran off it; `mixin.tooltipoverhaul.TooltipPositionCalculatorMixin` clamps the result again with the tooltip's own size. TO already flips a tooltip to the cursor's other side, clamps it, and scrolls one taller than the screen (`AUTO_SCROLL_TOOLTIPS`). 1.6.0 gives the Nether and End better odds of rare and legendary Pokemon (`[cobblemon]` in the common config, see "Cobblemon rarity buckets"); it compiles against the Cobblemon jar plus `kotlin-stdlib` from Maven Central as compileOnly, because Cobblemon's API takes Kotlin function types. 1.7.0 gives active Cobblemon Raid Dens Xaero's Minimap waypoints (see "Xaero's Minimap radar"); compiling against Raid Dens also needs the GeckoLib jar. 1.8.0 lets a right-click on a den dismiss its waypoint, and says "<Pokemon> added to PC!" when a Raid Pouch from a catch is opened (see "Raid Den rewards go to the PC"). Enchanting work stays in Chunkbound: Enchanted. |
 
 Overriding a mod's file means recreating its exact path under
 `CBTweaks/data/<namespace>/...`. Read the original out of the jar first.
@@ -1136,6 +1136,51 @@ guess, not something read out of the code. Spatial GUI 1.13.1 and Gnetum were
 suspected first and ruled out in game. Before turning batching back on, check the
 attack indicator with a sword in hand.
 
+## Xaero's Minimap radar
+
+**The live radar categories are
+`config/xaero/minimap/profiles/entity_radar_categories/default.cfg.json`**, the
+one file tracked under `config/xaero/` (the `.gitignore` re-includes it level by
+level). `default_radar_categories_client.json` beside it is only Xaero's template
+for new profiles. Xaero rewrites the profile file whenever radar settings change
+in game, so edit it with the game closed.
+
+- Dropped items are hidden by `"displayed": false` on the `items` category.
+- The root `excludeList` takes entity ids. It holds the item frames, including
+  Lootr's "Item Frame with Loot" (`lootr:item_frame`), and a few fish and the
+  Starcatcher bobber. `item;<item id>` entries exclude dropped items of that item.
+- **The radar shows entities only.** Its hard rules
+  (`EntityRadarCategoryHardRules`) are all entity tests. Cobblemon Raid Dens has
+  no den entity: a den is the `raid_crystal_block` / `raid_home_block` block and
+  its block entity, and the boss exists only during a raid. So dens cannot be
+  added to the radar by config.
+- **Dens get waypoints instead, from Chunkbound: Enhanced 1.7.0**
+  (`[cobblemonRaidDens]` in `config/chunkbound_enhanced-client.toml`). An active
+  den (`active=true`, a raid type and a boss, the test Raid Dens uses for its
+  beam) within 50 blocks gets a Xaero third-party waypoint. Its waypoint is
+  removed once its chunk is loaded and it is no longer active, which is what
+  reaching its maximum clears does. Since 1.8.0, right-clicking a den also
+  removes its waypoint, and the den gets no new one until it has been seen
+  inactive and has reset. Xaero never saves third-party waypoints, so
+  the list lives in `chunkbound_raid_dens.txt` in Xaero's per-server folder. Not
+  yet confirmed in game.
+
+## Raid Den rewards go to the PC
+
+Cobblemon Raid Dens 0.14.4 puts a caught raid Pokemon straight into the PC
+(`RewardHandler.givePokemonToPlayer` -> `PCStore.add`), never the party, and gives
+the Raid Pouch in the same step. That read in play as the Pokemon going missing.
+While a player is in `cobblemonraiddens:raid_dimension` their party is also a
+temporary copy (`RaidStoreFactory` hands Cobblemon a `RaidPartyStore`), restored on
+leaving (`RaidUtils.leaveRaid` -> `removePlayerParty`).
+
+Chunkbound: Enhanced 1.8.0 shows "<Pokemon> added to PC!" on the action bar when a
+pouch that came with a caught Pokemon is opened (`pouchPcMessage` under
+`[cobblemonRaidDens]` in `config/chunkbound_enhanced-common.toml`). Catching and
+passing build identical pouches (`bonus_loot` is true only after a failed catch), so
+the mod tags the pouch itself at the catch, in its `minecraft:custom_data`. Not yet
+confirmed in game.
+
 ## Tooltips: Foundation vs Tooltip Overhaul
 
 **Let's Do Foundation's improved tooltips are off.** It adds its own rarity
@@ -1147,6 +1192,15 @@ the id line. Corn Expansion registers no rarities, which made it look like a
 per-item bug. `enableImprovedTooltips = false` in `config/foundation-common.toml`
 makes `RarityTooltipFrame.sprite()` return null, so `decorate` leaves the
 tooltip alone. Rarity name colours are a separate toggle and stay on.
+
+**Tooltip Overhaul uses the compact layout**, with the mod name and rarity in a
+footer (`TOOLTIP_LAYOUT = "compact"`, `SHOW_RATING = true` in
+`config/tooltipoverhaul/tooltipoverhaul.toml`). `DefaultText.renderCompactFooter`
+draws that row at the tooltip's bottom minus `MAIN_PANEL_PADDING_Y` minus 8, so at
+the stock padding of 2 the text ends 1 px above the frame. Under Spatial GUI's
+tilt that looked like the tooltip was cut off at the screen edge, when the
+frame's bottom corners were all there. The padding is 4. Before calling a tooltip
+clipped, enlarge the screenshot and look for the frame's bottom corner ornaments.
 
 ## EMI recipe filters
 
@@ -2035,13 +2089,15 @@ original as part of the control path's rebuild. It does this with or without
 `set.*` options, and logs nothing at all - the only visible symptom is the summon
 message.
 
-**In Control is installed (10.3.0), for mob caps only.** It cannot *create* a
-spawn per biome - its own spawner (`spawner.json`) has no biome filter
-(`SpawnerConditions` covers dimension, distance, height, day count, liquid and
-mob caps; `PositionCheck` adds cave, structure, light, time, season and sky), and
-biome conditions exist only on `spawn.json` rules, which can allow or deny a
-spawn the game already attempts. Denying is exactly what a cap needs, so that is
-all we use it for. See "Mob caps" below.
+**In Control is installed (10.3.1) but has no rules.** Every file in
+`config/incontrol/` is an empty list since its mob caps came out (2026-12-03, see
+"Mob caps" below). It is kept installed, on purpose, in case caps are wanted again.
+It cannot *create* a spawn per biome - its own spawner (`spawner.json`) has no
+biome filter (`SpawnerConditions` covers dimension, distance, height, day count,
+liquid and mob caps; `PositionCheck` adds cave, structure, light, time, season and
+sky), and biome conditions exist only on `spawn.json` rules, which can allow or
+deny a spawn the game already attempts. Denying is what a cap needs, so caps were
+all it was ever used for. The phantom changes never went through it.
 
 **Gamerules were not the problem, and are worth ruling out first.** Parse them
 straight out of the save rather than trusting the menu: `doMobSpawning`,
@@ -2050,11 +2106,14 @@ straight out of the save rather than trusting the menu: `doMobSpawning`,
 
 ### Mob caps
 
-`config/incontrol/spawn.json` holds three deny rules: 25 hostile mobs per player,
-25 vanilla passive mobs per player, and 15 aquatic mobs per player - all natural
-spawns only. Everything below was read out of `incontrol-1.21-10.3.0.jar`; the
-mod's wiki is thin and several of these are the opposite of what the key names
-suggest.
+**There are no mob caps now** (2026-12-03). Hostile, passive and water mobs spawn
+at vanilla rates, and `config/incontrol/spawn.json` is `[]`. Until then it held
+three deny rules, added for server performance: 25 hostile mobs per player, 25
+vanilla passive mobs per player, and 15 aquatic mobs per player, all natural
+spawns only. None of them touched phantoms. The notes below are kept for
+writing a cap again. Everything in them was read out of
+`incontrol-1.21-10.3.0.jar`; the mod's wiki is thin and several of these are the
+opposite of what the key names suggest.
 
 **`mincount`, not `maxcount`, is what a cap wants.** `maxcount` matches while
 `count < amount`; `mincount` matches once `count >= amount`. A deny rule must
@@ -2073,7 +2132,7 @@ player" means 25 x N across the whole dimension, refreshed every
 `passive`, `all`, `mod` and `mob`, even though `RuleCache` tracks a neutral total
 internally. So a neutral cap has to be written as an explicit `mob` list.
 
-**Water mobs are neutral, which is why the third rule exists.** `Squid` and
+**Water mobs are neutral, which is why the old aquatic rule existed.** `Squid` and
 `AbstractFish` (-> `Cod`, `Salmon`, `TropicalFish`, `Pufferfish`) both extend
 `WaterAnimal extends PathfinderMob` - neither `Animal` nor `Enemy` - as do
 `Dolphin`, `GlowSquid` and `Tadpole`, so all eight escaped both of the first two
@@ -2110,7 +2169,7 @@ by `CountInfo.parseCountInfo`, so a JSON object literal works directly. Inside i
 (`RuleCache$CountPerMod`). Multi-valued keys go through `JSonTools.asArrayOrSingle`,
 so `"spawntype": "natural"` and `["natural"]` are equivalent.
 
-**Wild Pokemon are `Animal`s, which is why the passive cap is scoped to
+**Wild Pokemon are `Animal`s, which is why the old passive cap was scoped to
 `minecraft`.** `PokemonEntity extends ShoulderRidingEntity -> TamableAnimal ->
 Animal`, so an unscoped passive count is dominated by Cobblemon and vanilla
 animals would stop spawning entirely. A jar-wide scan for direct `Animal`
@@ -2141,12 +2200,24 @@ and `ENTITY_LIMIT_CHUNK_RANGE = 3`) - and bails when
 centred on each pass's *zone*, which `PlayerSpawner` picks at a random spot 16-64
 blocks from the player (`minimum`/`maximumSpawningZoneDistanceFromPlayer`), so
 each 48 x 48 patch of that ring fills to the cap on its own. Expect several boxes'
-worth in view, not one. The check also runs once before a pass, so a box one under
-the cap can still take `maximumSpawnsPerPass` (4) more. Herds do not get past that:
+worth in view, not one. The spot is not uniform round the player:
+`PlayerSpawner.getZoneInput` aims within 90 degrees either side of the direction of
+travel when the player moves faster than 0.1 blocks a tick, and picks any direction
+only when they stand still, so spawns land ahead of a moving player.
+The check also runs once before a pass, so a box one under the cap can still take
+`maximumSpawnsPerPass` (2 here) more. Herds do not get past that:
 `PokemonHerdSpawnDetail.onSelection` narrows the rest of the pass to the same herd,
 and each member is its own spawn action. This section said 96 x 96 and "per player"
 until 2026-11-29, which was wrong. Tune the cap in `config/cobblemon/main.json`, not
 In Control.
+
+**There is no per-player total anywhere in Cobblemon.** Checked in the 1.8.4 jar
+(2026-12-03): a scan of every class for `pokemonPerChunk`,
+`maximumSpawnsPerPass`, `ticksBetweenSpawnAttempts` and `countsTowardsSpawnCap`
+finds only the spawners, `PokeSnackSpawnerFactory`, `PokemonEntity`, the config
+and `DataKeys`, and the only count is the per-patch one above. How many Pokemon surround a player is the patch cap,
+plus the per-pass overshoot, times the number of patches the 16-64 ring holds,
+plus whatever the despawn ramp has not cleared yet.
 
 **Cobblemon 1.8.4 deleted six spawn presets that datapacks still name.** Between
 1.8.1 and 1.8.4, `data/cobblemon/spawn_detail_presets/` lost `end_city`,
@@ -2165,14 +2236,25 @@ preset folder and grep the log for `Unknown preset name`.
 
 ### Cobblemon spawn tuning
 
-**The pack ships these at stock, bar two.** A tightening pass was tried for server
+**The pack ships these at stock, bar three.** A tightening pass was tried for server
 performance and reverted - every intermediate setting read as too sparse in play,
-so Cobblemon's own defaults are the baseline. The deviations are small, deliberate
-cuts:
+so Cobblemon's own defaults are the baseline. The deviations are deliberate:
 
-- `ticksBetweenSpawnAttempts` 30.0 -> 33.3, a 10% cut in spawn throughput. It goes
-  on the interval rather than `maximumSpawnsPerPass` because that is an int and
-  4 -> 3 would be a 25% cut.
+- **Smaller, more frequent batches** (2026-12-03): `maximumSpawnsPerPass` 4 -> 2
+  and `ticksBetweenSpawnAttempts` 33.3 -> 15.0. The request was Pokemon appearing
+  sooner, with fewer around a player at once. Since no per-player total exists
+  (see the limiter note above), the lever is the overshoot. With the cap bailing at
+  3, a pass can start on a patch holding 2, so the most a patch can reach is
+  `2 + maximumSpawnsPerPass`: 6 before, 4 now. Throughput is
+  `maximumSpawnsPerPass / ticksBetweenSpawnAttempts`: 4 / 33.3 = 0.120 spawns a
+  tick (144 a minute) before, 2 / 15 = 0.133 (160 a minute) now, about 11% more.
+  A pass now comes every 0.75 s instead of 1.67 s, so a fresh area fills sooner.
+  The costs are both known and accepted. Passes per player go from 36 to 80 a
+  minute, about 2.2x the spawn scan CPU. And a pass can only spawn 2, so **herds
+  arrive two at a time**: 2064 of the 5221 spawn entries across the jars are
+  `pokemon-herd`, with `maxHerdSize` 3-8, and a herd spawns its leader plus one
+  follower. (Before this, the interval went 30.0 -> 33.3, a 10% cut, put on the
+  interval because 4 -> 3 per pass would have been a 25% cut.)
 - `pokemonPerChunk` 1.0 -> 0.88 -> 0.77 -> 0.65 -> 0.33, six Pokemon fewer per
   3 x 3 chunk patch (not per player - see the limiter note above). The bail test is float `nearby / 9f >= value`, so the cap only moves in
   steps of 1/9 and a value **between** steps does nothing: 0.9 bails at the same
@@ -2203,10 +2285,10 @@ suggest; get these wrong and a change does nothing, or does the opposite.
 
 | Key | Stock | What it actually does |
 |---|---|---|
-| `pokemonPerChunk` | 1.0 (pack: 0.33) | `Spawner.calculateSpawnActionsForArea` counts `PokemonEntity`s with `getCountsTowardsSpawnCap()` in a 48 x 1000 x 48 box (3 x 3 chunks) around the spawning zone and bails when `nearby / 9 >= max(pokemonPerChunk, spawner.maxPokemonPerChunk)`. 1.0 therefore allows 8 wild Pokemon in that column, 0.77 allows 6, 0.65 allows 5 and 0.33 allows 2 - per 48 x 48 patch, not per player, and a pass can overshoot by up to 3. |
+| `pokemonPerChunk` | 1.0 (pack: 0.33) | `Spawner.calculateSpawnActionsForArea` counts `PokemonEntity`s with `getCountsTowardsSpawnCap()` in a 48 x 1000 x 48 box (3 x 3 chunks) around the spawning zone and bails when `nearby / 9 >= max(pokemonPerChunk, spawner.maxPokemonPerChunk)`. 1.0 therefore allows 8 wild Pokemon in that column, 0.77 allows 6, 0.65 allows 5 and 0.33 allows 2 - per 48 x 48 patch, not per player, and a pass can overshoot by up to `maximumSpawnsPerPass`. The config value is read live, but the `max` also takes the spawner's copy from construction, so a lowered value needs a restart. |
 | `pokeSnackPokemonPerChunk` | 2.0 | Same formula for `PokeSnackBlockEntity`'s `FixedAreaSpawner`. **A derived value, not an independent one:** because of the `max(...)`, anything at or below `pokemonPerChunk` does nothing at all. Move it whenever `pokemonPerChunk` moves. |
-| `ticksBetweenSpawnAttempts` | 30.0 (pack: 33.3) | `PlayerSpawner` runs one pass **per player** this often. Each pass does the 48 x 1000 x 48 `getEntitiesOfClass` plus zone generation, so this is the most expensive knob of the set. |
-| `maximumSpawnsPerPass` | 4 | Passed as the `max` argument to `SpawningSelector.select`. Spawn throughput is `maximumSpawnsPerPass / ticksBetweenSpawnAttempts`, and **this is the cheap half of that ratio** - the expensive scan has already happened by the time it applies, so changing it adds or removes spawns at near-zero CPU. Tune this before touching the interval. |
+| `ticksBetweenSpawnAttempts` | 30.0 (pack: 15.0) | `PlayerSpawner` runs one pass **per player** this often. Each pass does the 48 x 1000 x 48 `getEntitiesOfClass` plus zone generation, so this is the most expensive knob of the set. Copied into the `PlayerSpawner` when the player joins, so a change needs a rejoin or restart. The first pass after joining is a fixed 100 ticks, not this value. |
+| `maximumSpawnsPerPass` | 4 (pack: 2) | Passed as the `max` argument to `SpawningSelector.select`. Spawn throughput is `maximumSpawnsPerPass / ticksBetweenSpawnAttempts`, and **this is the cheap half of that ratio** - the expensive scan has already happened by the time it applies, so changing it adds or removes spawns at near-zero CPU. It is also the per-pass overshoot past the density cap, and the largest herd one pass can spawn. |
 | `minimumDistanceBetweenEntities` | 14.0 | Inflates the zone AABB in `CobblemonSpawningZoneGenerator`; `AreaSpawnablePositionResolver` then rejects positions within it of an existing entity. It interacts with `pokemonPerChunk`: at 20-block spacing a 48 x 48 area only fits about 5 positions, so a raised spacing can make a raised density ceiling unreachable. Tune the two together. |
 | `despawnerNearDistance` / `despawnerMinAgeTicks` | 32.0 / 600 | **Leave these alone.** Together they are the only thing stopping a Pokemon vanishing while a player walks toward it. |
 | `despawnerFarDistance` / `despawnerMaxAgeTicks` | 96.0 / 3600 | The outer bounds of the despawn ramp below. |
@@ -2259,6 +2341,45 @@ not reach existing spawners. Restart to test.
 
 **If tuning is retried, move one knob at a time.** The reverted pass changed seven
 at once and there was no way to attribute the sparseness to any of them.
+
+### Cobblemon rarity buckets
+
+**Every spawn rolls a rarity bucket, then a species.** Read from the 1.8.4 jar
+(2026-12-03). `SpawningSelector.select` loops up to `maximumSpawnsPerPass` times;
+each time it takes a herd's guaranteed bucket or calls `Spawner.chooseBucket`, which
+copies the bucket table, lets every influence's `affectBucketWeights` change the
+copy, and picks by weight. `selectSpawnAction` then picks among that bucket's
+entries whose conditions fit a candidate spot, by `weight` (after each influence's
+`affectWeight`). **If nothing in the rolled bucket fits, the pass stops there.**
+The world table is `worldBuckets` in the jar's
+`data/cobblemon/spawning/best-spawner-config.json`, five tiers summing to 100:
+common 94, uncommon 5, boss 0.3 (Alpha herds, 1142 entries), rare 0.5, ultra-rare
+0.2. Poke Snacks, fishing and habitats have their own four-tier tables with
+rare 4.125 and ultra-rare 1.375. The table is data, so a datapack can override it,
+but only for every dimension at once.
+
+**Legendaries come from the ATM x MSD datapack**, plus a few from MissingMon;
+Cobblemon itself spawns none. They sit in the rare and ultra-rare buckets, tied to
+biome tags (`#cobblemon:is_end`, `#cobblemon:nether/is_wasteland`, ...). In End
+biomes every ultra-rare entry is a legendary-type species, and about 30% of the
+rare weight is Ultra Beasts. In the Nether they are only about 4% of the
+ultra-rare weight, because Cobblemon's own Nether ultra-rares outweigh them.
+Species labels in the jar: `legendary` (71), `mythical` (23), `paradox` (20),
+`ultra_beast` (11), `restricted` (27).
+
+**Chunkbound: Enhanced 1.6.0 boosts both in the Nether and End** (`[cobblemon]` in
+`config/chunkbound_enhanced-common.toml`): rare bucket x1.5, ultra-rare x2, and
+legendary-type species x2 weight. It adds a builder to
+`PlayerSpawnerFactory.influenceBuilders`, the public per-player hook, so the
+influence is attached when a player logs in; the settings themselves are read on
+every roll. Not yet confirmed in game.
+
+**Cobblemon has data-driven spawn rules** (`data/<ns>/spawn_rules/*.json`, loaded
+into `CobblemonSpawnRules` and added to every player spawner's influences). Their
+`weight` and `filter` components take Molang selectors on the spawn detail and the
+spot, so a per-entry weight change by dimension could be a datapack. No component
+touches the bucket table, which is why the bucket boost needed code. The jar ships
+only a disabled example, `pikachu_bright.json`.
 
 ---
 

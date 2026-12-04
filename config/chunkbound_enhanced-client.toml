@@ -14,6 +14,10 @@
 	#tooltips, as they do to a normal tooltip (NeoForge's GatherComponents event). Without it,
 	#those tooltips lose such additions, e.g. Chunkbound Enchanted's charge meter.
 	gatherComparisonTooltips = true
+	#Keep a tooltip inside the screen when Tooltip Overhaul shows its item preview panel beside it.
+	#Near the bottom of the screen it placed the tooltip by the preview panel's height, so a
+	#taller tooltip ran off the bottom. A tooltip taller than the screen still scrolls.
+	keepTooltipsOnScreen = true
 
 #JEI.
 [jei]
@@ -27,3 +31,13 @@
 	#end of an item's id (_wall, _flower...). A group sits where its first item sorts, so one
 	#section item, such as a dish named "..._wall", pulled the whole group into its section.
 	keepSectionsOutOfSuffixGroups = true
+
+#Cobblemon Raid Dens, with Xaero's Minimap.
+[cobblemonRaidDens]
+	#An active raid den you come within denWaypointRange blocks of gets a Xaero's Minimap
+	#waypoint. It goes away once the den is cleared out or gone, the next time its area is loaded.
+	denWaypoints = true
+	#How close, in blocks, you have to come to a raid den for it to get a waypoint.
+	# Default: 50
+	# Range: 8 ~ 128
+	denWaypointRange = 50

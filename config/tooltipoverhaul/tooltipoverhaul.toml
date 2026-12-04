@@ -159,7 +159,7 @@
 	# 
 	# Default: 2
 	# Range: -Infinity ~ Infinity
-	MAIN_PANEL_PADDING_Y = 2
+	MAIN_PANEL_PADDING_Y = 4
 	# Horizontal padding for the main panel when there isn't a stack present.
 	# 
 	# Default: 1
@@ -174,7 +174,7 @@
 	# above the 3D preview), compact (small icon beside the title and rating specified in a subtle footer).
 	# 
 	# Default: classic
-	TOOLTIP_LAYOUT = "classic"
+	TOOLTIP_LAYOUT = "compact"
 	# Show the item's mod name on the left of Compact's footer, with the rating on the right. Long names are shortened to fit. The mod
 	# name is moved from the body when already present.
 	# 
@@ -242,7 +242,7 @@
 	# Show rating text.
 	# 
 	# Default: false
-	SHOW_RATING = false
+	SHOW_RATING = true
 	# Appends the display name of the mod that adds the hovered item as the last tooltip line (blue italic), always visible in both
 	# survival and creative (previously visible only in creative mode).
 	# 

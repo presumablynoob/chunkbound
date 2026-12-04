@@ -62,7 +62,12 @@ config/bettercombat/*
 !config/bettercombat/fallback_compatibility.json
 config/euphoria_patcher/
 config/fabric/
-config/xaero/
+config/xaero/*
+!config/xaero/minimap/
+config/xaero/minimap/*
+!config/xaero/minimap/profiles/
+config/xaero/minimap/profiles/*
+!config/xaero/minimap/profiles/entity_radar_categories/
 config/capture_xp.json
 config/catchrate-display.json
 config/chat_heads.json5

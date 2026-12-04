@@ -16,6 +16,7 @@ config/jei/**/*.ini               eol=crlf
 config/merchant_orders-professions.txt eol=crlf
 config/fastbench.cfg              eol=crlf
 config/watut-item-arm-adjustments.json eol=crlf
+config/smoothchunk.json           eol=crlf
 
 # Exceptions to the toml rule above: mods with their own TOML writer that emits
 # LF. Later lines win, so these must stay below the config/**/*.toml rule.
