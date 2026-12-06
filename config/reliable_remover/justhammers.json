@@ -1,0 +1,12 @@
+[
+    {
+        "action": "remove",
+        "items": [
+            "justhammers:stone_hammer",
+            "justhammers:stone_reinforced_hammer",
+            "justhammers:stone_impact_hammer",
+            "justhammers:stone_reinforced_impact_hammer",
+            "justhammers:stone_destructor_hammer"
+        ]
+    }
+]

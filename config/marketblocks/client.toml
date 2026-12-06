@@ -1,7 +1,0 @@
-[Rendering]
-	# Enable or disable all item rendering on and around shops
-	# (floating offer items, crate contents, and front recipe displays).
-	# Disable this on low-end PCs to maximize FPS in shopping areas.
-	# Default: true
-	enableShopItemRendering = true
-

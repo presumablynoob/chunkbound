@@ -48,8 +48,8 @@ mouseSensitivity:0.5
 damageTiltStrength:1.0
 highContrast:false
 narratorHotkey:true
-resourcePacks:["vanilla","fabric","mod_resources","file/Simple Grass Flowers v2.0.0.zip","continuity:default","continuity:glass_pane_culling_fix","file/Excalibur_Lootr_v1.1.zip","file/Better-Leaves-9.5.zip","file/Re-Simple-Storage.zip","file/Silver\u0027s Compass Retexture.zip","file/FreshAnimations_v1.10.4.zip","file/FA+Details-v2.2.1.zip","file/golems-refreshed-fa-v2.1.zip","file/mobs-refreshed-fa-v2.2.zip","mod/mega_showdown:resourcepacks/regionbiasmsd","mod/cobblemon:resourcepacks/regionbiasforms"]
-incompatibleResourcePacks:["file/Re-Simple-Storage.zip"]
+resourcePacks:["vanilla","fabric","mod_resources","file/Simple Grass Flowers v2.0.0.zip","continuity:default","continuity:glass_pane_culling_fix","generated/fragmentum_layer","file/Excalibur_Lootr_v1.1.zip","file/Re-Simple-Storage.zip","file/Silver\u0027s Compass Retexture.zip","mod/mega_showdown:resourcepacks/regionbiasmsd","mod/cobblemon:resourcepacks/regionbiasforms","CBResources","mod/cobblemonraiddens:raiddenscreatecompat","mod/cobblemonraiddens:msdadvancements","file/waystones_update_7.zip","file/CreateSophBackpacks.zip","file/Brush-and-Juice.zip","file/Enchantment Enhancements v3.0.zip","file/FreshAnimations_v1.11.2_1.20.zip","file/FA+Player-v1.1.zip","file/FA-Details-v2.4.1.zip","file/golems-refreshed-fa-v2.1.zip","file/mobs-refreshed-fa-v2.2.zip","file/6Immersive8_6Interfaces8.zip","file/6Immersive_Interfaces_Modded.zip","file/Small Caps [DEEZ].zip"]
+incompatibleResourcePacks:["file/Re-Simple-Storage.zip","CBResources","file/Small Caps [DEEZ].zip"]
 lastServer:
 lang:en_us
 chatVisibility:0
@@ -202,9 +202,6 @@ key_key.starcatcher.expand_tournament:key.keyboard.tab
 key_key.starcatcher.open_guide:key.keyboard.unknown
 key_key.asb.toggleN:key.keyboard.n
 key_key.asb.toggleM:key.keyboard.m
-key_key.ftbultimine:key.keyboard.grave.accent
-key_ftbultimine.change_shape.next:key.keyboard.up
-key_ftbultimine.change_shape.prev:key.keyboard.down
 key_key.ftbteams.open_gui:key.keyboard.unknown
 key_key.ftbchunks.map:key.keyboard.m
 key_key.ftbchunks.toggle_minimap:key.keyboard.unknown
@@ -246,8 +243,6 @@ key_key.ftbquests.gui_quest_panel.add_page_break:key.keyboard.p
 key_key.ftbquests.gui_quest_panel.add_line:key.keyboard.l
 key_key.ftbquests.gui_quest_panel.add_image:key.keyboard.i
 key_key.ftbquests.gui_quest_panel.edit_quest_props:key.keyboard.q
-key_key.backpacked.open_backpack:key.keyboard.b
-key_key.backpacked.open_management:key.keyboard.v
 key_key.kubejs.kubedex:key.keyboard.k
 key_key.configured.open_mod_list:key.keyboard.unknown
 key_key.cobblemon-battle-extras.battle_logs:key.keyboard.b

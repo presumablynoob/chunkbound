@@ -241,5 +241,17 @@
                 "count": 16
             }
         }
+    },
+    {
+        "action": "remove_from_tag",
+        "tags": [
+            "minecraft:needs_stone_tool",
+            "minecraft:incorrect_for_wooden_tool",
+            "minecraft:incorrect_for_gold_tool"
+        ],
+        "id": [
+            "minecraft:copper_ore",
+            "minecraft:deepslate_copper_ore"
+        ]
     }
 ]

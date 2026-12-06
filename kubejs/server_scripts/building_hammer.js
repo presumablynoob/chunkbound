@@ -6,9 +6,10 @@
 // hammer. The other building shortcuts are add rules in
 // config/reliable_recipes/minecraft.json.
 //
-// A damaged stone-tier hammer plus cobblestone is also Just Hammers' own repair
-// recipe (justhammers:repair takes the tier's repair material), so that pair
-// matches two recipes and Polymorph shows a picker.
+// The stone-tier hammers are retired (config/reliable_remover/justhammers.json),
+// so the iron hammer is the first one. While they existed, a damaged stone hammer
+// plus cobblestone also matched Just Hammers' own repair recipe
+// (justhammers:repair takes the tier's repair material).
 ServerEvents.recipes(event => {
   if (!Platform.isLoaded('justhammers')) return
   const HAMMER = '#justhammers:hammer'

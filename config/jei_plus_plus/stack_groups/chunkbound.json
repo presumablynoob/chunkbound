@@ -527,6 +527,700 @@
         "minecraft:netherite_boots",
         "fantasy_armor:[a-z_]+_boots"
       ]
+    },
+    {
+      "id": "chunkbound:suspicious_stews",
+      "type": "group",
+      "name": "Suspicious Stews",
+      "contents": [
+        "minecraft:suspicious_stew"
+      ]
+    },
+    {
+      "id": "chunkbound:ominous_bottles",
+      "type": "group",
+      "name": "Ominous Bottles",
+      "contents": [
+        "minecraft:ominous_bottle"
+      ]
+    },
+    {
+      "id": "chunkbound:paintings",
+      "type": "group",
+      "name": "Paintings",
+      "contents": [
+        "minecraft:painting"
+      ]
+    },
+    {
+      "id": "chunkbound:tipped_arrows",
+      "type": "group",
+      "name": "Tipped Arrows",
+      "contents": [
+        "minecraft:tipped_arrow"
+      ]
+    },
+    {
+      "id": "chunkbound:potions",
+      "type": "group",
+      "name": "Potions",
+      "contents": [
+        "minecraft:potion"
+      ]
+    },
+    {
+      "id": "chunkbound:splash_potions",
+      "type": "group",
+      "name": "Splash Potions",
+      "contents": [
+        "minecraft:splash_potion"
+      ]
+    },
+    {
+      "id": "chunkbound:lingering_potions",
+      "type": "group",
+      "name": "Lingering Potions",
+      "contents": [
+        "minecraft:lingering_potion"
+      ]
+    },
+    {
+      "id": "chunkbound:portstones",
+      "type": "regex",
+      "name": "Portstones",
+      "priority": 10,
+      "regexes": [
+        "waystones:([a-z_]+_)?portstone"
+      ]
+    },
+    {
+      "id": "chunkbound:sharestones",
+      "type": "regex",
+      "name": "Sharestones",
+      "priority": 10,
+      "regexes": [
+        "waystones:([a-z_]+_)?sharestone"
+      ]
+    },
+    {
+      "id": "chunkbound:sleeping_bags",
+      "type": "regex",
+      "name": "Sleeping Bags",
+      "priority": 10,
+      "regexes": [
+        "comforts:sleeping_bag_[a-z_]+"
+      ]
+    },
+    {
+      "id": "chunkbound:hammock_cloths",
+      "type": "regex",
+      "name": "Hammock Cloths",
+      "priority": 10,
+      "regexes": [
+        "comforts:hammock_[a-z_]+"
+      ]
+    },
+    {
+      "id": "chunkbound:half_apricorns",
+      "type": "regex",
+      "name": "Half Apricorns",
+      "priority": 10,
+      "regexes": [
+        "createmonballsoverhaul:half_[a-z]+_apricorn"
+      ]
+    },
+    {
+      "id": "chunkbound:apricorn_bits",
+      "type": "regex",
+      "name": "Apricorn Bits",
+      "priority": 10,
+      "regexes": [
+        "createmonballsoverhaul:[a-z]+_apricorn_bits"
+      ]
+    },
+    {
+      "id": "chunkbound:ball_lids",
+      "type": "regex",
+      "name": "Ball Lids",
+      "priority": 10,
+      "regexes": [
+        "createmonballsoverhaul:[a-z_]+_ball_lid"
+      ]
+    },
+    {
+      "id": "chunkbound:bank_cards",
+      "type": "regex",
+      "name": "Bank Cards",
+      "priority": 10,
+      "regexes": [
+        "numismatics:(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_card"
+      ]
+    },
+    {
+      "id": "chunkbound:id_cards",
+      "type": "regex",
+      "name": "ID Cards",
+      "priority": 10,
+      "regexes": [
+        "numismatics:[a-z_]+_id_card"
+      ]
+    },
+    {
+      "id": "chunkbound:authorized_cards",
+      "type": "regex",
+      "name": "Authorized Cards",
+      "priority": 10,
+      "regexes": [
+        "numismatics:[a-z_]+_authorized_card"
+      ]
+    },
+    {
+      "id": "chunkbound:backpacks",
+      "type": "group",
+      "name": "Backpacks",
+      "contents": [
+        "sophisticatedbackpacks:backpack"
+      ]
+    },
+    {
+      "id": "chunkbound:copper_backpacks",
+      "type": "group",
+      "name": "Copper Backpacks",
+      "contents": [
+        "sophisticatedbackpacks:copper_backpack"
+      ]
+    },
+    {
+      "id": "chunkbound:iron_backpacks",
+      "type": "group",
+      "name": "Iron Backpacks",
+      "contents": [
+        "sophisticatedbackpacks:iron_backpack"
+      ]
+    },
+    {
+      "id": "chunkbound:gold_backpacks",
+      "type": "group",
+      "name": "Gold Backpacks",
+      "contents": [
+        "sophisticatedbackpacks:gold_backpack"
+      ]
+    },
+    {
+      "id": "chunkbound:diamond_backpacks",
+      "type": "group",
+      "name": "Diamond Backpacks",
+      "contents": [
+        "sophisticatedbackpacks:diamond_backpack"
+      ]
+    },
+    {
+      "id": "chunkbound:netherite_backpacks",
+      "type": "group",
+      "name": "Netherite Backpacks",
+      "contents": [
+        "sophisticatedbackpacks:netherite_backpack"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_nub",
+      "type": "regex",
+      "name": "Copper Nub",
+      "priority": 10,
+      "regexes": [
+        "architects_palette:(waxed_)?((exposed|weathered|oxidized)_)?copper_nub"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_button",
+      "type": "regex",
+      "name": "Copper Button",
+      "priority": 10,
+      "regexes": [
+        "copperagebackport:(waxed_)?((exposed|weathered|oxidized)_)?copper_button"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_shingle_slab",
+      "type": "regex",
+      "name": "Copper Shingle Slab",
+      "priority": 10,
+      "regexes": [
+        "create:(waxed_)?((exposed|weathered|oxidized)_)?copper_shingle_slab"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_shingle_stairs",
+      "type": "regex",
+      "name": "Copper Shingle Stairs",
+      "priority": 10,
+      "regexes": [
+        "create:(waxed_)?((exposed|weathered|oxidized)_)?copper_shingle_stairs"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_shingles",
+      "type": "regex",
+      "name": "Copper Shingles",
+      "priority": 10,
+      "regexes": [
+        "create:(waxed_)?((exposed|weathered|oxidized)_)?copper_shingles"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_tile_slab",
+      "type": "regex",
+      "name": "Copper Tile Slab",
+      "priority": 10,
+      "regexes": [
+        "create:(waxed_)?((exposed|weathered|oxidized)_)?copper_tile_slab"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_tile_stairs",
+      "type": "regex",
+      "name": "Copper Tile Stairs",
+      "priority": 10,
+      "regexes": [
+        "create:(waxed_)?((exposed|weathered|oxidized)_)?copper_tile_stairs"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_tiles",
+      "type": "regex",
+      "name": "Copper Tiles",
+      "priority": 10,
+      "regexes": [
+        "create:(waxed_)?((exposed|weathered|oxidized)_)?copper_tiles"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/chiseled_copper",
+      "type": "regex",
+      "name": "Chiseled Copper",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?chiseled_copper"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_bars",
+      "type": "regex",
+      "name": "Copper Bars",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_bars"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_block",
+      "type": "regex",
+      "name": "Block of Copper",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?copper_block",
+        "minecraft:(waxed_)?(exposed|weathered|oxidized)_copper"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_bulb",
+      "type": "regex",
+      "name": "Copper Bulb",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_bulb"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_chain",
+      "type": "regex",
+      "name": "Copper Chain",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_chain"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_chest",
+      "type": "regex",
+      "name": "Copper Chest",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_chest"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_door",
+      "type": "regex",
+      "name": "Copper Door",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_door"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_golem_statue",
+      "type": "regex",
+      "name": "Copper Golem Statue",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_golem_statue"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_grate",
+      "type": "regex",
+      "name": "Copper Grate",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_grate"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_lantern",
+      "type": "regex",
+      "name": "Copper Lantern",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_lantern"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_trapdoor",
+      "type": "regex",
+      "name": "Copper Trapdoor",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?copper_trapdoor"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/cut_copper",
+      "type": "regex",
+      "name": "Cut Copper",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?cut_copper"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/cut_copper_slab",
+      "type": "regex",
+      "name": "Cut Copper Slab",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?cut_copper_slab"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/cut_copper_stairs",
+      "type": "regex",
+      "name": "Cut Copper Stairs",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?cut_copper_stairs"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/lightning_rod",
+      "type": "regex",
+      "name": "Lightning Rod",
+      "priority": 10,
+      "regexes": [
+        "minecraft:(waxed_)?((exposed|weathered|oxidized)_)?lightning_rod"
+      ]
+    },
+    {
+      "id": "chunkbound:copper/copper_hook",
+      "type": "regex",
+      "name": "Copper Hook",
+      "priority": 10,
+      "regexes": [
+        "starcatcher:(waxed_)?((exposed|weathered|oxidized)_)?copper_hook",
+        "starcatcher:oxidised_copper_hook"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/logs",
+      "type": "regex",
+      "name": "Logs",
+      "regexes": [
+        "[a-z0-9_]+:(?!stripped_)[a-z0-9_]+_(log|stem)",
+        "minecraft:bamboo_block",
+        "mynethersdelight:powdery_block",
+        "unusualend:chorus_cane_block",
+        "cobblemon:saccharine_log_slathered",
+        "regions_unexplored:brimwood_log_magma"
+      ],
+      "exclusions": [
+        "architects_palette:cod_log",
+        "architects_palette:salmon_log",
+        "minecraft:mushroom_stem",
+        "biomeswevegone:brown_mushroom_stem",
+        "biomeswevegone:white_mushroom_stem",
+        "unusualend:gloopilon_stem"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/stripped_logs",
+      "type": "regex",
+      "name": "Stripped Logs",
+      "regexes": [
+        "[a-z0-9_]+:stripped_[a-z0-9_]+_(log|stem)",
+        "minecraft:stripped_bamboo_block",
+        "mynethersdelight:stripped_powdery_block",
+        "unusualend:stripped_chorus_cane_block"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/wood",
+      "type": "regex",
+      "name": "Wood",
+      "regexes": [
+        "[a-z0-9_]+:(?!stripped_)[a-z0-9_]+_(wood|hyphae)"
+      ],
+      "exclusions": [
+        "endersdelight:chorus_stew_wood",
+        "endersdelight:ender_paella_wood",
+        "endersdelight:endermite_stew_wood",
+        "endersdelight:pearl_pasta_wood",
+        "endersdelight:twisted_cereal_wood",
+        "farm_and_charm:silo_wood"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/stripped_wood",
+      "type": "regex",
+      "name": "Stripped Wood",
+      "regexes": [
+        "[a-z0-9_]+:stripped_[a-z0-9_]+_(wood|hyphae)"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/planks",
+      "type": "group",
+      "name": "Planks",
+      "contents": [
+        "#minecraft:planks",
+        "minecraft:bamboo_mosaic",
+        "mynethersdelight:powdery_mosaic",
+        "unusualend:chorus_nest_mosaic"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/stairs",
+      "type": "group",
+      "name": "Wooden Stairs",
+      "contents": [
+        "#minecraft:wooden_stairs",
+        "minecraft:bamboo_mosaic_stairs",
+        "mynethersdelight:powdery_mosaic_stairs",
+        "unusualend:chorus_nest_mosaic_stairs"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/slabs",
+      "type": "group",
+      "name": "Wooden Slabs",
+      "contents": [
+        "#minecraft:wooden_slabs",
+        "minecraft:bamboo_mosaic_slab",
+        "mynethersdelight:powdery_mosaic_slab",
+        "unusualend:chorus_nest_mosaic_slab"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/doors",
+      "type": "group",
+      "name": "Wooden Doors",
+      "contents": [
+        "#minecraft:wooden_doors",
+        "unusualend:chorus_nest_planks_door"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/trapdoors",
+      "type": "group",
+      "name": "Wooden Trapdoors",
+      "contents": [
+        "#minecraft:wooden_trapdoors",
+        "unusualend:chorus_nest_trapdoor"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/fences",
+      "type": "group",
+      "name": "Wooden Fences",
+      "contents": [
+        "#minecraft:wooden_fences",
+        "unusualend:chorus_nest_mosaic_fence"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/fence_gates",
+      "type": "group",
+      "name": "Wooden Fence Gates",
+      "contents": [
+        "#minecraft:fence_gates",
+        "#c:fence_gates/wooden",
+        "enderscape:veiled_fence_gate",
+        "mynethersdelight:powdery_fence_gate",
+        "unusualend:chorus_nest_fence_gate"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/buttons",
+      "type": "group",
+      "name": "Wooden Buttons",
+      "contents": [
+        "#minecraft:wooden_buttons"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/pressure_plates",
+      "type": "group",
+      "name": "Wooden Pressure Plates",
+      "contents": [
+        "#minecraft:wooden_pressure_plates"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/signs",
+      "type": "group",
+      "name": "Signs",
+      "contents": [
+        "#minecraft:signs"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/hanging_signs",
+      "type": "group",
+      "name": "Hanging Signs",
+      "contents": [
+        "#minecraft:hanging_signs"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/boats",
+      "type": "group",
+      "name": "Boats",
+      "contents": [
+        "#minecraft:boats"
+      ],
+      "exclusions": [
+        "#minecraft:chest_boats"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/chest_boats",
+      "type": "group",
+      "name": "Boats with Chest",
+      "contents": [
+        "#minecraft:chest_boats"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/tackle_box_boats",
+      "type": "regex",
+      "name": "Boats with Tackle Box",
+      "regexes": [
+        "starcatcher:[a-z_]+_tackle_box_boat"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/leaves",
+      "type": "group",
+      "name": "Leaves",
+      "contents": [
+        "#minecraft:leaves",
+        "biomesoplenty:bramble_leaves",
+        "biomesoplenty:null_leaves",
+        "enderscape:veiled_leaves"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/saplings",
+      "type": "group",
+      "name": "Saplings",
+      "contents": [
+        "#minecraft:saplings",
+        "enderscape:veiled_sapling"
+      ],
+      "exclusions": [
+        "regions_unexplored:saguaro_cactus_flower"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/bookshelves",
+      "type": "group",
+      "name": "Bookshelves",
+      "contents": [
+        "#c:bookshelves"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/crafting_tables",
+      "type": "group",
+      "name": "Crafting Tables",
+      "contents": [
+        "#c:player_workstations/crafting_tables"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/shelves",
+      "type": "regex",
+      "name": "Shelves",
+      "regexes": [
+        "minecraft:[a-z_]+_shelf"
+      ]
+    },
+    {
+      "id": "chunkbound:wood/vertical_slabs",
+      "type": "regex",
+      "name": "Wooden Vertical Slabs",
+      "regexes": [
+        "architects_palette:([a-z_]+_board|twisted)_vertical_slab"
+      ]
+    },
+    {
+      "id": "chunkbound:architects_palette/boards",
+      "type": "regex",
+      "name": "Boards",
+      "regexes": [
+        "architects_palette:[a-z_]+_boards"
+      ]
+    },
+    {
+      "id": "chunkbound:architects_palette/board_wall",
+      "type": "regex",
+      "name": "Board Walls",
+      "regexes": [
+        "architects_palette:[a-z_]+_board_wall"
+      ]
+    },
+    {
+      "id": "chunkbound:candlelight/cabinet",
+      "type": "regex",
+      "name": "Cabinets",
+      "regexes": [
+        "candlelight:([a-z_]+_)?cabinet"
+      ]
+    },
+    {
+      "id": "chunkbound:candlelight/shelf",
+      "type": "regex",
+      "name": "Shelves",
+      "regexes": [
+        "candlelight:[a-z_]+_shelf"
+      ]
+    },
+    {
+      "id": "chunkbound:farmersdelight/cabinet",
+      "type": "group",
+      "name": "Cabinets",
+      "contents": [
+        "#farmersdelight:cabinets"
+      ]
     }
   ]
 }

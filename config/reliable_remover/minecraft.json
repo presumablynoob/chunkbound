@@ -1,0 +1,37 @@
+[
+    {
+        "action": "remove",
+        "items": [
+            "minecraft:stone_sword"
+        ],
+        "replace_with": "minecraft:copper_sword"
+    },
+    {
+        "action": "remove",
+        "items": [
+            "minecraft:stone_pickaxe"
+        ],
+        "replace_with": "minecraft:copper_pickaxe"
+    },
+    {
+        "action": "remove",
+        "items": [
+            "minecraft:stone_axe"
+        ],
+        "replace_with": "minecraft:copper_axe"
+    },
+    {
+        "action": "remove",
+        "items": [
+            "minecraft:stone_shovel"
+        ],
+        "replace_with": "minecraft:copper_shovel"
+    },
+    {
+        "action": "remove",
+        "items": [
+            "minecraft:stone_hoe"
+        ],
+        "replace_with": "minecraft:copper_hoe"
+    }
+]

@@ -21,8 +21,8 @@ is broken, and before assuming something works.
 | `kubejs/server_scripts/` | Runtime tag/recipe edits that need code, such as recipes generated from the registry or tags filled by a predicate. Second choice after a `reliable_*` rule, ahead of a datapack. |
 | `mods/` | Mod jars — the source of truth for what a mod actually does. |
 | `chunkbound_info/` | Pack documentation and its tooling. Not loaded by the game. |
-| `mods/chunkbound_enchanted-*.jar` | The pack's own mod, **Chunkbound: Enchanted**. Its source is a separate repo at `C:\Users\Sunny Lin\Documents\chunkbound-enchanted`, pushed to the private GitHub repo `presumablynoob/chunkbound-enchanted` (branch `master`). Rebuild there with its `build-and-install.cmd`, which swaps the jar here; never edit the jar. By default (`naturalEnchantments = STRIP`) no natural source gives enchantments at all, modded ones included. Its 82 shaped recipes (book in the middle, themed items around it, `mod_loaded`-gated for modded books) are the only way to get level-I books. They are defined only in the mod's `src/main/book_recipes.txt`, one 3x3 grid per book, and generated at build time. Tweak them there, not with pack-side rules. Anvils cannot raise levels; higher levels come only from per-item quests, shown in the tooltip as a short meter with done/goal, and in full (next level and the task) in the advanced view. Maxed enchantment names are drawn in gold. Modded enchantments fall back to "use up durability". Merchant Orders calls trade listings directly, so the book trade is stripped at the listing itself. Since 1.4.0 it has three switchable modules: crafting, quests and anvil. The anvil module also stops items breaking. At 0 durability an item stays, broken, with no attributes, no gameplay enchantments (NeoForge's `GetEnchantmentLevelEvent`) and no use, until it is repaired at an anvil or grindstone. Its tooltip then reads just "Broken". Since 1.5.0 anvil repairs always cost 1 level and never hit Too Expensive. Since 2.4.0 no anvil use shows Too Expensive: any cost of 40 or more is capped at 39 (`noTooExpensive`). Since 2.5.0 renaming alone costs 1 level, and vanilla's doubling prior-work penalty (`repair_cost`) is swapped for a flat `costPerEnchantment` (2) levels per enchantment already on the left item (`flatWorkCost`). Since 2.6.0 the mod rebalances the losers of vanilla's exclusive sets (`rebalance` package, README "Rebalanced enchantments"), keeping each id. Since 2.14.0 they are named Thermal Protection and Impact Protection (classes `ThermalProtection`, `ImpactProtection`), not Resistance. First is Fire Protection, renamed Thermal Protection: its data file in the jar adds `#minecraft:is_freezing` to the damage it protects against, any worn piece stops powder snow slowing the wearer (block drag in `PowderSnowBlockMixin`, frost slowdown in `LivingEntityMixin`; it still sinks and freezes), and fire or cold damage it blocks can charge each piece (20% per piece level, 2-6% of a full charge). Since 2.10.0 Blast Protection is Impact Protection: its data file adds `generic.knockback_resistance` (0.05 per level per piece), an explosion that reaches a wearer keeps only its nearest blocks (80% spared + 5% per summed level, on `ExplosionEvent.Detonate`), and an explosion or knockback hit it takes can charge each piece the same way. Since 2.11.0 neither enchantment rolls anything on hits: the **Trigger Armor Ability** key (named Discharge Armor before 2.14.1) (default Left Alt, fires on release, `client.DischargeKey` -> `rebalance.Discharge`) makes every worn piece with 10% charge pay 10%, then Impact throws back and stuns (the mod's own Stunned effect: no movement, flying speed or jump, no damage or projectiles, 3 seconds) and Thermal burns by day and freezes by night every hostile mob, or mob targeting the player, within 4 + 0.5 per paid level blocks. Immunity is deliberately not checked. Since 2.12.0 tooltips end with key hints: "Press [Alt] to trigger ability" on Thermal, Impact or Projectile Protection armor (the bound key's name) and "Hold [Shift] to view tasks" on enchanted items with a quest, in the default view; "Max level" is drawn in the maxed colour. Since 2.13.0 Projectile Protection (name kept) covers every ranged attack: its data file protects against `#chunkbound_enchanted:ranged` (`#minecraft:is_projectile` plus `sonic_boom` and `indirect_magic`: Warden, guardian beams, evoker fangs, Harming potions). Each ranged hit on a player has 3% per summed level (max 60%) to be negated; a projectile is turned back at its shooter on `ProjectileImpactEvent` (wearer becomes owner, shulker bullets retargeted via `ShulkerBulletAccessor`), anything else is dealt back to the attacker, and each piece gains 2-6% charge. Negated hits count toward no damage-reduced quest, only `ranged_deflected`. Its discharge is an aimed sonic boom (48 blocks since 2.17.0, within 1 block of the line, or the first solid block, 4 + 1 per paid level as `sonic_boom`, Warden knockback), which unlike the other two also hits passive mobs and villagers. MoreJS cancels `slotsChanged` on an emptied table slot, so `EnchantmentMenuMixin` clears the three options itself there; otherwise the next item to charge showed none. Since 2.15.0 Mending is Tempering (id kept, `repair_with_xp` dropped from its data file): each anvil repair raises the item's `minecraft:max_damage` by 2% of the base per material unit or 8% per sacrificed copy, up to +50% (`rebalance.Tempering`). It shares the exclusive set `#chunkbound_enchanted:exclusive_set/upkeep` with the new `chunkbound_enchanted:overflow`, which lowers that item's overcharge threshold to 60% (`Charge.overchargeThreshold(stack)`); Since 2.16.0 a Tempering item's charge is still measured against its prototype's durability (`Charge.baseDurability`), so Tempering never grows the charge, and its book takes a nether star. The anvil module also does heirloom transfers (`anvil.Heirloom`, `heirloomTransfer`): an unenchanted item plus an enchanted one of the same kind moves the enchantments, quest progress and charge share onto the new item. Since 2.16.0 Infinity combines with everything (no `exclusive_set` in the jar's `infinity.json`, removed from vanilla's `exclusive_set/bow` and Incantationem's `exclusive_set/fuse_shot`) and a bow with it needs no arrows (`rebalance.Infinity` on `LivingGetProjectileEvent`). Since 2.19.0 Riptide (`rebalance.Riptide`, hooked by `mixin.TridentItemMixin`) launches out of water and rain too, for 5% of a full charge (free in water or rain; vanilla-only with the charge module off), every launch throws hostile mobs within 4 blocks straight up (about 3/5/7 blocks at I-III, bosses skipped), the launch cancels fall damage until landing, and landing on the ground slams nearby hostiles (2 damage per level, knockback). Its quest is `riptide_seconds` or the new `riptide_tossed`. Riptide stays exclusive with Loyalty and Channeling. Since 2.18.0 Bane of Arthropods is Bane (`rebalance.Bane`): every direct hit on any mob adds a stack of the mod's Bane effect (I to V, capped at the weapon's Bane level, 5 seconds from the latest Bane hit), each stack makes the mob take 10% more damage from every source and slows it 10%, vanilla's arthropod damage and Slowness are dropped from the data file, and a mob with it cannot teleport (`EntityTeleportEvent.EnderEntity`, which Endermen and Shulkers fire). Smite (`rebalance.Smite`) multiplies a hit against a full-health mob by 1.35x (Smite I) to 1.75x (V) for undead and 1.05x to 1.25x for other mobs, and a hit on a non-boss undead (`#c:bosses` excluded) has 2% per level to call a visual-only lightning bolt that kills it. Both use custom `post_attack` effect types (`rebalance.EnchantEffects`) in the jar's copies of their data files. Their quests are a random pick per level like the armor ones: Bane `bane_applied` or `bane_damage` (kill_arthropod dropped), Smite `kill_undead`, `opening_strike` or `smiting`. `Disabled` takes curses (`removeCurses`) and the `disabledEnchantments` ids (default Allurement's Reforming and Dungeons and Taverns' Photosynthesis, the free self-repairs) out of the game: level 0 through `GetEnchantmentLevelEvent`, stripped from player inventories once a second, and hidden from the creative menu, JEI and the details tab. Reliable Remover's `remove_enchantment` was not used, because when an item would be left with no enchantments it rolls a random allowed one onto it. Uncharged items no longer lose a level; charge is only a bonus. Since 2.7.0 JEI has an "Enchantment Details" tab (R/U on any book): a scrolling in-depth explanation from the mod's `src/main/enchant_details.txt` (block format, no digits; all 93 enchantments written, checked against each mod's data or code) plus the enchantments it can't be combined with. Tooltip descriptions are capped at three sentences by the build. Since 2.0.0 a fourth module, charge, gives every enchanted item a magic charge (`chunkbound_enchanted:charge`, actions left; a full charge lasts half the item's durability, and an item never charged counts as 50%). Every action (a melee swing, a block mined, a bow/crossbow/trident release, a fish, a hit taken for armor) uses 1. Above 80% every enchantment works one level higher, even past max. That goes through `GetEnchantmentLevelEvent`, so stored levels, quests and anvils are unaffected. The enchanting table charges enchanted items instead of enchanting them, with vanilla's bookshelf cost formula and more charge per lapis at higher requirements. The tooltip shows a segmented charge meter under the name, and +1 on the enchantment names while overcharged. Since 1.6.0 it has its own enchantment descriptions, one per enchantment in the pack, shown on enchanted books (inventory and JEI) and not on items. They are written only in the mod's `src/main/enchant_descriptions.txt`, one `id = text` line each, merged into its lang file at build time, with a fallback to a mod's own `.desc` key. The Enchantment Descriptions mod is removed, and Item Descriptions' own `[enchantment_descriptions]` is off in `config/item_descriptions.toml`, because it switches itself on when Enchantment Descriptions is absent. The build rejects a `potion:` id vanilla does not have (`strong_fire_resistance`, `strong_slow_falling`), since one would make the whole recipe fail to load. Since 2.1.0 a tooltip has exactly two views: default (charge meter, short quest meters, book descriptions) and advanced while Shift, Ctrl or Alt is held (`advancedKey`): the charge percentage and state, each enchantment's quest and full meter. Since 2.17.0 both views keep the default view's width: quest tasks wrap to it and the charge meter is at least that wide. Since 2.18.0 that width is at least `minWidth` (220 px, client config, capped at half the screen less 40 on a narrow screen), and both quest meters are a share of it (`compactBarWidth` and `barWidth`, 60%; the old `compactBarLength`/`barLength` space counts are gone). Since 2.14.0 items never show descriptions (the `itemDescriptions` setting is gone); they are for enchanted books only. The old `questKey`, `chargeKey`, `compactQuests` and `showKeyHint` settings are gone. Since 2.2.0 no quest rewards getting hurt: armor quests count hearts of damage that worn armor and armor enchantments took off the hit (`DamageContainer.Reduction.ARMOR` + `ENCHANTMENTS` from `LivingDamageEvent.Post`, credited in full to every worn piece's quest of the matching kind), and Thorns counts damage it deals. Settings are in its NeoForge config screen (the three `config/chunkbound_enchanted-*.toml` files), except quests: each enchantment's quest and the exact goal for every level-up are in the mod's `src/main/enchant_quests.txt`, one `id = task, goal, goal, ...` line per quest (since 2.14.0 several lines give an enchantment a choice: each item picks one at random per level, stored in `chunkbound_enchanted:quest_choice` by `quest/QuestChoices` on level-up and on a once-a-second inventory scan; Thermal, Impact and Projectile Protection also offer `discharge_hits` ("Hit N mobs with <enchantment> ability"; player-facing text says "ability", never "discharge"), and Projectile Protection `ranged_deflected`), packed into the jar (no `config/` copy) and sent by the server to every player. `build-and-install.cmd` in the mod folder builds it and swaps the jar in `mods/`; close the game first. The mod's README lists each hook, the quest table and every setting. |
-| `mods/chunkbound_enhanced-*.jar` | The pack's second mod, **Chunkbound: Enhanced**: every edit to *other* mods that no config, datapack, `reliable_*` rule or KubeJS script can express, to tie them into the pack. Source at `C:\Users\Sunny Lin\Documents\chunkbound-enhanced`, built and installed with its own `build-and-install.cmd`. One package and one config section per edited mod (`com.chunkbound.enhanced.bettercombat`, `[betterCombat]`), each edit with its own switch, and no hard dependency on the mods it edits. 1.0.0 moves Better Combat's "Attack Range" line into the "When in Main Hand" block: Better Combat looks for that header before the attribute block exists in this pack, so its line fell back to the top of the tooltip. 1.1.0 adds mixins, each in `mixin.<modid>` and applied only when that mod is installed (`EnhancedMixinPlugin`), compiled against the jars in `mods/` (`pack_mods` in its `gradle.properties`). The first hooks Tooltip Overhaul's `RenderUtils.getEffect`, so an item overcharged by Chunkbound: Enchanted gets the `nebula` effect (`overchargeEffect`), and other items keep their usual one. 1.3.0 fixes Tooltip Overhaul's equipment comparison (Left Shift) and pinned tooltips dropping everything added through NeoForge's `RenderTooltipEvent.GatherComponents`, such as the charge meter: TO rebuilds those tooltips in `TextUtils.getTooltipComponentsFrom` and never fires the event, so `TextUtilsMixin` fires it for them (`gatherComparisonTooltips`). 1.2.0 adds its first vanilla edit and a common config: `minecraft/FightBonus` gives hostile mobs a player really fought 2x experience and 1.5x stackable loot (`[minecraft]` in `config/chunkbound_enhanced-common.toml`), to make fighting pay better than a mob farm. Each mob's persistent data totals the damage it took and the part from real players or their pets, each hit capped at the health it had left; the bonus needs at least half from players, so fall, lava and crusher farms that let a player finish mobs off get vanilla drops. Fake players and monster-spawner mobs never qualify. 1.4.0 sorts JEI's ingredient list into sections: the items of each tag in `jei.sortSections` (the pack's `chunkbound:jei_sort/*` tags) come first, in that order, ahead of JEI's own sort stages (`mixin.jei.IngredientSorterComparatorsMixin`), and keeps those items out of JEI++'s built-in suffix groups (`mixin.jei_plus_plus.StackGroupManagerMixin`). 1.5.0 keeps Tooltip Overhaul tooltips on screen (`keepTooltipsOnScreen`): with its item preview panel shown, TO's second placement pass (`TooltipPositionCalculator.adjustPosition`) checked the bottom edge with the preview panel's height, so near the bottom of the screen the taller tooltip ran off it; `mixin.tooltipoverhaul.TooltipPositionCalculatorMixin` clamps the result again with the tooltip's own size. TO already flips a tooltip to the cursor's other side, clamps it, and scrolls one taller than the screen (`AUTO_SCROLL_TOOLTIPS`). 1.6.0 gives the Nether and End better odds of rare and legendary Pokemon (`[cobblemon]` in the common config, see "Cobblemon rarity buckets"); it compiles against the Cobblemon jar plus `kotlin-stdlib` from Maven Central as compileOnly, because Cobblemon's API takes Kotlin function types. 1.7.0 gives active Cobblemon Raid Dens Xaero's Minimap waypoints (see "Xaero's Minimap radar"); compiling against Raid Dens also needs the GeckoLib jar. 1.8.0 lets a right-click on a den dismiss its waypoint, and says "<Pokemon> added to PC!" when a Raid Pouch from a catch is opened (see "Raid Den rewards go to the PC"). Enchanting work stays in Chunkbound: Enchanted. |
+| `mods/chunkbound_enchanted-*.jar` | The pack's own mod, **Chunkbound: Enchanted**. Its source is a separate repo at `C:\Users\Sunny Lin\Documents\chunkbound-enchanted`, pushed to the private GitHub repo `presumablynoob/chunkbound-enchanted` (branch `master`). Rebuild there with its `build-and-install.cmd`, which swaps the jar here; never edit the jar. By default (`naturalEnchantments = STRIP`) no natural source gives enchantments at all, modded ones included. Its 82 shaped recipes (book in the middle, themed items around it, `mod_loaded`-gated for modded books) are the only way to get level-I books. They are defined only in the mod's `src/main/book_recipes.txt`, one 3x3 grid per book, and generated at build time. Tweak them there, not with pack-side rules. Anvils cannot raise levels; higher levels come only from per-item quests, shown in the tooltip as a short meter with done/goal, and in full (next level and the task) in the advanced view. Maxed enchantment names are drawn in gold. Modded enchantments fall back to "use up durability". Merchant Orders calls trade listings directly, so the book trade is stripped at the listing itself. Since 1.4.0 it has three switchable modules: crafting, quests and anvil. The anvil module also stops items breaking. At 0 durability an item stays, broken, with no attributes, no gameplay enchantments (NeoForge's `GetEnchantmentLevelEvent`) and no use, until it is repaired at an anvil or grindstone. Its tooltip then reads just "Broken". Since 1.5.0 anvil repairs always cost 1 level and never hit Too Expensive. Since 2.4.0 no anvil use shows Too Expensive: any cost of 40 or more is capped at 39 (`noTooExpensive`). Since 2.5.0 renaming alone costs 1 level, and vanilla's doubling prior-work penalty (`repair_cost`) is swapped for a flat `costPerEnchantment` (2) levels per enchantment already on the left item (`flatWorkCost`). Since 2.6.0 the mod rebalances the losers of vanilla's exclusive sets (`rebalance` package, README "Rebalanced enchantments"), keeping each id. Since 2.14.0 they are named Thermal Protection and Impact Protection (classes `ThermalProtection`, `ImpactProtection`), not Resistance. First is Fire Protection, renamed Thermal Protection: its data file in the jar adds `#minecraft:is_freezing` to the damage it protects against, any worn piece stops powder snow slowing the wearer (block drag in `PowderSnowBlockMixin`, frost slowdown in `LivingEntityMixin`; it still sinks and freezes), and fire or cold damage it blocks can charge each piece (20% per piece level, 2-6% of a full charge). Since 2.10.0 Blast Protection is Impact Protection: its data file adds `generic.knockback_resistance` (0.05 per level per piece), an explosion that reaches a wearer keeps only its nearest blocks (80% spared + 5% per summed level, on `ExplosionEvent.Detonate`), and an explosion or knockback hit it takes can charge each piece the same way. Since 2.11.0 neither enchantment rolls anything on hits: the **Trigger Armor Ability** key (named Discharge Armor before 2.14.1) (default Left Alt, fires on release, `client.DischargeKey` -> `rebalance.Discharge`) makes every worn piece with 10% charge pay 10%, then Impact throws back and stuns (the mod's own Stunned effect: no movement, flying speed or jump, no damage or projectiles, 3 seconds) and Thermal burns by day and freezes by night every hostile mob, or mob targeting the player, within 4 + 0.5 per paid level blocks. Immunity is deliberately not checked. Since 2.12.0 tooltips end with key hints: "Press [Alt] to trigger ability" on Thermal, Impact or Projectile Protection armor (the bound key's name) and "Hold [Shift] to view tasks" on enchanted items with a quest, in the default view; "Max level" is drawn in the maxed colour. Since 2.13.0 Projectile Protection (name kept) covers every ranged attack: its data file protects against `#chunkbound_enchanted:ranged` (`#minecraft:is_projectile` plus `sonic_boom` and `indirect_magic`: Warden, guardian beams, evoker fangs, Harming potions). Each ranged hit on a player has 3% per summed level (max 60%) to be negated; a projectile is turned back at its shooter on `ProjectileImpactEvent` (wearer becomes owner, shulker bullets retargeted via `ShulkerBulletAccessor`), anything else is dealt back to the attacker, and each piece gains 2-6% charge. Negated hits count toward no damage-reduced quest, only `ranged_deflected`. Its discharge is an aimed sonic boom (48 blocks since 2.17.0, within 1 block of the line, or the first solid block, 4 + 1 per paid level as `sonic_boom`, Warden knockback), which unlike the other two also hits passive mobs and villagers. MoreJS cancels `slotsChanged` on an emptied table slot, so `EnchantmentMenuMixin` clears the three options itself there; otherwise the next item to charge showed none. Since 2.15.0 Mending is Tempering (id kept, `repair_with_xp` dropped from its data file): each anvil repair raises the item's `minecraft:max_damage` by 2% of the base per material unit or 8% per sacrificed copy, up to +50% (`rebalance.Tempering`). It shares the exclusive set `#chunkbound_enchanted:exclusive_set/upkeep` with the new `chunkbound_enchanted:overflow`, which lowers that item's overcharge threshold to 60% (`Charge.overchargeThreshold(stack)`); Since 2.16.0 a Tempering item's charge is still measured against its prototype's durability (`Charge.baseDurability`), so Tempering never grows the charge, and its book takes a nether star. The anvil module also does heirloom transfers (`anvil.Heirloom`, `heirloomTransfer`): an unenchanted item plus an enchanted one of the same kind moves the enchantments, quest progress and charge share onto the new item. Since 2.16.0 Infinity combines with everything (no `exclusive_set` in the jar's `infinity.json`, removed from vanilla's `exclusive_set/bow` and Incantationem's `exclusive_set/fuse_shot`) and a bow with it needs no arrows (`rebalance.Infinity` on `LivingGetProjectileEvent`). Since 2.19.0 Riptide (`rebalance.Riptide`, hooked by `mixin.TridentItemMixin`) launches out of water and rain too, for 5% of a full charge (free in water or rain; vanilla-only with the charge module off), every launch throws hostile mobs within 4 blocks straight up (about 3/5/7 blocks at I-III, bosses skipped), the launch cancels fall damage until landing, and landing on the ground slams nearby hostiles (2 damage per level, knockback). Its quest is `riptide_seconds` or the new `riptide_tossed`. Riptide stays exclusive with Loyalty and Channeling. Since 2.18.0 Bane of Arthropods is Bane (`rebalance.Bane`): every direct hit on any mob adds a stack of the mod's Bane effect (I to V, capped at the weapon's Bane level, 5 seconds from the latest Bane hit), each stack makes the mob take 10% more damage from every source and slows it 10%, vanilla's arthropod damage and Slowness are dropped from the data file, and a mob with it cannot teleport (`EntityTeleportEvent.EnderEntity`, which Endermen and Shulkers fire). Smite (`rebalance.Smite`) multiplies a hit against a full-health mob by 1.35x (Smite I) to 1.75x (V) for undead and 1.05x to 1.25x for other mobs, and a hit on a non-boss undead (`#c:bosses` excluded) has 2% per level to call a visual-only lightning bolt that kills it. Both use custom `post_attack` effect types (`rebalance.EnchantEffects`) in the jar's copies of their data files. Their quests are a random pick per level like the armor ones: Bane `bane_applied` or `bane_damage` (kill_arthropod dropped), Smite `kill_undead`, `opening_strike` or `smiting`. `Disabled` takes curses (`removeCurses`) and the `disabledEnchantments` ids (default Allurement's Reforming and Dungeons and Taverns' Photosynthesis, the free self-repairs) out of the game: level 0 through `GetEnchantmentLevelEvent`, stripped from player inventories once a second, and hidden from the creative menu, JEI and the details tab. Reliable Remover's `remove_enchantment` was not used, because when an item would be left with no enchantments it rolls a random allowed one onto it. Uncharged items no longer lose a level; charge is only a bonus. Since 2.7.0 JEI has an "Enchantment Details" tab (R/U on any book): a scrolling in-depth explanation from the mod's `src/main/enchant_details.txt` (block format, no digits; all 93 enchantments written, checked against each mod's data or code) plus the enchantments it can't be combined with. Since 2.20.0 a page is a header (book, name, mod) over one scrolling panel (since 2.20.1 light text with a shadow over a dark tint) with Description, Applies To (one cycling slot per kind of item) and Exclusive Enchantments (level-I books) sections; the slots are real `RENDER_ONLY` JEI slots in `compat/jei/DetailsPanel`. `GuiGraphics.enableScissor` ignores the pose, so a widget drawn under JEI's translate has to transform its scissor rectangle itself. Tooltip descriptions are capped at three sentences by the build. Since 2.0.0 a fourth module, charge, gives every enchanted item a magic charge (`chunkbound_enchanted:charge`, actions left; a full charge lasts half the item's durability, and an item never charged counts as 50%). Every action (a melee swing, a block mined, a bow/crossbow/trident release, a fish, a hit taken for armor) uses 1. Above 80% every enchantment works one level higher, even past max. That goes through `GetEnchantmentLevelEvent`, so stored levels, quests and anvils are unaffected. The enchanting table charges enchanted items instead of enchanting them, with vanilla's bookshelf cost formula and more charge per lapis at higher requirements. The tooltip shows a segmented charge meter under the name, and +1 on the enchantment names while overcharged. Since 1.6.0 it has its own enchantment descriptions, one per enchantment in the pack, shown on enchanted books (inventory and JEI) and not on items. They are written only in the mod's `src/main/enchant_descriptions.txt`, one `id = text` line each, merged into its lang file at build time, with a fallback to a mod's own `.desc` key. The Enchantment Descriptions mod is removed, and Item Descriptions' own `[enchantment_descriptions]` is off in `config/item_descriptions.toml`, because it switches itself on when Enchantment Descriptions is absent. The build rejects a `potion:` id vanilla does not have (`strong_fire_resistance`, `strong_slow_falling`), since one would make the whole recipe fail to load. Since 2.1.0 a tooltip has exactly two views: default (charge meter, short quest meters, book descriptions) and advanced while Shift, Ctrl or Alt is held (`advancedKey`): the charge percentage and state, each enchantment's quest and full meter. Since 2.17.0 both views keep the default view's width: quest tasks wrap to it and the charge meter is at least that wide. Since 2.18.0 that width is at least `minWidth` (220 px, client config, capped at half the screen less 40 on a narrow screen), and both quest meters are a share of it (`compactBarWidth` and `barWidth`, 60%; the old `compactBarLength`/`barLength` space counts are gone). Since 2.14.0 items never show descriptions (the `itemDescriptions` setting is gone); they are for enchanted books only. The old `questKey`, `chargeKey`, `compactQuests` and `showKeyHint` settings are gone. Since 2.2.0 no quest rewards getting hurt: armor quests count hearts of damage that worn armor and armor enchantments took off the hit (`DamageContainer.Reduction.ARMOR` + `ENCHANTMENTS` from `LivingDamageEvent.Post`, credited in full to every worn piece's quest of the matching kind), and Thorns counts damage it deals. Settings are in its NeoForge config screen (the three `config/chunkbound_enchanted-*.toml` files), except quests: each enchantment's quest and the exact goal for every level-up are in the mod's `src/main/enchant_quests.txt`, one `id = task, goal, goal, ...` line per quest (since 2.14.0 several lines give an enchantment a choice: each item picks one at random per level, stored in `chunkbound_enchanted:quest_choice` by `quest/QuestChoices` on level-up and on a once-a-second inventory scan; Thermal, Impact and Projectile Protection also offer `discharge_hits` ("Hit N mobs with <enchantment> ability"; player-facing text says "ability", never "discharge"), and Projectile Protection `ranged_deflected`), packed into the jar (no `config/` copy) and sent by the server to every player. `build-and-install.cmd` in the mod folder builds it and swaps the jar in `mods/`; close the game first. The mod's README lists each hook, the quest table and every setting. |
+| `mods/chunkbound_enhanced-*.jar` | The pack's second mod, **Chunkbound: Enhanced**: every edit to *other* mods that no config, datapack, `reliable_*` rule or KubeJS script can express, to tie them into the pack. Source at `C:\Users\Sunny Lin\Documents\chunkbound-enhanced`, built and installed with its own `build-and-install.cmd`. One package and one config section per edited mod (`com.chunkbound.enhanced.bettercombat`, `[betterCombat]`), each edit with its own switch, and no hard dependency on the mods it edits. 1.0.0 moves Better Combat's "Attack Range" line into the "When in Main Hand" block: Better Combat looks for that header before the attribute block exists in this pack, so its line fell back to the top of the tooltip. 1.1.0 adds mixins, each in `mixin.<modid>` and applied only when that mod is installed (`EnhancedMixinPlugin`), compiled against the jars in `mods/` (`pack_mods` in its `gradle.properties`). The first hooks Tooltip Overhaul's `RenderUtils.getEffect`, so an item overcharged by Chunkbound: Enchanted gets the `nebula` effect (`overchargeEffect`), and other items keep their usual one. 1.3.0 fixes Tooltip Overhaul's equipment comparison (Left Shift) and pinned tooltips dropping everything added through NeoForge's `RenderTooltipEvent.GatherComponents`, such as the charge meter: TO rebuilds those tooltips in `TextUtils.getTooltipComponentsFrom` and never fires the event, so `TextUtilsMixin` fires it for them (`gatherComparisonTooltips`). 1.2.0 adds its first vanilla edit and a common config: `minecraft/FightBonus` gives hostile mobs a player really fought 2x experience and 1.5x stackable loot (`[minecraft]` in `config/chunkbound_enhanced-common.toml`), to make fighting pay better than a mob farm. Each mob's persistent data totals the damage it took and the part from real players or their pets, each hit capped at the health it had left; the bonus needs at least half from players, so fall, lava and crusher farms that let a player finish mobs off get vanilla drops. Fake players and monster-spawner mobs never qualify. 1.4.0 sorts JEI's ingredient list into sections: the items of each tag in `jei.sortSections` (the pack's `chunkbound:jei_sort/*` tags) come first, in that order, ahead of JEI's own sort stages (`mixin.jei.IngredientSorterComparatorsMixin`), and keeps those items out of JEI++'s built-in suffix groups (`mixin.jei_plus_plus.StackGroupManagerMixin`). 1.5.0 keeps Tooltip Overhaul tooltips on screen (`keepTooltipsOnScreen`): with its item preview panel shown, TO's second placement pass (`TooltipPositionCalculator.adjustPosition`) checked the bottom edge with the preview panel's height, so near the bottom of the screen the taller tooltip ran off it; `mixin.tooltipoverhaul.TooltipPositionCalculatorMixin` clamps the result again with the tooltip's own size. TO already flips a tooltip to the cursor's other side, clamps it, and scrolls one taller than the screen (`AUTO_SCROLL_TOOLTIPS`). 1.6.0 gives the Nether and End better odds of rare and legendary Pokemon (`[cobblemon]` in the common config, see "Cobblemon rarity buckets"); it compiles against the Cobblemon jar plus `kotlin-stdlib` from Maven Central as compileOnly, because Cobblemon's API takes Kotlin function types. 1.7.0 gives active Cobblemon Raid Dens Xaero's Minimap waypoints (see "Xaero's Minimap radar"); compiling against Raid Dens also needs the GeckoLib jar. 1.8.0 lets a right-click on a den dismiss its waypoint, and says "<Pokemon> added to PC!" when a Raid Pouch from a catch is opened (see "Raid Den rewards go to the PC"). 1.9.0 makes JEI's ingredient-grid tooltips (a slot cycling through many items, pinned with Shift) pan their grid slowly down and back up with pauses at each end, since their scrollbar can't be grabbed under Spatial GUI (`mixin.jei.IngredientGridTooltipComponentMixin` answers `getScrollPixelOffset` from `jei.AutoPan`; `jei.autoPanTooltipGrids`). 1.10.0 makes Tooltip Overhaul name an item's mod from NeoForge's creator mod id (`mixin.tooltipoverhaul.ModNameUtilsMixin`, `tooltipOverhaul.creatorModName`): TO's footer used the registry namespace, so enchanted books, potions, tipped arrows and spawn eggs said Minecraft, and JEI's blue mod-name line (the enchantment's mod, e.g. Allurement) no longer matched TO's name and stayed as an extra line. Enchanting work stays in Chunkbound: Enchanted. |
 
 Overriding a mod's file means recreating its exact path under
 `CBTweaks/data/<namespace>/...`. Read the original out of the jar first.
@@ -356,8 +356,9 @@ grid, sand comes only from sandstone or cobblestone plus a Just Hammers hammer,
 and quartz from a quartz block plus a hammer, all in
 `kubejs/server_scripts/building_hammer.js`. That has to be KubeJS, because
 `damageIngredient` is the only way to keep the hammer and cost it 1 durability.
-A damaged stone-tier hammer plus cobblestone also matches Just Hammers' own
-`justhammers:repair`, which takes the tier's repair material. Before adding
+The stone-tier hammers are retired, so the cheapest is the iron hammer. A damaged
+stone hammer plus cobblestone used to match Just Hammers' own
+`justhammers:repair` as well, which takes the tier's repair material. Before adding
 another, run its inputs against every jar's crafting recipes with tags resolved.
 
 **Let's Do Vinery is removed** (2026-11-28). While it was here, its eight grapes
@@ -733,6 +734,14 @@ falls back to `ponderjs:basic` (a 5×10×5 structure, floor at y=0) unless a sce
 passes one explicitly via the four-argument
 `scene(id, title, structureId, storyboard)` overload.
 
+**Enchanted book textures need CIT Resewn.** Enchantment Enhancements v3.0 (in
+`resourcepacks/`) gives each enchantment its book through OptiFine CIT files
+(`optifine/cit`, `mcpatcher/cit`) and a 1.21.4+ `items/enchanted_book.json`.
+1.21.1 reads neither, so every book looked the same until CIT Resewn (NeoForge
+port, `citresewn`, 2026-12-06) went in. The pack covers vanilla enchantments, plus a
+few for Farmer's Delight, BetterEnd and Nova Structures; the pack's other modded
+enchantments keep the plain book.
+
 **Lang files merge per key.** Adding
 `assets/<othermod>/lang/en_us.json` with a single key does *not* wipe that mod's
 other translations — `ClientLanguage` folds every pack's file into one map. Safe
@@ -938,6 +947,14 @@ comes from `horizontalAlignment = RIGHT` with `maxColumns` one below what the
 space fits. Keep `spatial-gui.json5` tracked, because a clone without the flag
 gets realigned to LEFT on its first launch.
 
+**JEI's GUI colours are a resource.** JEI 19.70 reads `assets/jei/gui/colors.json`
+(keys such as `recipeTextWidgetText`, `recipeScrollBoxText`, `pageNavigationText`),
+and a pack may list only the colours it changes. CBResources sets
+`interactiveIngredientTooltipScreenDim` to `0x00000000`: holding Shift over a
+multi-item slot pins its tooltip, and JEI's `PinnedTooltipRenderer` then filled the
+whole screen with that colour (`0x40000000`), which under Spatial GUI darkened every
+in-world panel.
+
 ## JEI item grouping (JEI++)
 
 JEI has no grouping. The collapsed entries in its item list come from **JEI++**
@@ -962,7 +979,7 @@ one), `enabled` and `priority` (default 0). The list is sorted by priority, high
 first, and the first match wins. The id `jei_plus_plus:default/<name>` overrides
 a built-in group.
 
-The pack's groups are in `stack_groups/chunkbound.json`, 77 in all:
+The pack's groups are in `stack_groups/chunkbound.json`, 153 in all:
 - 26 at priority 0. These cover raw fish, dyes, discs, sherds, trim templates
   and spawn eggs, plus the Cobblemon and Mega Showdown item tags (Poké Rods is
   `cobblemon:poke_rods`).
@@ -981,6 +998,68 @@ The pack's groups are in `stack_groups/chunkbound.json`, 77 in all:
     and sofas, which are named `<piece>_<colour>`, the reverse order.
   - Another Furniture.
   - Decorative Storage barrels, crates, baskets, trays and hanging pieces.
+- 23 added 2026-12-05, after the built-ins went off:
+  - 13 `group`s by item id, at priority 0. Seven vanilla items whose variants
+    differ only by components: suspicious stew, ominous bottle, painting, tipped
+    arrow, and potion, splash and lingering potion. Then one per Sophisticated
+    Backpacks tier (plain, copper, iron, gold, diamond, netherite), which
+    collapses that tier's dyed colours. Its JEI plugin registers `MAIN_COLOR` and
+    `ACCENT_COLOR` as subtypes, which is why colours are separate entries.
+  - 10 regexes at priority 10: Waystones portstones and sharestones (plain plus
+    colours), Comforts sleeping bags and hammock cloths, Create Cobblemon Balls
+    Overhaul half apricorns, apricorn bits and `*_ball_lid` (the `unfinished_*`
+    lids included, but not the `stamped_*` and `rubber_stamp` lids), and
+    Numismatics bank, ID and authorized cards. The bank-card regex lists the 16
+    dye colours, because `[a-z_]+_card` also matches `*_id_card` and
+    `*_authorized_card`, and at equal priority the first group in the file wins.
+- 24 `chunkbound:copper/<base>` regexes at priority 10, one per copper item that
+  oxidises, each holding the base item, its exposed, weathered and oxidized
+  stages and the four waxed copies: vanilla's copper blocks, cut copper, slabs,
+  stairs, doors, trapdoors, grates and bulbs, Copper Age Backport's (all in
+  `minecraft:`, plus `copperagebackport:copper_button`), Create's shingles and
+  tiles, Architect's Palette's copper nub and Starcatcher's copper hook. Two
+  exceptions to the naming: vanilla's base block is `copper_block` but its stages
+  are `exposed_copper` and so on, with `waxed_copper_block`; and Starcatcher spells
+  `oxidised_copper_hook` and has no waxed hooks. The families were found by
+  stripping `(waxed_)?(exposed_|weathered_|oxidized_)?` from every item id in the
+  jars and the vanilla jar. Create's `weathered_iron_*` and My Nether's Delight's
+  `waxed_hoglin_trophy` match that and are not copper, so they are left out. A new
+  mod's copper blocks need a new group.
+- 18 `chunkbound:wood/*` groups at priority 0, one per wood shape across every
+  wood type: logs, stripped logs, wood, stripped wood, planks, stairs, slabs,
+  doors, trapdoors, fences, fence gates, buttons, pressure plates, signs, hanging
+  signs, boats, boats with chest, and Starcatcher's boats with tackle box. The
+  shapes after the logs are `group`s of the vanilla tags (`#minecraft:planks`,
+  `#minecraft:wooden_stairs` and so on), so a new wood mod is picked up without an
+  edit. Boats exclude `#minecraft:chest_boats`, which `minecraft:boats` contains.
+  The tags miss a few items, listed by id: the bamboo, powdery and chorus nest
+  mosaics and their stairs and slabs, Unusual End's `chorus_nest_planks_door`,
+  trapdoor, fence gate and mosaic fence, and Enderscape's and My Nether's
+  Delight's fence gates (BoP's are only in `c:fence_gates/wooden`, which the group
+  also reads). The four log groups are name regexes (`_log`/`_stem`,
+  `_wood`/`_hyphae`, with and without `stripped_`), because no tag tells a log
+  from its wood block and Regions Unexplored leaves its `_wood` blocks out of
+  `minecraft:logs`. Their exclusions drop name matches that are not wood: Architect's
+  Palette's cod and salmon logs, the mushroom stems, Unusual End's gloopilon stem,
+  Ender's Delight's five feast `*_wood` items and Farm & Charm's silo wood. The
+  log-like `*_block`s (bamboo, powdery, chorus cane) and Regions Unexplored's
+  `brimwood_log_magma`, the one log not named `*_log`, are added by id. Signs include
+  Farmer's Delight's canvas signs, and stairs and slabs include Architect's
+  Palette's board stairs and slabs, because the tags do. Vertical slabs are
+  not grouped. Checked against the tags resolved from every jar, the vanilla
+  jar, NeoForge and CBTweaks; Grandfather Clocks is still the only item in two
+  groups.
+- 11 more wood groups at priority 0. Leaves (`#minecraft:leaves`, plus BoP's
+  bramble and null leaves and Enderscape's veiled leaves, which the tag misses),
+  saplings (`#minecraft:saplings` plus the veiled sapling, without Regions
+  Unexplored's saguaro cactus flower, which its mod tags as a sapling), bookshelves
+  (`#c:bookshelves`, so not the chiseled one), crafting tables
+  (`#c:player_workstations/crafting_tables`), the vanilla-style `minecraft:*_shelf`
+  shelves from Copper Age Backport, and Architect's Palette's wooden vertical slabs,
+  boards and board walls. Candlelight's cabinets and shelves and Farmer's Delight's
+  cabinets (`#farmersdelight:cabinets`, which includes My Nether's Delight's four)
+  get per-mod groups, like Let's Do Furniture's. Enderscape's `murublight_shelf`
+  is a fungus that grows on walls, not furniture, and stays out of Shelves.
 
 The furniture groups sit at 10 because built-ins are priority 0 and Deco Storage's
 `tray_with_*_planks` would otherwise fall into the built-in `_planks` group.
@@ -988,14 +1067,20 @@ JSON groups come before built-ins at equal priority anyway: they are added to th
 list first, and `List.sort` is stable. Grandfather Clocks is at 20, because
 `furniture:[a-z_]+_clock` also matches it.
 
-**The built-in `sword`, `pickaxe`, `axe`, `shovel` and `hoe` groups are off**
-(`[defaultGroups]` in `config/jei_plus_plus-client.toml`), and the old Knives
-group is gone. Tools sit loose in the Tools section of the list (see "JEI list
-order" below), so a group per tool type only hid them.
+**Every built-in group is off** (2026-12-05): all 45 entries under
+`[defaultGroups]` in `config/jei_plus_plus-client.toml`, plus
+`nbtGroupingEnabled`, the NBT-variant group, so potions and enchanted books show
+every variant. Grouping is done by hand, in JSON groups only. Before this, only
+the five tool groups were off, so tools sat loose in the Tools section (see "JEI
+list order" below). The old Knives group is gone. `stackGroupingEnabled`,
+`tagGroupingEnabled` and `jsonGroupingEnabled` must stay on, or the JSON groups go
+too. To collapse an item's NBT variants, use a `group` with that item id:
+`parseEntryMatcher` compares only the item's registry key, so a plain id matches
+every component variant of it. Read from the bytecode, not yet confirmed in game.
 
 The regexes were tested against every item model id in the jars. Each item
 matches exactly one group, apart from that clock pair. Before adding a group,
-run the same check, and check it against the built-in suffixes too.
+run the same check.
 
 ## JEI list order: sections, not groups
 
@@ -1075,7 +1160,9 @@ click.
   `mixin.jei_plus_plus.StackGroupManagerMixin` makes `matchesDefaultGroup` refuse
   any item in a section tag (`jeiPlusPlus.keepSectionsOutOfSuffixGroups`). JSON
   groups skip that method, so the netherite reskin groups still work. A JSON
-  group mixing section and non-section items would have the same problem.
+  group mixing section and non-section items would have the same problem. With
+  every built-in group off (see above), the mixin has nothing left to do, but it
+  matters again if any built-in group is switched back on.
 
 ## Better Combat weapon types
 
@@ -1360,13 +1447,58 @@ directly** (Remover and Recipes 3.6.0). The expansion lives in
 `ReliableRecipesAPI.getReplacements()`, the `replace_with` map. Reliable Recipes'
 `replace_input` rules go through `applyRuleReplacement` and still match the
 ingredient exactly as written. The changelog line reads as if it covered both,
-which is easy to misread. The pack has no `replace_with` rules, so it is not
-affected. If one is ever added to a tag such as `#farm_and_charm:raw_pork`, which
-holds KN ham and piglin meat, it would rewrite ham's own recipes as well.
+which is easy to misread. The pack's only `replace_with` rules are on single
+items (the stone tools below), so it is not affected. If one is ever added to a
+tag such as `#farm_and_charm:raw_pork`, which holds KN ham and piglin meat, it
+would rewrite ham's own recipes as well.
 
 What Reliable Remover replaces cleanly: `c:hidden_from_recipe_viewers` entries,
 creative tab presence, loot, world drops, storage, trades and mob equipment —
 including sources a datapack sweep misses, like Bountiful bounty pools.
+
+**Where `replace_with` swaps instead of deletes** (3.9.5, read from the
+bytecode): `RemovalRule.createReplacement` is called from the mixins on
+`RandomizableContainer` (chest loot as it rolls), `ItemEntity` (world drops,
+including Cobblemon's Kleavor dropping stone axes), `LivingEntity` (mob
+equipment), `ItemFrame`, `ServerPlayer` (inventories) and `AnvilMenu`, and
+recipe inputs go through `registerItemReplacement`. Villager trades are not on
+that list, so a retired item's trade is dropped, not swapped.
+
+### Stone tools are retired for copper
+
+Copper Age Backport (`copperagebackport`) adds copper tools and armor in the
+`minecraft` namespace. Since 2026-12-03 the five vanilla stone tools are retired
+in `reliable_remover/minecraft.json`, each with `replace_with` its copper
+counterpart, so stone tools in loot, drops, mob hands and existing inventories
+turn into copper ones. The recipes that consumed them (FTB Quests'
+`loot_crate_opener`) take the copper pickaxe instead. Cobblemon's
+`augurite_axe` (black augurite on sticks) makes a stone axe and is dropped by the
+hidden-output pass unless the replacement also rewrites results, which is not
+confirmed. Just Hammers' five stone-tier hammers (`stone_hammer`,
+`stone_reinforced_hammer`, `stone_impact_hammer`,
+`stone_reinforced_impact_hammer`, `stone_destructor_hammer`) are retired
+outright in `reliable_remover/justhammers.json`, so the iron hammer is the first.
+No core recipe consumes a stone hammer; only their unlock advancements name one.
+
+**Copper Age Backport's End flash is off** (`"endFlashEnabled": false` in
+`config/copperagebackport.json`, 2026-12-06). It is a backport of the newer End sky
+flash, with a sound and a light tint. The switch is read when a client level is
+created (`ClientLevelMixin`), so it applies on the next join or dimension change.
+The mod does not write the key into its file by itself, so a fresh config lacks it
+and defaults to on.
+
+**Copper ore is mineable with a wooden pickaxe**, or nothing could start the
+copper tier: `CopperTier` uses `INCORRECT_FOR_STONE_TOOL`, so copper tools mine
+what stone did, but copper ore itself sat in `minecraft:needs_stone_tool`. A
+`remove_from_tag` rule in `reliable_recipes/minecraft.json` takes
+`copper_ore` and `deepslate_copper_ore` out of `needs_stone_tool`,
+`incorrect_for_wooden_tool` and `incorrect_for_gold_tool`. Reliable Recipes'
+`TagModifier.applyToRegistry` runs every tag rule over both the item and the
+block registry, so block tags work. It edits tags **after** they are resolved,
+which is why the two `incorrect_for_*` tags are named too: they already hold
+copper ore through `#needs_stone_tool`, and removing it from that tag alone
+would change nothing. Raw copper blocks from ore veins still need copper tier.
+Not yet confirmed in game.
 
 ### Reliable Replacer
 
@@ -2712,6 +2844,17 @@ loaded` — and *that* is what the crash report shows. Seen with Hourglass blame
 for a Tim Core failure. Grep the log for `Failed to create mod instance` before
 reading the crash report's stack.
 
+The same Hourglass crash also follows a registry failure. Look for `Failed to
+wait for future Registry initialization` and the `encountered an error while
+dispatching the ...RegisterEvent` list under it. Only the first entry matters:
+once one mod's item registration throws, later mods' items are never bound, and
+they fail with `Trying to access unbound value`. Copper Age Backport 0.1.4 threw
+`Adding duplicate key 'ResourceKey[minecraft:armor_material / minecraft:copper]'`
+because its `CopperArmorMaterial.COPPER` supplier registered the material on
+every read, once per armor piece. BWG, GlitchCore and Create: Numismatics were
+listed after it, all knock-ons. Fixed upstream in 0.1.5; the pack runs
+0.1.5.1-pre.
+
 **Entity Model Features 3.3.13 breaks startup here; stay on 3.3.12.** Its
 `rendering.MixinPlayerEntityRenderer` injects into `PlayerRenderer.renderHand`
 with a sugar `@Local ModelPart`. In this pack that method has two `ModelPart`
@@ -2722,6 +2865,18 @@ Notifier, Fast Item Frames, Pixelshot and Overflowing Bars. The crash report the
 blames Hourglass, as described above. EMF 3.3.12 with ETF 7.2.7 is the last
 working pair (2026-11-29). Check the log for this mixin before taking another EMF
 update.
+
+**JEI stays on 19.70 while JEI Rewired is installed.** JEI Rewired 1.3.4 (a JEI
+speed-up that mixes into about 30 JEI internal classes) declares
+`jei [19.70.0.469,19.71)` for 1.21.1, so JEI 19.76.1 failed mod loading
+(2026-12-05). JEI Optimizer is built per JEI version (`1.2.2-19.70`), so it stays
+with JEI. Before bumping JEI, check the version range in a newer JEI Rewired's
+`neoforge.mods.toml`. Chunkbound: Enhanced's `IngredientSorterComparatorsMixin`
+also hooks JEI internals, so check it in the log after any JEI bump.
+
+**Cubes Without Borders is removed** (2026-12-05). Chloride 2.0.1 declares it
+`incompatible`, because both replace Sodium's fullscreen option, and Chloride's
+option replaces it.
 
 **Tim Core can fail to construct at random.** Its `AbstractMod` constructor
 subscribes to `CobblemonEvents.HABITAT_SPAWN_ACTIVATED`, and three mods here run

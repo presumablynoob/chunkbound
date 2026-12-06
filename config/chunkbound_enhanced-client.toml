@@ -18,12 +18,20 @@
 	#Near the bottom of the screen it placed the tooltip by the preview panel's height, so a
 	#taller tooltip ran off the bottom. A tooltip taller than the screen still scrolls.
 	keepTooltipsOnScreen = true
+	#Name an item's mod in Tooltip Overhaul's footer the way JEI does, from NeoForge's creator mod id:
+	#an enchanted book shows its enchantment's mod, a potion or tipped arrow its potion's, a spawn egg
+	#its mob's. Without it they all say Minecraft, and JEI's own mod-name line stays as an extra line.
+	creatorModName = true
 
 #JEI.
 [jei]
 	#Item tags that each get their own section at the front of JEI's ingredient list, in this
 	#order, ahead of JEI's own sort. An item in several goes in the first. Empty turns this off.
 	sortSections = ["chunkbound:jei_sort/swords", "chunkbound:jei_sort/pickaxes", "chunkbound:jei_sort/axes", "chunkbound:jei_sort/shovels", "chunkbound:jei_sort/hoes", "chunkbound:jei_sort/tools", "chunkbound:jei_sort/helmets", "chunkbound:jei_sort/chestplates", "chunkbound:jei_sort/leggings", "chunkbound:jei_sort/boots", "chunkbound:jei_sort/armor", "chunkbound:jei_sort/shields", "chunkbound:jei_sort/foods", "chunkbound:jei_sort/nether_foods", "chunkbound:jei_sort/end_foods"]
+	#A tooltip listing many items in a grid (a recipe slot that cycles through them, pinned with
+	#Shift) pans its grid slowly down and back up by itself, pausing at each end, instead of
+	#waiting for its scrollbar, which can't be grabbed under Spatial GUI.
+	autoPanTooltipGrids = true
 
 #JEI++.
 [jeiPlusPlus]

@@ -73,7 +73,6 @@ config/catchrate-display.json
 config/chat_heads.json5
 config/chunksending.json
 config/continuity.json
-config/cwb.json
 config/entity_model_features.json
 config/entity_texture_features.json
 config/etf_warnings.json
@@ -95,6 +94,12 @@ config/spawn_notification.json
 config/structure_layout_optimizer.jsonc
 config/tim_core.json
 config/zfastnoise.mixin.properties
+# Guided Tutorials records which tutorials each player has finished, and
+# Easy Ponders saves its studio UI state. Their projects/ and structures/ stay tracked.
+config/guidedtutorials/
+config/easyponders/ui.properties
+# Ponderer's client config holds the user's AI service settings, apiKey included.
+config/ponderer-client.toml
 # Backups mods write when they migrate an old config (Loot Journal 7).
 config/**/*.bak
 # JEI keeps per-world lookup history here.

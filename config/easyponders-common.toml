@@ -1,0 +1,38 @@
+[studio]
+	#Base plate size (blocks per side) used for new projects and for the
+	#viewport's placeholder plate when a scene has no schematic.
+	#Ponder itself accepts larger values; this only sets the default.
+	# Default: 5
+	# Range: 1 ~ 64
+	defaultBasePlateSize = 5
+	#Re-register Ponder scenes automatically when the studio saves.
+	#Turn off if you only want changes applied on game start.
+	autoHotReload = true
+	#Ask for confirmation before deleting scenes, steps, selections or projects.
+	confirmDestructive = true
+	#The studio's own interface scale, independent of the game's GUI scale.
+	#2 is the design size; 1 fits more on a small window, 3 is larger and
+	#easier to read on a high-resolution display.
+	# Default: 2
+	# Range: 1 ~ 4
+	uiScale = 2
+
+[capture]
+	#Maximum capture extent per axis, in blocks, for /easyponders capture.
+	#Ponder scenes are dioramas; very large captures stall the dummy level.
+	# Default: 48
+	# Range: 1 ~ 128
+	maxAxisSize = 48
+
+[logging]
+	#Log schematic staging, placement and block counts for every scene.
+	#Useful when a staged .nbt does not appear in preview.
+	verboseCompiler = false
+
+[export]
+	#Namespace a Java export uses for its scenes, schematics and lang keys.
+	#Empty picks the first anchor namespace that is not minecraft or create,
+	#and falls back to easyponders_export.
+	javaNamespace = ""
+	#Java package for exported classes. Empty means <namespace>.ponder.
+	javaPackage = ""
