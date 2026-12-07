@@ -24,6 +24,7 @@
 ServerEvents.tags('item', event => {
   const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
   const DataComponents = Java.loadClass('net.minecraft.core.component.DataComponents')
+  const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
   const item = name => Java.loadClass(`net.minecraft.world.item.${name}`)
   const SwordItem = item('SwordItem')
   const PickaxeItem = item('PickaxeItem')
@@ -99,6 +100,42 @@ ServerEvents.tags('item', event => {
     /^kaleidoscope_cookery:[a-z_]+_tea_bag$/,
     /^farm_and_charm:(cat|dog)_food_bag$/
   ]
+  //Cooking ingredients that are plain items in no shared tag: grains, salt and
+  //oil, tea leaves and coffee beans, raw dishes waiting to be cooked, and the
+  //Nether and End mods' mob parts that exist only to be cooked. Found by listing
+  //every item the food mods' stations take that nothing else put in a section,
+  //then dropping tools, seeds, wild plants, world blocks and materials (straw,
+  //tree bark, hides, tusks). Ids that are not registered are skipped below, so
+  //a removed mod leaves nothing to clean up here. Listing one that turns out to
+  //be edible already changes nothing.
+  const INGREDIENTS = [
+    'minecraft:wheat', 'minecraft:sugar', 'minecraft:cocoa_beans', 'minecraft:egg',
+    'bakery:cake_dough', 'bakery:sweet_dough', 'bakery:sponge_sheet', 'bakery:cornet_shell',
+    'cornexpansion:cornmeal', 'cornexpansion:dried_corn', 'cornexpansion:dried_kernels',
+    'cookscollection:cooking_oil', 'cookscollection:salt',
+    'farm_and_charm:barley', 'farm_and_charm:oat', 'farm_and_charm:kernels', 'farm_and_charm:yeast',
+    'farmersdelight:rice',
+    'herbalbrews:coffee_beans', 'herbalbrews:dried_black_tea', 'herbalbrews:dried_green_tea',
+    'herbalbrews:dried_oolong_tea', 'herbalbrews:rooibos_leaf', 'herbalbrews:yerba_mate_leaf',
+    'herbalbrews:lavender_blossom',
+    'kaleidoscope_cookery:fresh_tea_leaves', 'kaleidoscope_cookery:dried_tea_leaves',
+    'kaleidoscope_cookery:raw_meatball', 'kaleidoscope_cookery:raw_zongzi',
+    'kaleidoscope_cookery:raw_bamboo_tube_rice', 'kaleidoscope_cookery:stuffed_dough_food',
+    'kaleidoscope_chinesefood:salt', 'kaleidoscope_chinesefood:raw_steamed_rice_rolls',
+    'kaleidoscope_chinesefood:raw_bamboo_steamed_egg',
+    'kaleidoscope_nether:blaze_heart', 'kaleidoscope_nether:ghast_tentacle', 'kaleidoscope_nether:star_dust',
+    'kaleidoscope_nether:wither_rib', 'kaleidoscope_nether:soul_pepper', 'kaleidoscope_nether:raw_strider_meat',
+    'mynethersdelight:ghasmati', 'mynethersdelight:pepper_powder', 'mynethersdelight:raw_stuffed_hoglin',
+    'kaleidoscope_end:dragon_dust', 'kaleidoscope_end:dragon_egg_liquid', 'kaleidoscope_end:chorus_petal',
+    'kaleidoscope_end:ender_mint', 'kaleidoscope_end:optic_nerve', 'kaleidoscope_end:void_conch',
+    'kaleidoscope_end:shulker_shell_meat', 'kaleidoscope_end:raw_ender_dragon_meat',
+    'kaleidoscope_end:raw_endermite_meat',
+    'endersdelight:ender_shard', 'endersdelight:sight_fragments', 'endersdelight:enderman_sight'
+  ]
+  //Tags whose items count as food. c:foods, plus ingredients that are plain
+  //items with no food component: flour (both spellings are in use) and Bakery's
+  //jams, which are placed as blocks but never eaten off them.
+  const FOOD_TAGS = ['c:foods', 'c:flour', 'c:flours', 'c:jams']
 
   //Foods are split into overworld, nether and end sections: by mod for the
   //Nether and End food mods, else by a word in the id.
@@ -146,12 +183,16 @@ ServerEvents.tags('item', event => {
     counts[name] = (counts[name] || 0) + 1
   }
 
-  //c:foods is resolved here rather than added as #c:foods, so its items can be
-  //split by realm too. getObjectIds follows nested tags. Optional entries for
-  //items that do not exist are skipped, since one would fail the whole tag.
+  //The food tags are resolved here rather than added as #c:foods and so on, so
+  //their items can be split by realm too. getObjectIds follows nested tags.
+  //Optional entries for items that do not exist are skipped, since one would
+  //fail the whole tag.
   const foods = new Set()
-  event.get('c:foods').getObjectIds().forEach(rl => {
+  FOOD_TAGS.forEach(t => event.get(t).getObjectIds().forEach(rl => {
     if (BuiltInRegistries.ITEM.containsKey(rl)) foods.add(String(rl))
+  }))
+  INGREDIENTS.forEach(id => {
+    if (BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(id))) foods.add(id)
   })
 
   BuiltInRegistries.ITEM.forEach(it => {

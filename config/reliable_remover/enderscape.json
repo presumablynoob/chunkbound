@@ -1,0 +1,9 @@
+[
+    {
+        "action": "remove",
+        "items": [
+            "enderscape:mirror",
+            "enderscape:cracked_mirror"
+        ]
+    }
+]

@@ -79,4 +79,4 @@
 	#Disable every enchantment in #minecraft:curse, modded curses included.
 	removeCurses = true
 	#Further enchantment ids to disable. Ids of enchantments that are not installed are ignored.
-	disabledEnchantments = ["allurement:reforming", "nova_structures:photosynthesis"]
+	disabledEnchantments = ["allurement:reforming", "nova_structures:photosynthesis", "unusualend:bonding", "unusualend:everlasting", "enderscape:lightspeed", "enderscape:transdimensional"]
