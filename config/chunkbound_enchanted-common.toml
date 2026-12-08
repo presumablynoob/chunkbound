@@ -80,3 +80,6 @@
 	removeCurses = true
 	#Further enchantment ids to disable. Ids of enchantments that are not installed are ignored.
 	disabledEnchantments = ["allurement:reforming", "nova_structures:photosynthesis", "unusualend:bonding", "unusualend:everlasting", "enderscape:lightspeed", "enderscape:transdimensional"]
+	#Enchantment ids hidden from the creative menu, JEI and the Enchantment Details tab, but
+	#left working, e.g. ones only bosses carry. Ids of enchantments that are not installed are ignored.
+	hiddenEnchantments = ["nova_structures:boss_behaviour", "nova_structures:shulker_boss", "nova_structures:shulker_miniboss"]

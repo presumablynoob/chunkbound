@@ -86,6 +86,7 @@ config/iris.properties
 config/lithostitched.json
 config/mezz_config/
 config/mortaar-server.toml
+config/presencefootsteps/
 config/modernfix-mixins.properties
 config/simpletms/main.json
 config/sodium-fingerprint.json

@@ -48,5 +48,7 @@
 	*/
 	"player_invulnerability": true,
 	// How many times a Wishing Piece can be used on a Raid Crystal before next reset (Set to -1 for no limit). Default: 1
-	"wish_uses": 1
+	"wish_uses": 1,
+	// Whether the Jade/WTHIT preview for Raid Crystals should obscure the Pokemon icon and name (Options: ALWAYS, UNREGISTERED, NEVER). Default: NEVER
+	"obscure": "NEVER"
 }

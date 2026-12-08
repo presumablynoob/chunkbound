@@ -26,6 +26,10 @@ tagGroupingEnabled = true
 jsonGroupingEnabled = true
 #Mix matching default groups from different mod namespaces. JSON groups are always explicit.
 mixNamespaceGroups = true
+#Key held while left-clicking AE2's Encode button to skip patterns already in the network. Use a Minecraft key id or none.
+ae2BatchEncodeMissingKey = "key.keyboard.left.shift"
+#Key held while left-clicking AE2's Encode button to encode all patterns. Use a Minecraft key id or none.
+ae2BatchEncodeAllKey = "key.keyboard.left.control"
 
 #Each built-in suffix group can be disabled independently.
 [defaultGroups]
