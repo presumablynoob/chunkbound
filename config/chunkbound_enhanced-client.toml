@@ -49,3 +49,34 @@
 	# Default: 50
 	# Range: 8 ~ 128
 	denWaypointRange = 50
+
+#Minecraft.
+[minecraft]
+	#Hide the chat messages mods send when you join a world (welcome notes, update checks,
+	#handbook notices). Every system message is hidden from logging in until joinMessageSeconds
+	#after the loading screen closes, unless it matches joinMessageKeep. Player chat always shows.
+	#Each hidden message is written to the log.
+	hideJoinMessages = true
+	#How long after the loading screen closes join messages are still hidden, in seconds.
+	# Default: 15
+	# Range: 0 ~ 120
+	joinMessageSeconds = 15
+	#Messages that always show while join messages are hidden: regular expressions, each tried
+	#against the message's translation key and its text. The defaults keep command replies,
+	#chat sent as the server, deaths, players joining and leaving, and KubeJS error notices.
+	joinMessageKeep = ["^commands\\.", "^chat\\.type\\.", "^death\\.", "^multiplayer\\.", "KubeJS"]
+
+#Cobblemon.
+[cobblemon]
+	#Show Cobblemon's "Check out the starters!" prompt at starterPromptX/Y, sliding in from the
+	#left, instead of in the top-right toast slot under the minimap. Other toasts stay put.
+	moveStarterPrompt = true
+	#Left edge of the starter prompt, in GUI pixels from the left of the screen.
+	# Default: 2
+	# Range: 0 ~ 4000
+	starterPromptX = 2
+	#Top edge of the starter prompt, in GUI pixels from the top of the screen.
+	#The default sits just under an FPS counter in the top-left corner.
+	# Default: 14
+	# Range: 0 ~ 4000
+	starterPromptY = 14

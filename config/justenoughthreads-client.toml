@@ -219,4 +219,4 @@
 	#to route every JEI plugin from that mod. Add entries when a log reports that a plugin
 	#called a main-thread-only API from justenoughthreads-start. JEI's own creative-tab
 	#enumeration and GUI runtime construction stay on the client thread automatically.
-	mainThreadPlugins = ["alexscaves:alexscaves", "experienceobelisk:jei_plugin", "collectorsreap:jei_plugin", "theurgy:jei_plugin", "productivetrees:productivetrees"]
+	mainThreadPlugins = ["alexscaves:alexscaves", "experienceobelisk:jei_plugin", "collectorsreap:jei_plugin", "theurgy:jei_plugin", "productivetrees:productivetrees", "architects_palette"]

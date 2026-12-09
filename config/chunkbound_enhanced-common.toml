@@ -52,3 +52,10 @@
 	#Opening a Raid Pouch that came with a caught raid Pokemon shows "<Pokemon> added to PC!".
 	#Raid Dens puts a caught raid Pokemon in the PC, not the party.
 	pouchPcMessage = true
+
+#Polymorph, with JEI.
+[polymorph]
+	#Moving a recipe into a crafting grid with JEI's + button selects that recipe in Polymorph,
+	#when several recipes share the grid. Polymorph's own JEI support stopped working with
+	#JEI 19.76, which moved the code it hooks.
+	jeiRecipeTransfer = true
