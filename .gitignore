@@ -41,9 +41,11 @@ chunkbound_info/tools/__pycache__/
 # jade.json, plugins.json and the two hide-* lists DO hold settings and stay tracked.
 config/jade/sort-order.json
 # Super Resolution extracts its native DLLs (16 MB) out of its own jar on every
-# launch and compiles shaders into a per-machine cache. config.toml stays tracked.
+# launch and compiles shaders into a per-machine cache, and NVIDIA's DLSS library
+# writes its logs beside them. config.toml stays tracked.
 config/super_resolution/libraries/
 config/super_resolution/shader_caches/
+config/super_resolution/*.log
 
 kubejs/exported/
 kubejs/logs/

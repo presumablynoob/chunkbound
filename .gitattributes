@@ -25,6 +25,5 @@ config/subtle_effects/*.toml      eol=lf
 config/chloride-client.toml       eol=lf
 config/waterconfig.toml           eol=lf
 config/mods_optimizer/config.toml eol=lf
-config/super_resolution/config.toml eol=lf
 
 mods/Cobblemon-*.jar filter=lfs diff=lfs merge=lfs -text
