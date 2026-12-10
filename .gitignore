@@ -76,7 +76,6 @@ config/continuity.json
 config/entity_model_features.json
 config/entity_texture_features.json
 config/etf_warnings.json
-config/flerovium.json
 config/flywheel-client.toml
 config/fml.toml
 config/ftbchunks-client.snbt
@@ -105,11 +104,6 @@ config/ponderer-client.toml
 config/**/*.bak
 # JEI keeps per-world lookup history here.
 config/jei/world/
-# Quantified API: cache/ holds LWJGL jars and DLLs it unpacks for its GPU
-# probes, and quantified_config.json defaults parallelMaxThreads to
-# max(4, availableProcessors * 2), so it differs on every machine - the same
-# host-derived carve-out as flywheel-client.toml.
-config/QuantifiedAPI/
 # Crash Assistant generates an example script and an overrides README whenever
 # they are missing. config.toml and any real script stay tracked.
 config/crash_assistant/scripts/**/example.jexl

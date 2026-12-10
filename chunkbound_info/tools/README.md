@@ -8,6 +8,7 @@ machine.
 |---|---|
 | `build_pot_compat.py` | generates the F&C ↔ FD cooking-pot compat recipes |
 | `load_times.py` | tabulates startup, world-load and EMI reload times from the launch logs |
+| `launch_game.py` | starts this instance offline, without the CurseForge app, optionally straight into a save (`--world "New World"`) |
 
 ---
 

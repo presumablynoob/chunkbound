@@ -1,3 +1,7 @@
+// priority: 1
+//Loads ahead of the other server scripts (they default to priority 0), because
+//jei_sort_tags.js reads the finished c:foods tag to sort JEI's food sections and
+//would otherwise run first, alphabetically, and miss what this script adds.
 //Puts every consumable from the Kaleidoscope suite into NeoForge's food tags.
 //
 //None of the three mods tags its foods c:foods, so they were invisible to
