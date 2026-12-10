@@ -80,3 +80,10 @@
 	# Default: 14
 	# Range: 0 ~ 4000
 	starterPromptY = 14
+
+#AdvancedCoreInfo, with Spatial GUI.
+[advancedCoreInfo]
+	#Keep the contents of AdvancedCoreInfo's scroll boxes (AdvancedLootInfo's loot trees in JEI)
+	#inside their box while Spatial GUI shows the screen. Without it, a scrolled tree drew past
+	#the box's edges, because the box only clipped itself when drawn straight to the screen.
+	clipUnderSpatialGui = true
