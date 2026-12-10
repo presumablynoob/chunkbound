@@ -1,0 +1,122 @@
+#Player Options / 播放器选项
+[player_options]
+	#Show the text progress panel by default when opening Ponder.
+	#Right-click the Comfy Reading button to change and save this preference.
+	default_text_progress = false
+	#Hide the pause and options buttons and the zoom slider. Preview shortcuts still work. No restart required.
+	#隐藏暂停按钮、选项按钮和缩放条。自由预览快捷键仍可使用，无需重启。
+	hide_preview_controls = false
+	#Playback speed controls. 播放倍速。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	speed = true
+	#Scene zoom slider. 场景缩放滑条。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	zoom_slider = true
+	#Text progress panel and its toggle. 文本进度面板及切换按钮。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	text_progress_panel = true
+	#Pause to inspect the scene. 暂停播放并自由预览场景。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	free_preview = true
+	#Preview keyboard shortcuts. 自由预览快捷键。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	preview_shortcuts = true
+	#Draw scene text above the scene. 在场景上方绘制文字。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	scene_text_layer = true
+
+#Timeline Options / 时间线选项
+[timeline_options]
+	#Click anywhere on the bar to seek. 点击进度条任意位置跳转。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	click_seek = true
+	#Drag along the bar to seek. 拖动进度条调整播放位置。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	drag_seek = true
+	#Snap to nearby timeline markers. 吸附到附近的时间线标记。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	snap = true
+	#Show the drag hint on hover. 悬停时显示进度条拖动提示。
+	#Applies when you reopen Ponder. 重新打开思索后生效。
+	drag_hint = true
+
+#Fixes / 修复
+[fixes]
+	#Adjust scene depth to avoid clipping. 调整场景绘制深度以避免画面截断。
+	#[@cui:RequiresReload:client]
+	depth_fix = true
+	#Align billboards with the Ponder camera. 让实体与方块实体的贴图朝向思索镜头。
+	#[@cui:RequiresReload:client]
+	camera_facing = true
+	#Draw translucent section geometry later. 延后绘制半透明场景区段。
+	#[@cui:RequiresReload:client]
+	translucent_sections = true
+
+#Startup Modules / 启动模块
+[startup_modules]
+	#Core scene support and rendering fixes. 场景运行基础与渲染修复。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	core = "AUTO"
+	#Scene camera and coordinate transforms. 场景镜头与坐标变换。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	view = "AUTO"
+	#Scene text indexing and replay. 场景文本索引与重播。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	text = "AUTO"
+	#Interactive playback progress bar. 可交互的播放进度条。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	timeline = "AUTO"
+	#Enhanced playback controls and speed interpolation. 播放控制与倍速插值增强。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	player = "AUTO"
+	#Sandbox for interactive interface tutorials. 界面教程的交互沙盒。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	interfaces = "AUTO"
+	#Match items to scenes by NBT. 按物品 NBT 匹配思索场景。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	nbt_bindings = "AUTO"
+	#Scene section render cache. 场景区段渲染缓存。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	render_cache = "AUTO"
+	#Access to shader lighting state. 着色器灯光状态访问。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	shader_lights = "AUTO"
+	#Render scenes outside the Ponder player. 在思索播放器外渲染场景。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	detached_rendering = "AUTO"
+	#Additional keyboard controls in the Ponder UI. 思索界面的扩展键盘操作。
+	#AUTO: enable when needed. ON: request at startup. OFF: disable this feature and its dependents.
+	#AUTO 按需启用，ON 在启动时请求启用，OFF 关闭此功能及依赖它的功能。
+	#[@cui:RequiresReload:client]
+	#Allowed Values: AUTO, ON, OFF
+	ui_extensions = "AUTO"

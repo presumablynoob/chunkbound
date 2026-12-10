@@ -878,15 +878,20 @@ block list in its config** - `SwayAPI.isInteractive` is just "is this block in
 the registry", and `SwayRegistry.initialize()` fills it with about 90 hardcoded
 vanilla blocks. Modded coverage comes from **Interactive Foliage**, which Sway
 depends on: its `ModCompatRegistry` calls `SwayAPI.register(block, 1.0f)` for
-hardcoded id lists covering Biomes O' Plenty (74), Serene Shrubbery (37), No
-Man's Land (36) and Farmer's Delight (15). Regions Unexplored, Oh The Biomes
-We've Gone and Eternal Starlight are on nobody's list, which is what "this plant
-does not react" always turns out to mean.
+hardcoded id lists. 2.3.0 (2026-12-09) added Regions Unexplored, Oh The Biomes
+We've Gone and Cobblemon to Biomes O' Plenty and Farmer's Delight, plus mods not
+installed here. In this pack it names 427 plant blocks. Its lists still miss 37
+Regions Unexplored and 15 BWG plants, and every food, End and Nether plant mod.
+A plant off every list is what "this plant does not react" turns out to mean.
 
 `kubejs/startup_scripts/sway_modded_plants.js` fills the gap by describing the
 plants with a predicate - `BushBlock` subclasses Sway does not already know -
 rather than naming ids, so a plant mod added later needs no edit, which is the
-failure those hardcoded lists already demonstrate. `BushBlock` is the common
+failure those hardcoded lists already demonstrate. It skips any block Sway or
+Interactive Foliage registered by name, so a new Interactive Foliage list takes
+over without an edit. Its postInit log has two lines: plants registered by name,
+and the 174 (2026-12-09) that bend only through the script. A mod dropping out
+of the second line after an update means Interactive Foliage now names it. `BushBlock` is the common
 ancestor of essentially everything Sway registers by hand. Sugar cane and the
 vines have their own pipelines and are not `BushBlock`s, so the predicate cannot
 reach them.
@@ -954,6 +959,46 @@ tool for it.
 exactly one write to that field in the class, so it is **never invalidated**.
 That is also how you tell the two apart: F3+T repairs a doubled plant, and it
 could not do that if the snapshot were to blame, so the model wrapping is.
+
+**Interactive Foliage's settings are `config/mc2_interactivefoliage.json`, plus
+Sway's `config/sway.json`, and both are tracked.** Read from the 2.3.0 jar
+(2026-12-09):
+
+- `gpuDistance` is how far out the GPU renderer takes over plants, in chunks
+  (`GpuFoliageRenderer.nearRadius`). `performance` is
+  `ceil((sway maxDistance + 4) / 16)`, so 2 chunks at the pack's 16-block
+  interaction radius. `adaptive` is half the render distance up to 8, and a
+  smaller share beyond that. `half` and `full` are what they say. Plants further
+  out stay in the normal chunk mesh and do not bend. The pack uses `performance`,
+  and `weatherWindDistance` takes the same values.
+- Under an Iris shader pack it draws its plants again in the shadow pass
+  (`mixin.iris.ShadowRendererMixin`).
+- **Its cost is meshing, not frame rate** (measured 2026-12-09 in a Regions
+  Unexplored prairie, Complementary + Euphoria shaders on, render distance 8).
+  Standing still, Classic (renderer off) and Low stayed within about 2% of each
+  other. What the renderer adds is meshing each plant section on the render thread
+  as chunks load. A teleport away and back meshed 1445 sections at Default
+  (702 ms of meshing, 85 ms of uploads, 8 frames over 30 ms) against 513 at
+  `performance` (287 ms, 18 ms, 3 frames). Classic meshed none. The first world
+  join is the worst case: one section took 110 ms before the JIT warmed up.
+  Standing FPS drifted by 30% over one session with no setting changed, so compare
+  settings back to back at one spot, never across runs.
+- **IF logs its own timings** when a file named `mc2-foliage-timing` exists in the
+  game folder at startup: "Foliage slow frame" for frames over 30 ms, and "Foliage
+  burst" with sections meshed, meshing and upload times. Delete it afterwards.
+- `wavingLeaves` waves every leaf block, but only with Fancy leaves. The pack
+  sets it `false`, since leaves far outnumber plants.
+- How strongly plants move: `wavingIntensity` (0.1 to 2.0, calm-wind waving,
+  pack 0.6) and Sway's `intensity` (0.5 to 2.0 on the screen, how hard players
+  and mobs push plants, pack 0.75).
+- `blacklist` (new in 2.3.0, set from the config screen) takes block ids, `#tags`
+  or states, each with a mode: no interaction, no animation, or fully disabled.
+- The Toggle Mod key only flips Sway's `enabled`. The GPU renderer keeps running,
+  so it is no way to measure the renderer's cost.
+- The presets set all of the above together. Low is `performance` with weather
+  wind off; Classic is the renderer off.
+- 2.3.0 is under the MC2 Software License, which allows reading the code but is
+  unclear on runtime patches, so tune it by config, not from Chunkbound: Enhanced.
 
 **F3+T is the diagnostic.** A resource reload re-fires `ModifyBakingResult`, so
 if a doubled plant resolves itself after one, the registration was simply too

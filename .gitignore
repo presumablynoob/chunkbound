@@ -87,6 +87,7 @@ config/mezz_config/
 config/mortaar-server.toml
 config/presencefootsteps/
 config/modernfix-mixins.properties
+config/scalablelux.properties
 config/simpletms/main.json
 config/sodium-fingerprint.json
 config/sodium-options.json

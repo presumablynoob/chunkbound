@@ -1,10 +1,12 @@
 {
   "gpuRenderer": true,
-  "gpuDistance": "adaptive",
+  "gpuDistance": "performance",
   "wavingFoliage": true,
+  "wavingLeaves": false,
   "weatherWind": true,
-  "weatherWindDistance": "half",
-  "wavingIntensity": 1.0,
+  "weatherWindDistance": "performance",
+  "wavingIntensity": 0.6,
   "defaultRadiusApplied": true,
-  "windWalls": []
+  "windWalls": [],
+  "blacklist": []
 }

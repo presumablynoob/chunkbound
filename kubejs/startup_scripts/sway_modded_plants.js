@@ -4,11 +4,12 @@
 //just "is this block in the registry", and SwayRegistry.initialize() fills it
 //with about 90 hardcoded vanilla blocks and nothing else. Modded coverage comes
 //from Interactive Foliage, which Sway depends on: its ModCompatRegistry calls
-//SwayAPI.register(block, 1.0f) for hardcoded id lists covering Biomes O' Plenty,
-//Farmer's Delight, Serene Shrubbery and No Man's Land. Nothing in either mod
-//covers Regions Unexplored, Oh The Biomes We've Gone, Eternal Starlight or any
-//of the pack's other plant mods, which is why regions_unexplored:windswept_grass
-//stood still while biomesoplenty:high_grass worked.
+//SwayAPI.register(block, 1.0f) for hardcoded id lists. Since 2.3.0 those cover
+//Regions Unexplored, Oh The Biomes We've Gone and Cobblemon as well as Biomes
+//O' Plenty and Farmer's Delight, but not every block of them (37 Regions
+//Unexplored and 15 BWG plants are missing), and none of the pack's food, End or
+//Nether mods. This script covers the rest. The postInit log below splits the
+//two, so a mod leaving the second line means Interactive Foliage now names it.
 //
 //THE TIMING IS THE WHOLE PROBLEM, so read this before changing the hook.
 //All the bending lives in the wrapped model: SwayModel is a BakedModel wrapper
@@ -105,23 +106,34 @@ StartupEvents.postInit(event => {
 
   if (!SwayAPI || !BushBlock || !BuiltInRegistries) return
 
-  const perNamespace = {}
-  let matched = 0
+  //Split what Sway or Interactive Foliage registered by name from what only this
+  //script's predicate reaches, so a future Interactive Foliage list that covers
+  //a mod shows up here as that mod leaving the second line.
+  const registry = SwayAPI.getRegistry()
+  const named = {}
+  const ours = {}
+  let namedCount = 0
+  let oursCount = 0
 
   BuiltInRegistries.BLOCK.forEach(block => {
     if (!(block instanceof BushBlock)) return
     if (!SwayAPI.isInteractive(block)) return
 
-    const id = BuiltInRegistries.BLOCK.getKey(block).toString()
-    const namespace = id.split(':')[0]
-    perNamespace[namespace] = (perNamespace[namespace] || 0) + 1
-    matched++
+    const namespace = BuiltInRegistries.BLOCK.getKey(block).getNamespace()
+    if (registry.containsKey(block)) {
+      named[namespace] = (named[namespace] || 0) + 1
+      namedCount++
+    } else {
+      ours[namespace] = (ours[namespace] || 0) + 1
+      oursCount++
+    }
   })
 
-  const summary = Object.keys(perNamespace)
+  const summarize = counts => Object.keys(counts)
     .sort()
-    .map(ns => `${ns} ${perNamespace[ns]}`)
+    .map(ns => `${ns} ${counts[ns]}`)
     .join(', ')
 
-  console.info(`[sway] ${matched} plant blocks are interactive: ${summary}`)
+  console.info(`[sway] ${namedCount} plant blocks registered by name (Sway, Interactive Foliage): ${summarize(named)}`)
+  console.info(`[sway] ${oursCount} plant blocks bend only through this script: ${summarize(ours)}`)
 })
