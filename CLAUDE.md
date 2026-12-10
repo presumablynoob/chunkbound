@@ -1343,6 +1343,44 @@ To read a spark link without the web viewer, download
 threads in field 2, each with a flat node list (field 3) linked by
 `children_refs` (field 9), and per-node `times` (field 8).
 
+## Super Resolution needs its shader compatibility mode
+
+Super Resolution (`super_resolution` 0.9.2-alpha.2, GPL-3.0, added 2026-12-09)
+renders the world at a lower resolution and upscales it. **Under a shader pack
+that is not written for it, it switches itself off**: with Complementary
+Reimagined + Euphoria Patches its settings page shows "Shader Compatibility
+Warning" and greys out the enable switch, so as installed it did nothing.
+`enable_unstable_incompatible_shader_support = true` in
+`config/super_resolution/config.toml` (restart needed) makes it run anyway. The
+mod warns that this mode can blur, ghost and crash. Measured 2026-12-09 at about
+2560x1440, standing still at one spot, frame cap off: 106-112 FPS native,
+162-188 FPS with FSR 1 at ratio 1.7 (its defaults). Still frames looked almost
+the same. How it looks in motion is not yet checked.
+
+- Its settings are under Video Settings, at the bottom of the left-hand mod list.
+  The enable switch there did not respond to a click from computer use; edit the
+  file with the game closed instead.
+- DLSS is listed but needs its files downloaded from the settings screen first.
+  Not done yet. FSR 1 is the weakest of its algorithms.
+- On its first launch it sets `earlyWindowControl = false` in `config/fml.toml`
+  and asks for a restart (NeoForge's early loading window cannot do the OpenGL
+  version it needs). `fml.toml` is untracked, so a clone goes through that
+  restart once.
+- Each launch it extracts its native DLLs (16 MB) into
+  `config/super_resolution/libraries/` and caches compiled shaders in
+  `shader_caches/`. Both are gitignored, `config.toml` is tracked, and it is
+  written with LF endings, so it has an `eol=lf` exception.
+
+**An unexplained error once repeated every 5 seconds.** In one session
+(2026-12-09 20:34-20:53, the first with Super Resolution and FISM in a world) the
+render thread logged `Negative index in crash report handler (0/47)` every 5
+seconds from world load to quit, each right after an `oshi.util.FileUtil` debug
+line. That means something was building a `CrashReport` (whose `SystemReport`
+queries OSHI) and discarding it. Four later sessions in the same world, with
+and without FISM, logged none. No mod jar references `CrashReport` in a way
+that explains it. If it comes back, run `/spark profiler` while it happens to
+name the caller.
+
 ## Streams Reflowing performance is tuned by config only
 
 Streams Reflowing (added 2026-12-08) is All Rights Reserved and its licence forbids

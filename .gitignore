@@ -40,6 +40,10 @@ chunkbound_info/tools/__pycache__/
 # time a mod is added and every entry is null - it holds no pack settings.
 # jade.json, plugins.json and the two hide-* lists DO hold settings and stay tracked.
 config/jade/sort-order.json
+# Super Resolution extracts its native DLLs (16 MB) out of its own jar on every
+# launch and compiles shaders into a per-machine cache. config.toml stays tracked.
+config/super_resolution/libraries/
+config/super_resolution/shader_caches/
 
 kubejs/exported/
 kubejs/logs/

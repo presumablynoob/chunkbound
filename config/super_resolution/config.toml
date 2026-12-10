@@ -1,0 +1,67 @@
+enable_upscale = true
+upscale_ratio = 1.7
+upscale_algo = "fsr1"
+sharpness = 0.55
+capture_mode = "A"
+pause_game_on_gui = false
+auto_hide_shaderpack_disabled_algorithms = false
+inject_post_chain_blacklist = []
+flip_vk_gl_interop_resources_y = false
+theme = "Light"
+theme_color = "#78DC77"
+theme_scheme_variant = "FIDELITY"
+theme_contrast_level = 0.0
+ui_scale = 1.0
+compat_shader_compiler = false
+enable_unstable_incompatible_shader_support = true
+enable_iris_extension = false
+internal_texture_format = "AUTO"
+
+[presentation]
+	backend = "OPENGL"
+
+[debug]
+	debug_dump_shader = false
+	skip_init_vulkan = true
+	enable_render_doc = false
+	enable_imgui = false
+	enable_debug = false
+	enable_present_indicator = false
+	enable_detailed_profiling = false
+
+[experiment]
+	enable_experimental_algorithms = false
+	enable_dlss_ray_reconstruction = false
+
+[optiscaler]
+	enabled = false
+	dll_path = ""
+
+[low_latency]
+	mode = "superresolution:none"
+
+	[low_latency.nv_reflex]
+		mode = "OFF"
+
+[frame_generation]
+	mode = "OFF"
+	provider = "superresolution:auto"
+	backend = "superresolution:auto"
+
+	[special.fsr1]
+		fp16 = true
+
+	[special.fsr2]
+		fp16 = true
+
+	[special.fsr]
+		version = "V2"
+
+	[special.dlss]
+		render_preset = "K"
+
+	[special.dlssrr]
+		render_preset = "D"
+
+	[special.sgsr2]
+		variant = "CS_2"
