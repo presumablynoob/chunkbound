@@ -59,3 +59,18 @@
 	#when several recipes share the grid. Polymorph's own JEI support stopped working with
 	#JEI 19.76, which moved the code it hooks.
 	jeiRecipeTransfer = true
+
+#The Beyond. Read when a world starts.
+[theBeyond]
+	#Other mods' End biomes generate in The Beyond's End. The Beyond builds the End from its own
+	#fixed biome lists, so biomes that other mods add to the vanilla End never appear there. This
+	#adds every biome in endBiomeTag that The Beyond does not already use to its land biomes.
+	#Applies to End chunks generated from then on, in new and existing worlds.
+	endBiomes = true
+	#The biome tag whose biomes are added.
+	endBiomeTag = "minecraft:is_end"
+	#Biome ids from endBiomeTag that are not added.
+	excludedEndBiomes = []
+	#Mods' TerraBlender End surface rules (Biomes O' Plenty's End ground) apply in The Beyond's End.
+	#TerraBlender only adds them when the End uses the vanilla biome source.
+	terraBlenderEndSurfaces = true
