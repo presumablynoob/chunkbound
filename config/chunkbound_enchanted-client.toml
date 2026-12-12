@@ -1,10 +1,15 @@
-#The two tooltip views: default, and advanced while a key is held.
+#The tooltip views: default, advanced while one key is held, descriptions while another is.
 [view]
 	#Key to hold while hovering for the advanced view: the charge percentage and state, each
-	#enchantment's description, its quest and the full meter. ANY means Shift, Ctrl or Alt
-	#(Option on a Mac). ALWAYS shows the advanced view without a key.
+	#enchantment's quest and the full meter. ANY means Shift, Ctrl or Alt (Option on a Mac),
+	#less whichever key descriptionKey takes. ALWAYS shows the advanced view without a key.
 	#Allowed Values: ANY, CONTROL, SHIFT, ALT, ALWAYS
 	advancedKey = "ANY"
+	#Key to hold while hovering over an enchanted item to see each enchantment's description
+	#in place of its quest lines. It wins over advancedKey when both are held. NONE turns the
+	#description view off. Enchanted books show descriptions as bookDescriptions says.
+	#Allowed Values: ALT, CONTROL, SHIFT, NONE
+	descriptionKey = "ALT"
 
 #Quest lines in item tooltips.
 [tooltip]
@@ -39,7 +44,8 @@
 	# Range: 10 ~ 90
 	compactBarWidth = 60
 
-#A short description under each enchantment's name, on enchanted books only.
+#A short description under each enchantment's name: on enchanted books, and on items while
+#descriptionKey is held.
 [descriptions]
 	#When descriptions show on enchanted books, in the inventory and in JEI.
 	#Allowed Values: ALWAYS, ADVANCED, NEVER
@@ -47,7 +53,8 @@
 	#Colour of the description text.
 	#Allowed Values: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE, OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET
 	descriptionColor = "DARK_GRAY"
-	#Width in pixels a description line can reach before it wraps.
+	#Width in pixels a description line on an enchanted book can reach before it wraps. On an
+	#item, descriptions wrap to the tooltip's width, like the quest lines.
 	# Default: 200
 	# Range: 80 ~ 400
 	descriptionWidth = 200
