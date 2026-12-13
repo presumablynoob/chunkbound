@@ -22,6 +22,9 @@
 	#an enchanted book shows its enchantment's mod, a potion or tipped arrow its potion's, a spawn egg
 	#its mob's. Without it they all say Minecraft, and JEI's own mod-name line stays as an extra line.
 	creatorModName = true
+	#Give Chunkbound Enchanted's Void-Forged items (an enchantment past its max level) Tooltip
+	#Overhaul's amethyst frame, from this mod's own 'void_touched' frame entry.
+	voidTouchedFrame = true
 
 #JEI.
 [jei]
@@ -65,6 +68,19 @@
 	#against the message's translation key and its text. The defaults keep command replies,
 	#chat sent as the server, deaths, players joining and leaving, and KubeJS error notices.
 	joinMessageKeep = ["^commands\\.", "^chat\\.type\\.", "^death\\.", "^multiplayer\\.", "KubeJS"]
+	#Draw durability bars and cooldowns in inventory slots so that artwork a resource pack draws
+	#after the slots cannot cover them. Immersive Interfaces draws a chest's interior that way,
+	#and left only the part of each bar over the item showing.
+	solidSlotItemBars = true
+	#Darken the slots of a chest or anvil screen whose artwork a resource pack replaced with a
+	#picture that marks no slots, as Immersive Interfaces does, so you can see where they are.
+	#Chests, barrels, ender chests, chest minecarts, chest boats and anvils. Vanilla screens are
+	#left alone.
+	shadeSlots = true
+	#How much darker those slots are, in percent.
+	# Default: 20
+	# Range: 0 ~ 100
+	slotShade = 20
 
 #Cobblemon.
 [cobblemon]

@@ -24,6 +24,47 @@
 	#ALLOW: vanilla behaviour.
 	#Allowed Values: STRIP, CAP, ALLOW
 	naturalEnchantments = "STRIP"
+	#Loot and the gear mobs spawn with keep their enchantments, at a level set by the dimension
+	#they spawn in, instead of following naturalEnchantments: level I in the Overworld and any
+	#dimension not listed below, up to one below the max in the Nether (level I for one-level
+	#enchantments), and vanilla's levels in the End, where a max-level roll can go one past the
+	#max. Enchanted books, the table and trades still follow naturalEnchantments. capLoot and
+	#capMobGear switch the two sources off. Has no effect when naturalEnchantments is ALLOW.
+	dimensionLevels = true
+	#Dimensions that use the Nether's levels for dimensionLevels.
+	netherDimensions = ["minecraft:the_nether"]
+	#Dimensions that use the End's levels for dimensionLevels.
+	endDimensions = ["minecraft:the_end"]
+	#Chance that an enchantment rolled at its max level in the End goes one level past it.
+	#One-level enchantments never do.
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	endOverMaxChance = 0.25
+	#An item with an enchantment above its max level is Unrepairable: no anvil, grindstone,
+	#crafting or experience repair, no heirloom transfer, and it breaks for good at 0
+	#durability instead of going Broken.
+	unrepairableOverMax = true
+	#Tools, weapons and armor that spawn in the End (loot and mob gear) are diamond: a wooden,
+	#stone, copper, iron, golden, chainmail or leather item becomes the same mod's diamond
+	#version, where one exists. Netherite stays netherite.
+	endDiamondGear = true
+	#Gear that spawns enchanted in the End gets between one and this many more enchantments,
+	#from those that can appear on random loot, at random levels that follow the End's rules.
+	#0 turns this off.
+	# Default: 2
+	# Range: 0 ~ 8
+	endExtraEnchantments = 2
+	#Unrepairable items are named "Void-Forged <item>".
+	voidTouchedNames = true
+	#Tools, weapons and armor in End loot chests have at least this many Void Forged
+	#enchantments (one level past the max), enchanted or not when they rolled. 0 turns this off.
+	# Default: 1
+	# Range: 0 ~ 8
+	endChestVoidForgedMin = 1
+	#And at most this many; each item picks a number between the two.
+	# Default: 3
+	# Range: 0 ~ 8
+	endChestVoidForgedMax = 3
 
 #Anvil rules.
 [anvil]
