@@ -142,9 +142,9 @@
 	#Register large GTCEu recipe categories with JEI in bounded, ordered batches.
 	#Preserves every recipe and focus index while reducing temporary startup allocations.
 	batchGtceuRecipeRegistration = true
-	#Reuse repeated MineColonies Tweaks equipment checks while JEI generates tool recipes.
+	#Reuse an equipment check when MineColonies repeats it to calculate the mining level.
 	#Empty Tweaks rule sets are skipped; configured rules keep their original path.
-	#The one-entry identity cache is discarded immediately after that category finishes.
+	#Matches are single-use and require the same stack, count and item data during the JEI scan.
 	cacheMineColoniesToolScan = true
 	#Apply attribute modifiers in MineColonies JEI recipe calculations using vanilla equipment remove-then-add rules.
 	#Does not change item modifiers, citizen AI or player attributes. Only applies to verified MineColonies attribute calculation code.
@@ -175,7 +175,7 @@
 	# Default: 0
 	# Range: 0 ~ 8
 	workerThreads = 0
-	#Minimum input size before pure indexing and warmup work uses multiple worker threads.
+	#Minimum recipe count for experimental parallel vanilla recipe warmup.
 	# Default: 250
 	# Range: 1 ~ 1000000
 	parallelThreshold = 250
@@ -183,7 +183,8 @@
 	# Default: 2
 	# Range: 1 ~ 10
 	snapshotBudgetMs = 2
-	#Populate one isolated JEI ingredient search in client-tick-budgeted steps.
+	#Compatibility alias for asyncIngredientFilter. Either key enables budgeted indexing.
+	#Set both to false to disable budgeted indexing.
 	deferredIngredientFilter = true
 	#Experimental: capture tooltips on client ticks and build their native substring index on a worker.
 	#Requires asynchronous startup and a supported stock JEI search backend. Publishes only complete results.
@@ -197,13 +198,14 @@
 	# Range: 50 ~ 4000
 	ingredientFilterChunkSize = 500
 	#Populate one isolated JEI ingredient search incrementally on client ticks.
+	#To disable, set both asyncIngredientFilter and deferredIngredientFilter to false.
 	#Visibility, tooltip, tag, creative-tab, and color helpers stay on the client thread.
 	#JEI waits for the complete index and publishes the sidebar once.
 	#Enabled by default.
 	asyncIngredientFilter = true
 	#Resolve recipe ingredient tags on worker threads before JEI validates recipes during startup.
 	#Experimental: modded recipes and lazy ingredient caches are not always thread-safe.
-	#JEI's own validation and registration still run unchanged on the main thread. Default false.
+	#Only the first asynchronous startup can use this. JEI validates and registers recipes unchanged. Default false.
 	parallelVanillaRecipes = false
 	#Run JEI startup serially on a dedicated background thread so the render thread stays responsive while
 	#JEI builds its item list and recipes after you enter a world. JEI overlays and search simply
