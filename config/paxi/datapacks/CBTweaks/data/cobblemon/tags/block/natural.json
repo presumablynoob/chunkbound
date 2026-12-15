@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#the_beyond:end_floor_blocks",
+      "required": false
+    },
+    {
+      "id": "#enderscape:rubblemite_spawnable_on",
+      "required": false
+    },
+    {
+      "id": "#unusualend:gloopstone_valid_placement",
+      "required": false
+    },
+    {
+      "id": "unusualend:gloopy_endstone",
+      "required": false
+    },
+    {
+      "id": "unusualend:warped_moss",
+      "required": false
+    },
+    {
+      "id": "unusualend:rooted_raw_purpur",
+      "required": false
+    },
+    {
+      "id": "unusualend:infested_end_stone",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:white_sand",
+      "required": false
+    }
+  ]
+}

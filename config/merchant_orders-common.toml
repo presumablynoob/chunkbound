@@ -34,6 +34,17 @@ deliveryMaxSeconds = 15
 # Default: 3
 # Range: 1 ~ 365
 saleCooldownDays = 3
+#TIMER uses the configured delay; NEXT_DAY delivers at the next Overworld dawn.
+#Allowed Values: TIMER, NEXT_DAY
+deliveryMode = "TIMER"
+#In TIMER mode, count skipped night time toward the delivery delay.
+countSleepTime = false
+#Maximum pending orders per order board. 0 means unlimited.
+# Default: 10
+# Range: 0 ~ 1000
+maxPendingOrders = 10
+#Remove a placed order sack with a poof after a player takes its last item. Inventory sacks are unaffected.
+removeEmptySacks = false
 
 [worldgen]
 	#Whether the order board can generate as part of supported villages.

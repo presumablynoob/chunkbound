@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "chunkbound-end-dragapult",
+      "pokemon": "dragapult",
+      "type": "pokemon",
+      "presets": [
+        "natural"
+      ],
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "45-60",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobblemon:is_end"
+        ]
+      }
+    }
+  ]
+}

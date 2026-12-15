@@ -29,8 +29,8 @@
 	#Cobblemon rolls a rarity bucket for every spawn from one table shared by every dimension;
 	#this raises the rare and ultra-rare buckets there, and the weight of legendary-type species.
 	dimensionRarity = true
-	#Dimensions that get the better odds.
-	rarityDimensions = ["minecraft:the_nether", "minecraft:the_end"]
+	#Dimensions that get the better odds. A dimension also in endRarityDimensions gets those odds instead.
+	rarityDimensions = ["minecraft:the_nether"]
 	#The rare bucket's weight is multiplied by this there. Stock odds are 0.5% a roll.
 	# Default: 1.5
 	# Range: 1.0 ~ 20.0
@@ -45,7 +45,30 @@
 	# Range: 1.0 ~ 20.0
 	legendaryWeightMultiplier = 2.0
 	#Cobblemon species labels that count as legendary-type for legendaryWeightMultiplier.
-	legendaryLabels = ["legendary", "mythical", "ultra_beast", "paradox"]
+	legendaryLabels = ["legendary", "mythical", "ultra_beast", "paradox", "restricted", "powerhouse"]
+	#Dimensions that get the End's odds, far better than rarityDimensions, to make exploring them pay.
+	#These use the end* multipliers below in place of the ones above.
+	endRarityDimensions = ["minecraft:the_end"]
+	#The uncommon bucket's weight is multiplied by this in the End. Stock odds are 5% a roll.
+	# Default: 2.0
+	# Range: 1.0 ~ 20.0
+	endUncommonBucketMultiplier = 2.0
+	#The rare bucket's weight is multiplied by this in the End. Stock odds are 0.5% a roll.
+	# Default: 8.0
+	# Range: 1.0 ~ 50.0
+	endRareBucketMultiplier = 8.0
+	#The ultra-rare bucket's weight is multiplied by this in the End. Stock odds are 0.2% a roll.
+	# Default: 6.0
+	# Range: 1.0 ~ 50.0
+	endUltraRareBucketMultiplier = 6.0
+	#The boss bucket's weight (Alpha herds) is multiplied by this in the End. Stock odds are 0.3% a roll.
+	# Default: 4.0
+	# Range: 1.0 ~ 50.0
+	endBossBucketMultiplier = 4.0
+	#Species with one of the legendaryLabels get their spawn weight multiplied by this in the End.
+	# Default: 3.0
+	# Range: 1.0 ~ 20.0
+	endLegendaryWeightMultiplier = 3.0
 
 #Cobblemon Raid Dens.
 [cobblemonRaidDens]
